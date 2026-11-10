@@ -1,0 +1,393 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Code,
+  Coins,
+  GraduationCap,
+  IdCard,
+  Languages,
+  Megaphone,
+  Mic,
+  Palette,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Table,
+  UserCheck,
+} from "lucide-react";
+import { SAMPLE_LISTINGS, SAMPLE_PROJECTS } from "@/lib/sample-data";
+import { ListingCard } from "@/components/listings/listing-card";
+import { Logo } from "@/components/ui/display";
+import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
+
+const STEPS = [
+  { icon: GraduationCap, title: "Chia sẻ kỹ năng", text: "Đăng điều bạn giỏi và mở khung giờ rảnh.", tone: "bg-main" },
+  { icon: Coins, title: "Nhận giờ kỹ năng", text: "Dạy xong 1 giờ, bạn nhận 1 giờ kỹ năng.", tone: "bg-mint" },
+  { icon: BookOpen, title: "Học điều mới", text: "Dùng giờ kỹ năng để học từ sinh viên khác.", tone: "bg-pink" },
+  { icon: IdCard, title: "Xây hồ sơ năng lực", text: "Mỗi buổi dạy là một bằng chứng năng lực thật.", tone: "bg-lavender" },
+];
+
+const CATEGORIES = [
+  { slug: "ngoai-ngu", name: "Ngoại ngữ", icon: Languages, tone: "bg-blue-soft" },
+  { slug: "lap-trinh", name: "Lập trình", icon: Code, tone: "bg-lavender-soft" },
+  { slug: "thiet-ke", name: "Thiết kế", icon: Palette, tone: "bg-pink-soft" },
+  { slug: "marketing", name: "Marketing", icon: Megaphone, tone: "bg-main-soft" },
+  { slug: "tin-hoc-van-phong", name: "Tin học văn phòng", icon: Table, tone: "bg-mint-soft" },
+  { slug: "mon-hoc", name: "Môn học đại cương", icon: BookOpen, tone: "bg-blue-soft" },
+  { slug: "giao-tiep", name: "Giao tiếp & thuyết trình", icon: Mic, tone: "bg-pink-soft" },
+];
+
+const TRUST = [
+  {
+    icon: Scale,
+    title: "Giờ kỹ năng được giữ an toàn",
+    text: "Khi đặt lịch, giờ kỹ năng chỉ được tạm giữ. Người dạy chỉ nhận khi cả hai xác nhận buổi học hoàn thành.",
+  },
+  {
+    icon: UserCheck,
+    title: "Đánh giá từ buổi học thật",
+    text: "Chỉ người đã tham gia buổi học hoàn thành mới được đánh giá. Không có đánh giá ảo.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Khiếu nại có người xử lý",
+    text: "Buổi học có vấn đề? Gửi khiếu nại để quản trị viên xem xét và hoàn giờ kỹ năng khi hợp lý.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "Skill-Barter có mất phí không?",
+    a: "Trao đổi kỹ năng giữa sinh viên không dùng tiền. Bạn dạy để nhận giờ kỹ năng và dùng giờ kỹ năng để học.",
+  },
+  {
+    q: "Giờ kỹ năng là gì?",
+    a: "Là đơn vị trao đổi nội bộ: 1 giờ dạy hoàn thành = 1 giờ kỹ năng. Giờ kỹ năng không quy đổi thành tiền mặt.",
+  },
+  {
+    q: "Tôi chưa dạy ai bao giờ thì bắt đầu thế nào?",
+    a: "Tài khoản mới được tặng 2 giờ kỹ năng để học thử. Sau đó hãy đăng một kỹ năng bạn tự tin — một môn đại cương, Canva hay Excel đều được.",
+  },
+  {
+    q: "Nếu tôi phải hủy buổi học thì sao?",
+    a: "Hủy trước giờ học ít nhất 12 tiếng: hoàn 100%. Người dạy từ chối hoặc hủy: hoàn 100%. Hủy sát giờ sẽ không hoàn tự động nhưng bạn có thể gửi khiếu nại.",
+  },
+  {
+    q: "Buổi học diễn ra ở đâu?",
+    a: "Trực tuyến qua đường dẫn do người dạy cung cấp (Google Meet, Zoom…) hoặc gặp trực tiếp tại địa điểm ghi trong bài đăng.",
+  },
+  {
+    q: "Có chắc tôi sẽ tìm được người dạy kỹ năng mình cần không?",
+    a: "Không phải kỹ năng nào cũng luôn có người dạy. Bạn có thể lọc theo lịch trống và xem các kỹ năng thay thế trong chợ kỹ năng.",
+  },
+];
+
+function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+  return (
+    <div className="mx-auto max-w-2xl space-y-3 text-center">
+      <p className="inline-block rounded-full border-2 border-border bg-surface px-3 py-1 text-xs font-extrabold tracking-widest uppercase">
+        {eyebrow}
+      </p>
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
+      {text ? <p className="text-muted-foreground">{text}</p> : null}
+    </div>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b-2 border-border bg-background">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <Logo />
+          <nav
+            aria-label="Điều hướng trang chủ"
+            className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 text-sm font-bold shadow-brutal-sm md:flex"
+          >
+            {[
+              ["#cach-hoat-dong", "Cách hoạt động"],
+              ["#danh-muc", "Danh mục"],
+              ["#an-toan", "An toàn"],
+              ["#hoi-dap", "Hỏi đáp"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="rounded-full px-4 py-1.5 transition-colors hover:bg-main">
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
+              Đăng nhập
+            </ButtonLink>
+            <ButtonLink href="/register" size="sm">
+              Đăng ký
+            </ButtonLink>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="dot-grid border-b-2 border-border bg-main-soft">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+            <div className="space-y-7">
+              <Badge tone="neutral" className="px-3 py-1 text-sm">
+                <Sparkles aria-hidden="true" />
+                Dành cho sinh viên Việt Nam
+              </Badge>
+              <h1 className="text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+                Dạy điều bạn giỏi.
+                <br />
+                Học điều bạn{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10">cần</span>
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-1 -z-0 h-4 bg-pink sm:h-5" />
+                </span>
+                .
+              </h1>
+              <p className="max-w-xl text-lg font-medium">
+                Skill-Barter là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
+                <strong>1 giờ dạy = 1 giờ kỹ năng</strong> để học bất cứ điều gì từ bạn khác.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <ButtonLink href="/register" size="lg">
+                  Bắt đầu trao đổi kỹ năng
+                  <ArrowRight aria-hidden="true" />
+                </ButtonLink>
+                <ButtonLink href="/marketplace" size="lg" variant="secondary">
+                  Khám phá kỹ năng
+                </ButtonLink>
+              </div>
+              <p className="text-sm font-bold">🎁 Tặng 2 giờ kỹ năng khi đăng ký · Không cần thẻ thanh toán</p>
+            </div>
+
+            {/* Exchange illustration */}
+            <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+              <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
+              <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-lavender" />
+              <Star className="animate-float absolute -top-8 right-10 size-12 fill-main" />
+
+              <div className="relative space-y-5">
+                <div className="brutal -rotate-2 bg-surface p-5 shadow-brutal-lg">
+                  <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Minh Anh dạy</p>
+                  <p className="mt-1 text-2xl font-black">Canva · 1 giờ</p>
+                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-mint px-3 py-1 text-sm font-black">
+                    +1 giờ kỹ năng
+                  </p>
+                </div>
+                <div className="flex justify-center">
+                  <span className="brutal flex size-14 items-center justify-center rounded-full bg-main text-2xl font-black">
+                    ⇅
+                  </span>
+                </div>
+                <div className="brutal rotate-2 bg-blue p-5 text-white shadow-brutal-lg">
+                  <p className="text-xs font-extrabold tracking-widest uppercase opacity-80">Minh Anh học</p>
+                  <p className="mt-1 text-2xl font-black">Excel · 1 giờ</p>
+                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-surface px-3 py-1 text-sm font-black text-foreground">
+                    −1 giờ kỹ năng
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="cach-hoat-dong" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <SectionHeading eyebrow="Cách hoạt động" title="Bốn bước, không cần tiền" />
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((step, index) => (
+                <li key={step.title}>
+                  <Reveal className="h-full">
+                    <div className="brutal h-full space-y-3 bg-surface p-5">
+                      <div className="flex items-center justify-between">
+                        <span className={cn("brutal flex size-12 items-center justify-center shadow-brutal-sm", step.tone)}>
+                          <step.icon className="size-6" aria-hidden="true" />
+                        </span>
+                        <span className="text-4xl font-black text-foreground/15">0{index + 1}</span>
+                      </div>
+                      <h3 className="text-xl">{step.title}</h3>
+                      <p className="text-sm text-muted-foreground">{step.text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Categories */}
+        <section id="danh-muc" className="scroll-mt-20 border-y-2 border-border bg-lavender-soft px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <SectionHeading
+              eyebrow="Danh mục"
+              title="Kỹ năng nào cũng có giá trị"
+              text="Từ một môn đại cương đến kỹ năng đi làm — ai cũng có điều để dạy."
+            />
+            <ul className="flex flex-wrap justify-center gap-3">
+              {CATEGORIES.map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    href={`/marketplace?category=${category.slug}`}
+                    className={cn("brutal brutal-press flex items-center gap-2.5 px-5 py-3 font-extrabold", category.tone)}
+                  >
+                    <category.icon className="size-5" aria-hidden="true" />
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Sample listings */}
+        <section className="px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <SectionHeading
+              eyebrow="Ví dụ minh họa"
+              title="Một bài đăng kỹ năng trông như thế nào?"
+              text="Các thẻ dưới đây là dữ liệu mẫu để minh họa giao diện, không phải thành viên thật."
+            />
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {SAMPLE_LISTINGS.map((listing) => (
+                <li key={listing.id}>
+                  <Reveal className="h-full">
+                    <ListingCard listing={listing} href={null} sample />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+            <div className="text-center">
+              <ButtonLink href="/marketplace" variant="secondary" size="lg">
+                Xem các kỹ năng đang được đăng thật
+                <ArrowRight aria-hidden="true" />
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        {/* Portfolio + internships (Phase 2 preview) */}
+        <section className="border-y-2 border-border bg-blue px-4 py-16 text-white sm:px-6 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+            <div className="space-y-5">
+              <p className="inline-block rounded-full border-2 border-border bg-main px-3 py-1 text-xs font-extrabold tracking-widest text-foreground uppercase">
+                Sắp ra mắt
+              </p>
+              <h2 className="text-3xl sm:text-4xl">Từ buổi dạy đến hồ sơ năng lực và dự án thực chiến</h2>
+              <p className="text-base font-medium opacity-90">
+                Số giờ dạy, đánh giá và buổi học hoàn thành của bạn sẽ trở thành hồ sơ năng lực có bằng chứng — và là
+                tấm vé đến các dự án ngắn hạn có trả phí từ doanh nghiệp.
+              </p>
+              <p className="flex items-center gap-2 text-sm font-bold">
+                <BriefcaseBusiness className="size-5" aria-hidden="true" />
+                Tính năng đang được phát triển. Dưới đây là ví dụ minh họa.
+              </p>
+            </div>
+            <ul className="space-y-4">
+              {SAMPLE_PROJECTS.map((project) => (
+                <li key={project.title} className="brutal flex flex-wrap items-center justify-between gap-3 bg-surface p-4 text-foreground">
+                  <div className="min-w-0">
+                    <p className="font-extrabold">{project.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {project.skill} · {project.duration}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge tone="muted">Dữ liệu mẫu</Badge>
+                    <span className="rounded-full border-2 border-border bg-mint px-3 py-1 text-sm font-black">{project.pay}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Trust */}
+        <section id="an-toan" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <SectionHeading eyebrow="An toàn & tin cậy" title="Trao đổi với người lạ, nhưng không phải liều" />
+            <ul className="grid gap-5 md:grid-cols-3">
+              {TRUST.map((item) => (
+                <li key={item.title}>
+                  <Reveal className="h-full">
+                    <div className="brutal h-full space-y-3 bg-mint-soft p-6">
+                      <span className="brutal flex size-12 items-center justify-center bg-surface shadow-brutal-sm">
+                        <item.icon className="size-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-xl">{item.title}</h3>
+                      <p className="text-sm">{item.text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="hoi-dap" className="scroll-mt-20 border-t-2 border-border bg-muted px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-3xl space-y-10">
+            <SectionHeading eyebrow="Hỏi đáp" title="Câu hỏi thường gặp" />
+            <div className="space-y-3">
+              {FAQ.map((item) => (
+                <details key={item.q} className="brutal group bg-surface shadow-brutal-sm open:shadow-brutal">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-extrabold [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span
+                      aria-hidden="true"
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-main text-lg leading-none transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="px-5 pb-5 text-sm leading-relaxed">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="border-t-2 border-border bg-main px-4 py-16 sm:px-6">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+            <h2 className="text-4xl sm:text-5xl">Bạn giỏi điều gì? Dạy thử một giờ nhé.</h2>
+            <p className="max-w-xl font-semibold">Tạo tài khoản, nhận 2 giờ kỹ năng và đặt buổi học đầu tiên ngay hôm nay.</p>
+            <ButtonLink href="/register" size="lg" variant="secondary">
+              Tham gia Skill-Barter
+              <ArrowRight aria-hidden="true" />
+            </ButtonLink>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t-2 border-border bg-foreground px-4 py-10 text-background sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:justify-between">
+          <div className="max-w-sm space-y-3">
+            <p className="text-xl font-black">Skill-Barter</p>
+            <p className="text-sm opacity-80">
+              Kỹ năng của bạn là tiền tệ. Thời gian của bạn tạo ra giá trị. Đóng góp của bạn xây dựng tương lai.
+            </p>
+          </div>
+          <nav aria-label="Liên kết chân trang" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm font-bold">
+            <Link href="/marketplace" className="hover:underline">Khám phá kỹ năng</Link>
+            <Link href="/teach" className="hover:underline">Dạy kỹ năng</Link>
+            <Link href="/register" className="hover:underline">Đăng ký</Link>
+            <Link href="/login" className="hover:underline">Đăng nhập</Link>
+            <a href="#cach-hoat-dong" className="hover:underline">Cách hoạt động</a>
+            <a href="#hoi-dap" className="hover:underline">Hỏi đáp</a>
+          </nav>
+        </div>
+        <p className="mx-auto mt-8 max-w-6xl border-t border-background/20 pt-6 text-xs opacity-70">
+          Skill-Barter đang ở giai đoạn thử nghiệm (MVP). Nội dung gắn nhãn “Dữ liệu mẫu” chỉ nhằm minh họa.
+        </p>
+      </footer>
+    </>
+  );
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * Skill-Barter design system — Neo-Brutalism
+ * Warm off-white surfaces, yellow primary accent, cobalt / pink / lavender support
+ * colours, solid black outlines and hard offset shadows (no blur).
+ * Every page must use these tokens — do not hardcode colours in components.
+ */
+@theme {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #fffaf0;
+  --color-surface: #ffffff;
+  --color-foreground: #111111;
+  --color-muted: #f3ecdc;
+  --color-muted-foreground: #55524b;
+  --color-border: #111111;
+
+  --color-main: #ffd23f;
+  --color-main-soft: #fff1b8;
+  --color-blue: #2f5bff;
+  --color-blue-soft: #c9d6ff;
+  --color-pink: #ff7ab6;
+  --color-pink-soft: #ffd3e6;
+  --color-lavender: #b9a7ff;
+  --color-lavender-soft: #e6dfff;
+  --color-mint: #7be0ad;
+  --color-mint-soft: #d2f5e3;
+  --color-danger: #ff5c5c;
+  --color-danger-soft: #ffd9d9;
+
+  --radius-base: 10px;
+  --radius-lg: 16px;
+
+  --shadow-brutal-sm: 2px 2px 0 0 #111111;
+  --shadow-brutal: 4px 4px 0 0 #111111;
+  --shadow-brutal-lg: 7px 7px 0 0 #111111;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tw-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-8px) rotate(var(--tw-rotate, 0deg));
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: var(--color-main);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Outlined block with a hard shadow: the base of cards, inputs and buttons. */
+  .brutal {
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  /* Interactive block: lifts on hover, presses down into its shadow when active. */
+  .brutal-press {
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .brutal-press:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 var(--color-border);
+  }
+  .brutal-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--color-border);
+  }
+
+  /* Progressive enhancement: only animates where scroll-driven animations exist. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(17 17 17 / 0.14) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+}
