@@ -171,10 +171,7 @@ export default function LandingPage() {
             <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
               <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
               <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-lavender" />
-              {/* The wrapper (not the SVG) is animated so the motion stays on the GPU compositor. */}
-              <span className="animate-float absolute -top-8 right-10 block size-12 will-change-transform">
-                <Star className="size-full fill-main" />
-              </span>
+              <Star className="absolute -top-8 right-10 size-12 fill-main" />
 
               <div className="relative space-y-5">
                 <div className="brutal -rotate-2 bg-surface p-5 shadow-brutal-lg">

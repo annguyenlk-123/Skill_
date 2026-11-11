@@ -35,20 +35,6 @@
   --shadow-brutal-sm: 2px 2px 0 0 #111111;
   --shadow-brutal: 4px 4px 0 0 #111111;
   --shadow-brutal-lg: 7px 7px 0 0 #111111;
-
-  --animate-float: float 6s ease-in-out infinite;
-
-  @keyframes float {
-    /* Constant translate3d values only (no CSS variables), so mobile browsers can
-       run this on the compositor thread instead of repainting every frame. */
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -10px, 0);
-    }
-  }
 }
 
 @layer base {
