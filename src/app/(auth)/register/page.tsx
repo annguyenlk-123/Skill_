@@ -4,12 +4,19 @@ import { Suspense } from "react";
 import { isSupabaseConfigured } from "@/lib/env";
 import { getUniversities } from "@/lib/data/reference";
 import { RegisterForm } from "@/components/forms/auth-forms";
-import { SetupNotice, Skeleton } from "@/components/ui/feedback";
+import { MigrationNotice, SetupNotice, Skeleton, isMissingSchemaError } from "@/components/ui/feedback";
+import type { University } from "@/types/domain";
 
 export const metadata: Metadata = { title: "Đăng ký" };
 
 async function RegisterContent() {
-  const universities = await getUniversities();
+  let universities: University[];
+  try {
+    universities = await getUniversities();
+  } catch (error) {
+    if (isMissingSchemaError(error)) return <MigrationNotice />;
+    throw error;
+  }
   return <RegisterForm universities={universities} />;
 }
 

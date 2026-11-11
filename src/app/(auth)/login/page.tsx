@@ -9,7 +9,7 @@ import { Alert, SetupNotice, Skeleton } from "@/components/ui/feedback";
 export const metadata: Metadata = { title: "Đăng nhập" };
 
 const NOTICES: Record<string, string> = {
-  auth: "Liên kết xác nhận không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.",
+  auth: "Không thể tự đăng nhập từ liên kết này (liên kết đã hết hạn, hoặc được mở ở trình duyệt khác với nơi bạn đăng ký). Nếu bạn vừa xác nhận email, hãy đăng nhập bằng email và mật khẩu bên dưới.",
 };
 
 async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
@@ -18,7 +18,7 @@ async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchP
   const notice = typeof params.error === "string" ? NOTICES[params.error] : undefined;
   return (
     <>
-      {notice ? <Alert tone="error">{notice}</Alert> : null}
+      {notice ? <Alert tone="warning">{notice}</Alert> : null}
       <LoginForm next={next} />
     </>
   );

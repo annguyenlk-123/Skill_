@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden="true">
           <div className="brutal absolute top-24 right-10 size-20 rotate-12 bg-pink" />
           <div className="absolute right-28 bottom-40 size-16 rounded-full border-2 border-border bg-lavender shadow-brutal" />
-          <Star className="absolute top-52 right-40 size-10 fill-surface" />
+          <Star className="absolute top-56 right-8 size-10 fill-surface" />
         </div>
         <p className="text-xs font-bold">Nền tảng trao đổi kỹ năng dành cho sinh viên Việt Nam</p>
       </aside>

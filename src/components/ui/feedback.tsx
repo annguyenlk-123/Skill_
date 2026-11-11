@@ -97,6 +97,41 @@ export function PageSkeleton({ cards = 3 }: { cards?: number }) {
   );
 }
 
+/**
+ * True when Supabase answered but the Skill-Barter tables do not exist yet
+ * (PostgREST PGRST205 / Postgres 42P01), i.e. the migrations were not run.
+ */
+export function isMissingSchemaError(error: unknown) {
+  const code = error && typeof error === "object" && "code" in error ? (error as { code: unknown }).code : null;
+  return code === "PGRST205" || code === "PGRST202" || code === "42P01";
+}
+
+/** Shown when the project is connected but the database migrations have not been run. */
+export function MigrationNotice() {
+  return (
+    <div className="brutal bg-main-soft p-6">
+      <div className="flex items-start gap-4">
+        <div className="brutal flex size-12 shrink-0 items-center justify-center bg-main">
+          <PlugZap className="size-6" aria-hidden="true" />
+        </div>
+        <div className="space-y-3">
+          <h2 className="text-xl">Đã kết nối Supabase, nhưng database còn trống</h2>
+          <p className="text-sm font-medium">
+            Các bảng của Skill-Barter chưa được tạo. Mở <strong>SQL Editor</strong> trong Supabase Dashboard và chạy
+            lần lượt 3 file trong thư mục <code className="font-bold">supabase/migrations</code>, đúng thứ tự:
+          </p>
+          <ol className="list-decimal space-y-1 pl-5 text-sm font-bold">
+            <li>20261111000100_core_schema.sql</li>
+            <li>20261111000200_functions.sql</li>
+            <li>20261111000300_rls.sql</li>
+          </ol>
+          <p className="text-sm text-muted-foreground">Chạy xong, tải lại trang này.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Shown instead of data when the Supabase environment variables are missing. */
 export function SetupNotice() {
   return (

@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "@/lib/env";
 
 export class SupabaseNotConfiguredError extends Error {
@@ -18,6 +19,10 @@ export async function createClient() {
   if (!isSupabaseConfigured()) {
     throw new SupabaseNotConfiguredError();
   }
+  // supabase-js reads the clock (Date.now) to check session expiry. With Cache
+  // Components that must only happen at request time, never while prerendering or
+  // prefetching a session shell — connection() guarantees that.
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient(supabaseUrl, supabaseKey, {

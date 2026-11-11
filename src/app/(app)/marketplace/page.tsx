@@ -10,7 +10,13 @@ import { ListingCard } from "@/components/listings/listing-card";
 import { PageHeader } from "@/components/ui/display";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/form";
-import { EmptyState, PageSkeleton, SetupNotice } from "@/components/ui/feedback";
+import {
+  EmptyState,
+  MigrationNotice,
+  PageSkeleton,
+  SetupNotice,
+  isMissingSchemaError,
+} from "@/components/ui/feedback";
 import { cn } from "@/lib/utils";
 import type { ExperienceLevel, TeachingFormat } from "@/types/domain";
 
@@ -44,11 +50,14 @@ async function MarketplaceContent({ searchParams }: Pick<PageProps<"/marketplace
   if (!isSupabaseConfigured()) return <SetupNotice />;
 
   const filters = parseFilters(await searchParams);
-  const [listings, categories, universities] = await Promise.all([
-    getMarketplaceListings(filters),
-    getCategories(),
-    getUniversities(),
-  ]);
+  let data;
+  try {
+    data = await Promise.all([getMarketplaceListings(filters), getCategories(), getUniversities()]);
+  } catch (error) {
+    if (isMissingSchemaError(error)) return <MigrationNotice />;
+    throw error;
+  }
+  const [listings, categories, universities] = data;
   const hasFilters = Boolean(
     filters.q || filters.category || filters.university || filters.format || filters.level || filters.minRating || filters.availableOnly,
   );
