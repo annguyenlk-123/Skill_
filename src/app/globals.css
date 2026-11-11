@@ -39,12 +39,14 @@
   --animate-float: float 6s ease-in-out infinite;
 
   @keyframes float {
+    /* Constant translate3d values only (no CSS variables), so mobile browsers can
+       run this on the compositor thread instead of repainting every frame. */
     0%,
     100% {
-      transform: translateY(0) rotate(var(--tw-rotate, 0deg));
+      transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translateY(-8px) rotate(var(--tw-rotate, 0deg));
+      transform: translate3d(0, -10px, 0);
     }
   }
 }
