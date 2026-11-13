@@ -29,6 +29,17 @@
   --color-danger: #ff5c5c;
   --color-danger-soft: #ffd9d9;
 
+  /*
+   * Tailwind's text-* utilities set their own line-height (1 for 5xl+), which
+   * overrides the heading base style and makes Vietnamese diacritics collide.
+   */
+  --text-2xl--line-height: 1.3;
+  --text-3xl--line-height: 1.25;
+  --text-4xl--line-height: 1.25;
+  --text-5xl--line-height: 1.2;
+  --text-6xl--line-height: 1.2;
+  --text-7xl--line-height: 1.2;
+
   --radius-base: 10px;
   --radius-lg: 16px;
 
@@ -54,7 +65,19 @@
   h4 {
     font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 1.15;
+    /* Vietnamese stacked diacritics (ề, ỗ, ặ…) need room or lines collide. */
+    line-height: 1.25;
+    /* Even line lengths, never a single word alone on the last line. */
+    text-wrap: balance;
+  }
+
+  /* Avoid orphans (a lone word on the last line) in running text. */
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -121,6 +144,17 @@
       opacity: 1;
       transform: none;
     }
+  }
+
+  /*
+   * Custom dropdown arrow for <select>: inset from the right edge by the same
+   * distance as the text from the left edge (px-3.5), so the content looks centred.
+   */
+  .select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem;
   }
 
   .dot-grid {

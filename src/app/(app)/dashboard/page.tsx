@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Bell, BookOpen, CalendarClock, CircleCheck, Coins, GraduationCap, Star } from "lucide-react";
+import { Bell, BookOpen, CalendarClock, CircleCheck, Coins, GraduationCap, Star, Trash2, X } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { getMarketplaceListings, getMyListings } from "@/lib/data/listings";
 import { getActivityStats, getCreditAccount, getNotifications } from "@/lib/data/wallet";
 import { markNotificationsReadAction } from "@/lib/actions/profile";
+import { clearNotificationsAction, deleteNotificationAction } from "@/lib/actions/history";
+import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatDateTime, formatRating, formatSessionRange } from "@/lib/format";
 import { ListingCard } from "@/components/listings/listing-card";
 import { StatCard } from "@/components/ui/display";
@@ -90,7 +92,7 @@ async function DashboardContent() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4">
           <StatCard label="Giờ đã dạy" value={stats.teachingHours} icon={<GraduationCap />} tone="bg-mint-soft" />
           <StatCard label="Giờ đã học" value={stats.learningHours} icon={<BookOpen />} tone="bg-blue-soft" />
           <StatCard label="Buổi hoàn thành" value={stats.completedSessions} icon={<CircleCheck />} tone="bg-lavender-soft" />
@@ -193,13 +195,23 @@ async function DashboardContent() {
                   <span className="rounded-full border-2 border-border bg-pink px-2 text-xs font-black">{unread}</span>
                 ) : null}
               </CardTitle>
-              {unread > 0 ? (
-                <form action={markNotificationsReadAction}>
-                  <Button type="submit" variant="ghost" size="sm">
-                    Đánh dấu đã đọc
-                  </Button>
-                </form>
-              ) : null}
+              <div className="flex flex-wrap justify-end gap-1">
+                {unread > 0 ? (
+                  <form action={markNotificationsReadAction}>
+                    <Button type="submit" variant="ghost" size="sm">
+                      Đánh dấu đã đọc
+                    </Button>
+                  </form>
+                ) : null}
+                {notifications.length > 0 ? (
+                  <form action={clearNotificationsAction}>
+                    <ConfirmSubmitButton variant="ghost" size="sm" confirmText="Xóa tất cả thông báo? Không thể khôi phục.">
+                      <Trash2 aria-hidden="true" />
+                      Xóa tất cả
+                    </ConfirmSubmitButton>
+                  </form>
+                ) : null}
+              </div>
             </div>
             {notifications.length === 0 ? (
               <p className="text-sm text-muted-foreground">Chưa có thông báo nào.</p>
@@ -219,14 +231,32 @@ async function DashboardContent() {
                     </>
                   );
                   return (
-                    <li key={notification.id} className="border-b-2 border-dashed border-border/30 pb-3 last:border-0 last:pb-0">
-                      {notification.link?.startsWith("/") ? (
-                        <Link href={notification.link} className="block hover:underline">
-                          {content}
-                        </Link>
-                      ) : (
-                        content
-                      )}
+                    <li
+                      key={notification.id}
+                      className="flex items-start gap-2 border-b-2 border-dashed border-border/30 pb-3 last:border-0 last:pb-0"
+                    >
+                      <div className="min-w-0 flex-1">
+                        {notification.link?.startsWith("/") ? (
+                          <Link href={notification.link} className="block hover:underline">
+                            {content}
+                          </Link>
+                        ) : (
+                          content
+                        )}
+                      </div>
+                      <form action={deleteNotificationAction}>
+                        <input type="hidden" name="id" value={notification.id} />
+                        <Button
+                          type="submit"
+                          variant="ghost"
+                          size="icon"
+                          className="size-8"
+                          aria-label={`Xóa thông báo "${notification.title}"`}
+                          title="Xóa thông báo"
+                        >
+                          <X aria-hidden="true" />
+                        </Button>
+                      </form>
                     </li>
                   );
                 })}
@@ -241,7 +271,7 @@ async function DashboardContent() {
           <h2 id="recommended-heading" className="text-xl">
             Kỹ năng đang có lịch trống
           </h2>
-          <Link href="/marketplace" className="text-sm font-bold underline underline-offset-4">
+          <Link href="/marketplace" className="shrink-0 text-sm font-bold whitespace-nowrap underline underline-offset-4">
             Xem chợ kỹ năng
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { SAMPLE_LISTINGS, SAMPLE_PROJECTS } from "@/lib/sample-data";
 import { ListingCard } from "@/components/listings/listing-card";
+import { GuestActions, LandingAuthActions } from "@/components/layout/landing-auth-actions";
 import { Logo } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -108,7 +110,7 @@ export default function LandingPage() {
           <Logo />
           <nav
             aria-label="Điều hướng trang chủ"
-            className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 text-sm font-bold shadow-brutal-sm md:flex"
+            className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 text-sm font-bold shadow-brutal-sm lg:flex"
           >
             {[
               ["#cach-hoat-dong", "Cách hoạt động"],
@@ -116,44 +118,49 @@ export default function LandingPage() {
               ["#an-toan", "An toàn"],
               ["#hoi-dap", "Hỏi đáp"],
             ].map(([href, label]) => (
-              <a key={href} href={href} className="rounded-full px-4 py-1.5 transition-colors hover:bg-main">
+              <a key={href} href={href} className="rounded-full px-4 py-1.5 whitespace-nowrap transition-colors hover:bg-main">
                 {label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
-            <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
-              Đăng nhập
-            </ButtonLink>
-            <ButtonLink href="/register" size="sm">
-              Đăng ký
-            </ButtonLink>
-          </div>
+          <Suspense fallback={<GuestActions />}>
+            <LandingAuthActions />
+          </Suspense>
         </div>
       </header>
 
       <main className="flex-1">
         {/* Hero */}
         <section className="dot-grid border-b-2 border-border bg-main-soft">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-            <div className="space-y-7">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)]">
+            <div className="max-w-[34rem] space-y-7">
               <Badge tone="neutral" className="px-3 py-1 text-sm">
                 <Sparkles aria-hidden="true" />
                 Dành cho sinh viên Việt Nam
               </Badge>
-              <h1 className="text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-                Dạy điều bạn giỏi.
-                <br />
-                Học điều bạn{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10">cần</span>
-                  <span aria-hidden="true" className="absolute inset-x-0 bottom-1 -z-0 h-4 bg-pink sm:h-5" />
+              {/*
+               * Each sentence stays on one line; the font size scales with the
+               * column width (each line is ~9.2em wide) so it never overflows.
+               */}
+              <h1 className="text-[length:min(calc((100vw_-_3rem)/9.2),3.6rem)] leading-[1.2] whitespace-nowrap lg:text-[length:min(calc((100vw_-_6rem)*0.476/9.2),3.4rem)]">
+                <span className="block">
+                  Dạy điều <span className="whitespace-nowrap">bạn giỏi.</span>
                 </span>
-                .
+                <span className="block">
+                  Học điều{" "}
+                  <span className="whitespace-nowrap">
+                    bạn{" "}
+                    <span className="relative inline-block">
+                      <span className="relative z-10">cần</span>
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-1 -z-0 h-4 bg-pink sm:h-5" />
+                    </span>
+                    .
+                  </span>
+                </span>
               </h1>
-              <p className="max-w-xl text-lg font-medium">
+              <p className="text-base font-medium text-muted-foreground">
                 Skill-Barter là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
-                <strong>1 giờ dạy = 1 giờ kỹ năng</strong> để học bất cứ điều gì từ bạn khác.
+                <strong className="text-foreground">1 giờ dạy = 1 giờ kỹ năng</strong> để học bất cứ điều gì từ bạn khác.
               </p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="/register" size="lg">
@@ -164,7 +171,10 @@ export default function LandingPage() {
                   Khám phá kỹ năng
                 </ButtonLink>
               </div>
-              <p className="text-sm font-bold">🎁 Tặng 2 giờ kỹ năng khi đăng ký · Không cần thẻ thanh toán</p>
+              <p className="flex items-start gap-2 text-sm font-bold">
+                <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>Tặng 2 giờ kỹ năng khi đăng ký · Không cần thẻ thanh toán</span>
+              </p>
             </div>
 
             {/* Exchange illustration */}
@@ -265,7 +275,12 @@ export default function LandingPage() {
               ))}
             </ul>
             <div className="text-center">
-              <ButtonLink href="/marketplace" variant="secondary" size="lg">
+              <ButtonLink
+                href="/marketplace"
+                variant="secondary"
+                size="lg"
+                className="h-auto min-h-12 max-w-full py-3 text-center whitespace-normal text-balance"
+              >
                 Xem các kỹ năng đang được đăng thật
                 <ArrowRight aria-hidden="true" />
               </ButtonLink>
@@ -339,7 +354,7 @@ export default function LandingPage() {
               {FAQ.map((item) => (
                 <details key={item.q} className="brutal group bg-surface shadow-brutal-sm open:shadow-brutal">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-extrabold [&::-webkit-details-marker]:hidden">
-                    {item.q}
+                    <span className="text-pretty">{item.q}</span>
                     <span
                       aria-hidden="true"
                       className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-border bg-main text-lg leading-none transition-transform group-open:rotate-45"
@@ -375,7 +390,7 @@ export default function LandingPage() {
               Kỹ năng của bạn là tiền tệ. Thời gian của bạn tạo ra giá trị. Đóng góp của bạn xây dựng tương lai.
             </p>
           </div>
-          <nav aria-label="Liên kết chân trang" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm font-bold">
+          <nav aria-label="Liên kết chân trang" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm font-bold whitespace-nowrap">
             <Link href="/marketplace" className="hover:underline">Khám phá kỹ năng</Link>
             <Link href="/teach" className="hover:underline">Dạy kỹ năng</Link>
             <Link href="/register" className="hover:underline">Đăng ký</Link>

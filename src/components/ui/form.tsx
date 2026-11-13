@@ -14,7 +14,7 @@ export function Textarea({ className, ...props }: React.ComponentProps<"textarea
 
 export function Select({ className, children, ...props }: React.ComponentProps<"select">) {
   return (
-    <select className={cn(controlBase, "h-11 cursor-pointer pr-8", className)} {...props}>
+    <select className={cn(controlBase, "select-chevron h-11 cursor-pointer appearance-none pr-10", className)} {...props}>
       {children}
     </select>
   );

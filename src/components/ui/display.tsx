@@ -119,10 +119,16 @@ export function StatCard({
 }) {
   return (
     <div className={cn("brutal flex flex-col gap-2 p-4", tone)}>
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-extrabold tracking-wide uppercase">{label}</p>
-        {icon ? <span className="[&_svg]:size-5" aria-hidden="true">{icon}</span> : null}
-      </div>
+      {/* Icon sits above the label so the label always gets the full card width. */}
+      {icon ? (
+        <span
+          className="flex size-9 items-center justify-center rounded-base border-2 border-border bg-surface [&_svg]:size-5"
+          aria-hidden="true"
+        >
+          {icon}
+        </span>
+      ) : null}
+      <p className="text-xs font-extrabold tracking-wide whitespace-nowrap uppercase">{label}</p>
       <p className="text-3xl font-black tabular-nums">{value}</p>
       {hint ? <p className="text-xs font-medium text-muted-foreground">{hint}</p> : null}
     </div>

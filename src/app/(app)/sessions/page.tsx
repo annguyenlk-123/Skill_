@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CalendarClock, ChevronRight } from "lucide-react";
+import { CalendarClock, ChevronRight, Trash2 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
+import { clearBookingHistoryAction, hideBookingAction } from "@/lib/actions/history";
+import { isBookingFinished } from "@/lib/booking-state";
+import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatSessionRange } from "@/lib/format";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { BookingStatusBadge } from "@/components/ui/badge";
@@ -107,13 +110,44 @@ async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "s
 
           {past.length > 0 ? (
             <section className="space-y-3" aria-labelledby="past-heading">
-              <h2 id="past-heading" className="text-xl">
-                Lịch sử ({past.length})
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="past-heading" className="text-xl">
+                  Lịch sử ({past.length})
+                </h2>
+                {past.some(isBookingFinished) ? (
+                  <form action={clearBookingHistoryAction}>
+                    <input type="hidden" name="role" value={tab === "learning" ? "learner" : "teacher"} />
+                    <ConfirmSubmitButton
+                      variant="secondary"
+                      size="sm"
+                      confirmText="Xóa toàn bộ lịch sử buổi học khỏi danh sách của bạn? Giờ kỹ năng và đánh giá không bị ảnh hưởng."
+                    >
+                      <Trash2 aria-hidden="true" />
+                      Xóa lịch sử
+                    </ConfirmSubmitButton>
+                  </form>
+                ) : null}
+              </div>
               <ul className="space-y-3">
                 {past.map((booking) => (
-                  <li key={booking.id}>
-                    <BookingRow booking={booking} tab={tab} />
+                  <li key={booking.id} className="flex items-stretch gap-2">
+                    <div className="min-w-0 flex-1">
+                      <BookingRow booking={booking} tab={tab} />
+                    </div>
+                    {isBookingFinished(booking) ? (
+                      <form action={hideBookingAction} className="flex">
+                        <input type="hidden" name="id" value={booking.id} />
+                        <ConfirmSubmitButton
+                          variant="secondary"
+                          className="h-auto w-11 shrink-0 px-0 shadow-brutal-sm"
+                          aria-label={`Xóa "${booking.listing?.title ?? "buổi học"}" khỏi lịch sử`}
+                          title="Xóa khỏi lịch sử"
+                          confirmText="Xóa buổi học này khỏi lịch sử của bạn?"
+                        >
+                          <Trash2 aria-hidden="true" />
+                        </ConfirmSubmitButton>
+                      </form>
+                    ) : null}
                   </li>
                 ))}
               </ul>

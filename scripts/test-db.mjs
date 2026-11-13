@@ -512,6 +512,58 @@ await test("suspended users cannot book; admin-removed listings are locked and h
   assert.equal(hidden.n, 0);
 });
 
+await test("users hide only their own finished bookings; nothing is deleted", async () => {
+  await asAdminConnection();
+  const before = await one(`select count(*)::int as n from public.bookings`);
+  // A live booking (pending/confirmed/disputed) and a held late cancellation cannot be hidden.
+  const live = await one(
+    `select id from public.bookings where learner_id = $1 and status in ('pending','confirmed','disputed') limit 1`,
+    [learner],
+  );
+  await asUser(learner);
+  if (live) await expectError(db.query(`select public.hide_booking_from_history($1)`, [live.id]), "BOOKING_NOT_FINISHED");
+  await asUser(outsider);
+  await expectError(db.query(`select public.hide_booking_from_history($1)`, [completedBooking]), "ACCOUNT_SUSPENDED");
+
+  // The learner hides one completed booking: the teacher still sees it.
+  await asUser(learner);
+  await db.query(`select public.hide_booking_from_history($1)`, [completedBooking]);
+  await asAdminConnection();
+  const b = await one(`select learner_hidden_at, teacher_hidden_at from public.bookings where id = $1`, [completedBooking]);
+  assert.ok(b.learner_hidden_at);
+  assert.equal(b.teacher_hidden_at, null);
+
+  // Clearing the teacher's history hides only finished bookings.
+  await asUser(teacher);
+  const cleared = await one(`select public.clear_booking_history('teacher') as n`);
+  assert.ok(cleared.n >= 1);
+  await asAdminConnection();
+  const wrongly = await one(
+    `select count(*)::int as n from public.bookings
+     where teacher_hidden_at is not null
+       and not (status = 'completed' or (status = 'cancelled' and credit_state in ('refunded','paid_to_teacher')))`,
+  );
+  assert.equal(wrongly.n, 0);
+  await asUser(teacher);
+  await expectError(db.query(`select public.clear_booking_history('admin')`), "INVALID_INPUT");
+  // Clients still cannot flip the hidden flags directly.
+  await expectError(db.query(`update public.bookings set teacher_hidden_at = null`), "permission denied");
+  await asAdminConnection();
+  assert.equal((await one(`select count(*)::int as n from public.bookings`)).n, before.n);
+});
+
+await test("users delete only their own notifications", async () => {
+  await asAdminConnection();
+  const mine = await one(`select count(*)::int as n from public.notifications where user_id = $1`, [teacher]);
+  assert.ok(mine.n > 0);
+  await asUser(learner);
+  const foreign = await db.query(`delete from public.notifications where user_id = $1`, [teacher]);
+  assert.equal(foreign.affectedRows, 0);
+  await asUser(teacher);
+  const own = await db.query(`delete from public.notifications where user_id = $1`, [teacher]);
+  assert.equal(own.affectedRows, mine.n);
+});
+
 await test("ledger invariant: every balance equals the sum of its transactions", async () => {
   const mismatches = await db.query(`
     select a.user_id

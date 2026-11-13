@@ -15,6 +15,18 @@ export interface BookingTiming {
 }
 
 /**
+ * A finished booking can be hidden from the user's history (mirrors
+ * private.booking_is_finished in the database, which has the final say).
+ * A late cancellation whose credits are still held is not finished.
+ */
+export function isBookingFinished(booking: Pick<Booking, "status" | "credit_state">): boolean {
+  return (
+    booking.status === "completed" ||
+    (booking.status === "cancelled" && (booking.credit_state === "refunded" || booking.credit_state === "paid_to_teacher"))
+  );
+}
+
+/**
  * Time-dependent UI hints for a booking, evaluated once per request on the server.
  * These only decide which buttons to SHOW — the database functions re-check every
  * rule against its own clock.

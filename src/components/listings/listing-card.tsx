@@ -61,7 +61,7 @@ export function ListingCard({
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <h3 className="line-clamp-2 text-lg leading-snug">{listing.title}</h3>
-        <p className="line-clamp-2 text-sm text-muted-foreground">{listing.description}</p>
+        <p className="line-clamp-2 text-sm text-balance text-muted-foreground">{listing.description}</p>
 
         <div className="flex flex-wrap gap-1.5">
           <Badge>

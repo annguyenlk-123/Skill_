@@ -11,13 +11,17 @@ const BOOKING_SELECT = `
   learner:profiles!bookings_learner_id_fkey(id, full_name, avatar_url)
 `;
 
-/** Bookings where the user is the teacher or the learner (RLS enforces this too). */
+/**
+ * Bookings where the user is the teacher or the learner (RLS enforces this too),
+ * minus the ones the user removed from their own history.
+ */
 export async function getMyBookings(userId: string, role: "learner" | "teacher"): Promise<BookingWithRelations[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("bookings")
     .select(BOOKING_SELECT)
     .eq(role === "learner" ? "learner_id" : "teacher_id", userId)
+    .is(role === "learner" ? "learner_hidden_at" : "teacher_hidden_at", null)
     .order("starts_at", { ascending: false })
     .limit(100);
   if (error) throw error;

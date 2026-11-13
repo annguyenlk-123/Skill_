@@ -7,10 +7,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="dot-grid relative hidden flex-col justify-between overflow-hidden border-r-2 border-border bg-main p-10 lg:flex">
         <Logo />
         <div className="relative space-y-5">
-          <h2 className="text-5xl leading-[1.05]">
+          <h2 className="text-5xl leading-[1.2]">
             Kỹ năng của bạn
             <br />
-            là <span className="bg-surface px-2">tiền tệ</span>.
+            <span className="whitespace-nowrap">
+              là <span className="bg-surface px-2">tiền tệ</span>.
+            </span>
           </h2>
           <p className="max-w-sm text-base font-semibold">
             Dạy 1 giờ, nhận 1 giờ kỹ năng. Dùng giờ kỹ năng để học bất cứ điều gì từ sinh viên khác.

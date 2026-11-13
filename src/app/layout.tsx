@@ -11,7 +11,7 @@ const beVietnam = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "Skill-Barter — Đổi kỹ năng, không tốn tiền",
+    default: "Skill-Barter — Đổi kỹ năng, không mất phí",
     template: "%s | Skill-Barter",
   },
   description:

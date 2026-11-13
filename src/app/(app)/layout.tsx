@@ -13,7 +13,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-1 flex-col lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-screen flex-col gap-6 border-r-2 border-border bg-muted p-5 lg:flex">
         <Logo />
-        <div className="flex-1 overflow-y-auto">
+        {/* Padding keeps the active item's hard shadow from being clipped by the scroll box. */}
+        <div className="-mr-1 flex-1 overflow-y-auto pr-1 pb-1">
           <Suspense>
             <SidebarNav />
           </Suspense>
