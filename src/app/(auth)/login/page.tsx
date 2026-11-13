@@ -4,12 +4,16 @@ import { Suspense } from "react";
 import { isSupabaseConfigured } from "@/lib/env";
 import { safeRedirectPath } from "@/lib/utils";
 import { LoginForm } from "@/components/forms/auth-forms";
+import { AuthDivider, GoogleButton } from "@/components/forms/google-button";
 import { Alert, SetupNotice, Skeleton } from "@/components/ui/feedback";
 
 export const metadata: Metadata = { title: "Đăng nhập" };
 
 const NOTICES: Record<string, string> = {
   auth: "Không thể tự đăng nhập từ liên kết này (liên kết đã hết hạn, hoặc được mở ở trình duyệt khác với nơi bạn đăng ký). Nếu bạn vừa xác nhận email, hãy đăng nhập bằng email và mật khẩu bên dưới.",
+  google: "Không thể đăng nhập bằng Google lúc này. Vui lòng thử lại hoặc dùng email và mật khẩu.",
+  google_disabled:
+    "Đăng nhập bằng Google chưa được bật cho hệ thống này. Vui lòng dùng email và mật khẩu.",
 };
 
 async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
@@ -19,6 +23,8 @@ async function LoginContent({ searchParams }: Pick<PageProps<"/login">, "searchP
   return (
     <>
       {notice ? <Alert tone="warning">{notice}</Alert> : null}
+      <GoogleButton next={next} />
+      <AuthDivider />
       <LoginForm next={next} />
     </>
   );

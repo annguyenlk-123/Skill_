@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getUniversities } from "@/lib/data/reference";
 import { getActivityStats } from "@/lib/data/wallet";
 import { formatDate, formatRating } from "@/lib/format";
@@ -13,7 +13,7 @@ import { PageSkeleton } from "@/components/ui/feedback";
 export const metadata: Metadata = { title: "Hồ sơ của tôi" };
 
 async function ProfileContent() {
-  const user = await requireUser("/profile");
+  const user = await requireStudent("/profile");
   const [universities, stats] = await Promise.all([getUniversities(), getActivityStats(user.id)]);
   const university = universities.find((item) => item.id === user.profile.university_id);
 

@@ -46,3 +46,14 @@ export function getBookingTiming(
     appealWindowOver: deadline !== null && now >= deadline,
   };
 }
+
+/**
+ * A project takes applications while it is open and its deadline is ahead.
+ * Evaluated once per request on the server; the database re-checks on apply.
+ */
+export function isProjectAcceptingApplications(
+  project: { status: string; application_deadline: string },
+  now: number = Date.now(),
+): boolean {
+  return project.status === "open" && new Date(project.application_deadline).getTime() > now;
+}

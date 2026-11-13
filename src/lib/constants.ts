@@ -1,5 +1,9 @@
 import type {
+  ApplicationStatus,
   BookingStatus,
+  BusinessStatus,
+  PortfolioItemKind,
+  ProjectStatus,
   CancelReason,
   CreditTxType,
   ExperienceLevel,
@@ -85,3 +89,47 @@ export const SELECTABLE_REPORT_REASONS: ReportReason[] = [
   "credit_abuse",
   "other",
 ];
+
+// ---------------------------------------------------------------------------
+// Phase 2: businesses, micro-internship projects, portfolio
+// ---------------------------------------------------------------------------
+export const BUSINESS_STATUS_LABELS: Record<BusinessStatus, string> = {
+  draft: "Chưa gửi hồ sơ",
+  pending: "Chờ xác minh",
+  verified: "Đã xác minh",
+  rejected: "Chưa được duyệt",
+};
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  draft: "Bản nháp",
+  open: "Đang tuyển",
+  closed: "Đã đóng tuyển",
+  completed: "Đã hoàn thành",
+  removed: "Bị gỡ",
+};
+
+export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
+  pending: "Chờ phản hồi",
+  shortlisted: "Vào vòng trong",
+  accepted: "Được nhận",
+  rejected: "Không được chọn",
+  withdrawn: "Đã rút đơn",
+  completed: "Hoàn thành",
+};
+
+export const WORK_FORMAT_LABELS: Record<TeachingFormat, string> = {
+  online: "Làm từ xa",
+  offline: "Tại văn phòng",
+  hybrid: "Linh hoạt",
+};
+
+export const PORTFOLIO_KIND_LABELS: Record<PortfolioItemKind, string> = {
+  experience: "Kinh nghiệm",
+  project: "Dự án cá nhân",
+  work_sample: "Sản phẩm mẫu",
+};
+
+/** Public rule for a "verified" skill on the portfolio (mirrors public.portfolio_skills). */
+export const VERIFIED_SKILL_RULE = { sessions: 3, reviews: 2, rating: 4 } as const;
+/** Micro-internships typically last 3–7 days. */
+export const TYPICAL_PROJECT_DAYS = { min: 3, max: 7 } as const;

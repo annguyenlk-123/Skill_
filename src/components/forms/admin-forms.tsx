@@ -4,7 +4,9 @@ import {
   adminAdjustCreditsAction,
   adminCloseReportAction,
   adminModerateListingAction,
+  adminModerateProjectAction,
   adminResolveBookingAction,
+  adminReviewBusinessAction,
 } from "@/lib/actions/admin";
 import { PendingButton, useActionForm } from "@/components/forms/action-form";
 import { Field, Input, Textarea } from "@/components/ui/form";
@@ -98,6 +100,52 @@ export function AdjustCreditsForm({ userId }: { userId: string }) {
         Điều chỉnh số dư
       </PendingButton>
       <FormMessage state={state} />
+    </form>
+  );
+}
+
+/** Approve or reject a business's verification request. */
+export function ReviewBusinessForm({ businessId, isVerified }: { businessId: string; isVerified: boolean }) {
+  const { state, pending, formProps } = useActionForm(adminReviewBusinessAction, {
+    confirm: isVerified ? "Thu hồi xác minh? Các dự án đang tuyển của doanh nghiệp sẽ bị đóng." : undefined,
+  });
+  return (
+    <form {...formProps} className="flex flex-col gap-2">
+      <input type="hidden" name="id" value={businessId} />
+      <Input name="note" maxLength={500} placeholder="Ghi chú cho doanh nghiệp (nên có khi từ chối)" aria-label="Ghi chú xác minh" />
+      <div className="flex flex-wrap gap-2">
+        {isVerified ? null : (
+          <PendingButton pending={pending} name="decision" value="approve" variant="mint" size="sm">
+            Xác minh
+          </PendingButton>
+        )}
+        <PendingButton pending={pending} name="decision" value="reject" variant={isVerified ? "danger" : "secondary"} size="sm">
+          {isVerified ? "Thu hồi xác minh" : "Từ chối"}
+        </PendingButton>
+      </div>
+      <FormMessage state={state} />
+    </form>
+  );
+}
+
+export function ModerateProjectForm({ projectId, isRemoved }: { projectId: string; isRemoved: boolean }) {
+  const { state, pending, formProps } = useActionForm(adminModerateProjectAction);
+  return (
+    <form {...formProps} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+      <input type="hidden" name="id" value={projectId} />
+      <div className="flex-1 space-y-2">
+        <Input name="note" maxLength={500} placeholder="Ghi chú cho doanh nghiệp (không bắt buộc)" aria-label="Ghi chú kiểm duyệt" />
+        <FormMessage state={state} />
+      </div>
+      {isRemoved ? (
+        <PendingButton pending={pending} name="decision" value="approve" variant="mint" size="sm">
+          Khôi phục
+        </PendingButton>
+      ) : (
+        <PendingButton pending={pending} name="decision" value="reject" variant="danger" size="sm">
+          Gỡ dự án
+        </PendingButton>
+      )}
     </form>
   );
 }

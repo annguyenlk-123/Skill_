@@ -47,3 +47,20 @@ export async function requireAdmin(): Promise<CurrentUser> {
   }
   return user;
 }
+
+/**
+ * Student-only areas (the Skill-Credit side: dashboard, teaching, sessions,
+ * wallet). Business accounts are sent to their own dashboard.
+ */
+export async function requireStudent(next?: string): Promise<CurrentUser> {
+  const user = await requireUser(next);
+  if (user.profile.role === "business") redirect("/business");
+  return user;
+}
+
+/** Business-only areas. The database re-checks ownership in RLS and every RPC. */
+export async function requireBusiness(next?: string): Promise<CurrentUser> {
+  const user = await requireUser(next);
+  if (user.profile.role !== "business") redirect("/dashboard");
+  return user;
+}

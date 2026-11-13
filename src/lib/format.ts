@@ -60,3 +60,20 @@ export function vietnamLocalToIso(value: string): string | null {
   const date = new Date(`${value}:00${TIME_ZONE_OFFSET}`);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
+
+const vndFormatter = new Intl.NumberFormat("vi-VN");
+
+/** 1500000 -> "1.500.000 đ" */
+export function formatVnd(amount: number) {
+  return `${vndFormatter.format(amount)} đ`;
+}
+
+/** Vietnam calendar date of an instant as a `<input type="date">` value ("2026-11-20"). */
+export function toVietnamDateInput(iso: string) {
+  return new Date(iso).toLocaleDateString("sv-SE", { timeZone: TIME_ZONE });
+}
+
+/** The Vietnam calendar date `days` from now as a date input value (for `min`). */
+export function vietnamDateInputFromNow(days: number, now: number = Date.now()) {
+  return new Date(now + days * 24 * 60 * 60 * 1000).toLocaleDateString("sv-SE", { timeZone: TIME_ZONE });
+}

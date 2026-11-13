@@ -97,3 +97,27 @@ export async function adminAdjustCreditsAction(_prev: ActionState, formData: For
     "Đã điều chỉnh số dư và ghi vào sổ giao dịch.",
   );
 }
+
+export async function adminReviewBusinessAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isAdmin())) return FORBIDDEN;
+  const parsed = adminModerateSchema.safeParse(formValues(formData, ["id", "decision", "note"]));
+  if (!parsed.success) return validationError(parsed.error);
+  const approve = parsed.data.decision === "approve";
+  return run(
+    "admin_review_business",
+    { p_business_id: parsed.data.id, p_approve: approve, p_note: parsed.data.note },
+    approve ? "Đã xác minh doanh nghiệp." : "Đã từ chối hồ sơ. Các dự án đang tuyển của doanh nghiệp đã được đóng.",
+  );
+}
+
+export async function adminModerateProjectAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isAdmin())) return FORBIDDEN;
+  const parsed = adminModerateSchema.safeParse(formValues(formData, ["id", "decision", "note"]));
+  if (!parsed.success) return validationError(parsed.error);
+  const approve = parsed.data.decision === "approve";
+  return run(
+    "admin_moderate_project",
+    { p_project_id: parsed.data.id, p_approve: approve, p_note: parsed.data.note },
+    approve ? "Đã khôi phục dự án (ở trạng thái đóng tuyển)." : "Đã gỡ dự án.",
+  );
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Bell, BookOpen, CalendarClock, CircleCheck, Coins, GraduationCap, Star, Trash2, X } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { getMarketplaceListings, getMyListings } from "@/lib/data/listings";
 import { getActivityStats, getCreditAccount, getNotifications } from "@/lib/data/wallet";
@@ -34,7 +34,7 @@ function profileChecklist(profile: Profile, hasListing: boolean) {
 }
 
 async function DashboardContent() {
-  const user = await requireUser("/dashboard");
+  const user = await requireStudent("/dashboard");
   const [account, stats, learning, teaching, notifications, myListings, popular] = await Promise.all([
     getCreditAccount(user.id),
     getActivityStats(user.id),

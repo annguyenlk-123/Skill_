@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "@/lib/env";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/teach", "/sessions", "/wallet", "/profile", "/admin"];
+const PROTECTED_PREFIXES = ["/dashboard", "/teach", "/sessions", "/wallet", "/profile", "/admin", "/business"];
 const AUTH_PAGES = ["/login", "/register", "/forgot-password"];
 
 /**
@@ -49,6 +49,15 @@ export async function proxy(request: NextRequest) {
     }
     return redirect;
   };
+
+  // Safety net: when Supabase does not accept the requested redirect URL it falls
+  // back to the Site URL and delivers the auth code to "/". Hand it to the
+  // callback instead of silently dropping the sign-in.
+  if (pathname === "/" && request.nextUrl.searchParams.has("code")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
 
   if (!isSignedIn && PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return redirectTo("/login", pathname);

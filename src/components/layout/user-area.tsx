@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Coins, LogOut } from "lucide-react";
+import { Building2, Coins, LogOut } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getCreditAccount } from "@/lib/data/wallet";
 import { logoutAction } from "@/lib/actions/auth";
@@ -26,6 +26,16 @@ function CreditChip({ available }: { available: number }) {
       <span className="tabular-nums">{available}</span>
       <span className="font-bold">giờ</span>
     </Link>
+  );
+}
+
+/** Business accounts have no skill credits: show the account type instead. */
+function BusinessChip() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-base border-2 border-border bg-blue-soft px-3 py-1.5 text-sm font-black">
+      <Building2 className="size-4" aria-hidden="true" />
+      Doanh nghiệp
+    </span>
   );
 }
 
@@ -60,7 +70,7 @@ export async function SidebarUserArea() {
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
-          <CreditChip available={available} />
+          {user.profile.role === "business" ? <BusinessChip /> : <CreditChip available={available} />}
           <form action={logoutAction}>
             <Button type="submit" variant="ghost" size="sm" aria-label="Đăng xuất">
               <LogOut aria-hidden="true" />
@@ -86,8 +96,11 @@ export async function TopBarUserArea() {
           Quản trị
         </ButtonLink>
       ) : null}
-      <CreditChip available={available} />
-      <Link href="/profile" aria-label="Hồ sơ của tôi">
+      {user.profile.role === "business" ? null : <CreditChip available={available} />}
+      <Link
+        href={user.profile.role === "business" ? "/business/profile" : "/profile"}
+        aria-label={user.profile.role === "business" ? "Hồ sơ doanh nghiệp" : "Hồ sơ của tôi"}
+      >
         <Avatar name={user.profile.full_name} size="sm" />
       </Link>
       <form action={logoutAction}>

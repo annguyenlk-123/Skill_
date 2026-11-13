@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, CalendarClock, CircleCheck, Clock, ExternalLink, MapPin, MessageSquareText } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getBooking, getBookingReviews, getMyBookingReports } from "@/lib/data/bookings";
 import {
   cancelBookingAction,
@@ -56,7 +56,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
   const { id } = await params;
   if (!UUID.test(id)) notFound();
 
-  const user = await requireUser(`/sessions/${id}`);
+  const user = await requireStudent(`/sessions/${id}`);
   // RLS returns the row only to its two participants (and admins).
   const booking = await getBooking(id);
   if (!booking) notFound();

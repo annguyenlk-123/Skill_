@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowDownLeft, ArrowUpRight, Coins, Lock, ReceiptText } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getCreditAccount, getCreditTransactions } from "@/lib/data/wallet";
 import { TX_TYPE_LABELS } from "@/lib/constants";
 import { formatDateTime, formatSigned } from "@/lib/format";
@@ -28,7 +28,7 @@ const TX_TONES: Record<CreditTxType, BadgeTone> = {
 };
 
 async function WalletContent() {
-  const user = await requireUser("/wallet");
+  const user = await requireStudent("/wallet");
   const [account, transactions] = await Promise.all([getCreditAccount(user.id), getCreditTransactions(user.id)]);
   const available = account?.available ?? 0;
   const reserved = account?.reserved ?? 0;

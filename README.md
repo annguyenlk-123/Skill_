@@ -147,3 +147,61 @@ src/lib/data/            Truy vấn dữ liệu (server-only)
 src/lib/auth.ts          Lấy người dùng hiện tại, requireUser / requireAdmin
 src/types/domain.ts      Kiểu dữ liệu
 ```
+
+## Phase 2: Doanh nghiệp, Hồ sơ năng lực, Dự án thực chiến
+
+### Tính năng
+
+| Khu vực | Đường dẫn | Ai dùng |
+| --- | --- | --- |
+| Đăng ký doanh nghiệp | `/register?type=business`, `/business/register` | Doanh nghiệp |
+| Bảng điều khiển, hồ sơ công ty | `/business`, `/business/profile` | Doanh nghiệp |
+| Đăng và quản lý dự án, duyệt ứng viên | `/business/projects`, `/business/projects/[id]` | Doanh nghiệp đã xác minh |
+| Tìm sinh viên | `/business/students` | Doanh nghiệp |
+| Dự án thực chiến | `/internships`, `/internships/[id]` | Công khai (ứng tuyển cần tài khoản sinh viên) |
+| Đơn ứng tuyển | `/internships/applications` | Sinh viên |
+| Hồ sơ năng lực | `/portfolio/[userId]` (công khai), `/portfolio/edit` | Sinh viên |
+| Quản trị | `/admin?tab=businesses`, `?tab=projects`, `?tab=reports` | Admin |
+
+### Database
+
+Chạy thêm migration `supabase/migrations/20261114000100_phase2_business_projects_portfolio.sql`
+(sau các migration trước đó, đúng thứ tự tên file). Migration chỉ thêm mới: 4 bảng
+(`businesses`, `projects`, `project_applications`, `portfolio_items`), 1 cột trong `reports`,
+các hàm và chính sách RLS. Không có biến môi trường mới.
+
+### Quy tắc Phase 2
+
+- **Tài khoản doanh nghiệp đứng ngoài nền kinh tế giờ kỹ năng:** không được tặng giờ, không đăng
+  kỹ năng, không đặt buổi học.
+- **Vai trò:** người dùng chỉ tự chọn được "sinh viên" hoặc "doanh nghiệp" lúc đăng ký; không thể
+  tự thành admin. Tài khoản sinh viên mới (ví dụ đăng nhập bằng Google) có thể chuyển sang doanh
+  nghiệp một lần tại `/business/register` khi chưa có hoạt động nào.
+- **Xác minh:** doanh nghiệp gửi tên, mã số thuế, email liên hệ; admin duyệt. Chỉ doanh nghiệp đã
+  xác minh mới đăng/mở tuyển dự án. Đổi tên hoặc mã số thuế phải xác minh lại. Bị thu hồi xác
+  minh thì các dự án đang tuyển tự đóng.
+- **Dự án:** hiện ngay sau khi đăng; admin có thể gỡ. Mỗi sinh viên một đơn cho mỗi dự án; số
+  người được nhận không vượt số vị trí (kiểm tra trong database).
+- **Thông tin liên hệ:** mã số thuế, email, điện thoại của doanh nghiệp không công khai. Sinh viên
+  chỉ thấy liên hệ của doanh nghiệp sau khi được nhận. Liên hệ sinh viên điền trong đơn chỉ doanh
+  nghiệp của dự án đó thấy.
+- **Thanh toán:** hai bên tự thanh toán ngoài nền tảng. Không có cổng thanh toán.
+- **Hồ sơ năng lực:** số giờ dạy/học, đánh giá và dự án hoàn thành do database tổng hợp từ dữ liệu
+  thật, sinh viên không sửa được. Kỹ năng "Đã xác thực" khi có ≥ 3 buổi dạy hoàn thành, ≥ 2 đánh
+  giá và điểm trung bình ≥ 4,0 trong danh mục đó. Mục tự khai được gắn nhãn "Tự khai".
+- **Gợi ý dự án:** so khớp kỹ năng trong hồ sơ với kỹ năng dự án yêu cầu (`src/lib/matching.ts`),
+  không dùng AI.
+
+### Bật đăng nhập bằng Google
+
+Nút "Tiếp tục với Google" chỉ hoạt động sau khi bật nhà cung cấp Google trong Supabase:
+
+1. Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID
+   (loại Web application).
+2. Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. Supabase Dashboard → Authentication → Providers → Google: bật, dán Client ID và Client Secret.
+4. Authentication → URL Configuration: Redirect URLs phải có `<địa chỉ web>/auth/callback`
+   (ví dụ `http://localhost:3000/auth/callback` và địa chỉ production).
+
+Khi chưa bật, nút Google báo "chưa được bật" và đăng nhập bằng email vẫn hoạt động bình thường.
+Client Secret chỉ nằm trong Supabase, không đưa vào mã nguồn hay biến môi trường của ứng dụng.

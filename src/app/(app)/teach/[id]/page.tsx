@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, CalendarPlus } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getListingSlots, getMyListing } from "@/lib/data/listings";
 import { getCategories } from "@/lib/data/reference";
 import { deleteSlotAction, setListingStatusAction } from "@/lib/actions/listings";
@@ -29,7 +29,7 @@ async function EditListingContent({ params, searchParams }: PageProps<"/teach/[i
   const { id } = await params;
   if (!UUID.test(id)) notFound();
 
-  const user = await requireUser(`/teach/${id}`);
+  const user = await requireStudent(`/teach/${id}`);
   const listing = await getMyListing(user.id, id);
   if (!listing) notFound();
 

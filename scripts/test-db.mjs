@@ -564,6 +564,325 @@ await test("users delete only their own notifications", async () => {
   assert.equal(own.affectedRows, mine.n);
 });
 
+// ---------------------------------------------------------------------------
+// Phase 2: business accounts, projects, applications, portfolio
+// ---------------------------------------------------------------------------
+const biz = await createUser("Chị Lan Tuyển Dụng", { account_type: "business", company_name: "Công ty TNHH Sao Mai" });
+const biz2 = await createUser("Anh Tùng", { account_type: "business", company_name: "Cửa hàng Hoa Nắng" });
+const stu1 = await createUser("Đỗ Khánh Linh");
+const stu2 = await createUser("Vũ Đức Minh");
+let bizId;
+let biz2Id;
+let project;
+
+const PROJECT_COLUMNS = `(business_id, title, description, required_skills, deliverables, duration_days,
+  compensation_vnd, positions, application_deadline, status)`;
+async function createProject(owner, businessId, { positions = 1, status = "open" } = {}) {
+  await asUser(owner);
+  const row = await one(
+    `insert into public.projects ${PROJECT_COLUMNS}
+     values ($1, 'Viết 5 bài đăng Facebook cho quán cà phê', $2, array['Content','Canva'], $3, 5, 800000, $4,
+             now() + interval '10 days', $5)
+     returning id`,
+    [
+      businessId,
+      "Cần một bạn sinh viên viết 5 bài đăng giới thiệu thực đơn mùa hè cho fanpage của quán.",
+      "5 bài đăng kèm hình minh họa, bàn giao qua Google Docs.",
+      positions,
+      status,
+    ],
+  );
+  return row.id;
+}
+
+async function submitBusiness(owner, name, taxCode) {
+  await asUser(owner);
+  return one(
+    `select public.submit_business_profile($1, $2, 'https://example.test', 'F&B', $3, 'hr@example.test', '0900000000') as status`,
+    [name, taxCode, "Chuỗi quán cà phê nhỏ tại Hà Nội, thường xuyên cần cộng tác viên nội dung."],
+  );
+}
+
+await test("business signup: business role, no credits, draft company; 'admin' is never honoured", async () => {
+  await asAdminConnection();
+  const p = await one(`select role from public.profiles where id = $1`, [biz]);
+  assert.equal(p.role, "business");
+  assert.deepEqual(await wallet(biz), { available: 0, reserved: 0, total_earned: 0, total_spent: 0 });
+  const b = await one(`select id, company_name, status from public.businesses where owner_id = $1`, [biz]);
+  assert.equal(b.company_name, "Công ty TNHH Sao Mai");
+  assert.equal(b.status, "draft");
+  bizId = b.id;
+  biz2Id = (await one(`select id from public.businesses where owner_id = $1`, [biz2])).id;
+
+  const fake = await createUser("Kẻ Mạo Danh", { account_type: "admin", role: "admin" });
+  await asAdminConnection();
+  assert.equal((await one(`select role from public.profiles where id = $1`, [fake])).role, "student");
+});
+
+await test("business accounts cannot publish skill listings or book sessions", async () => {
+  await expectError(createListing(biz), "row-level security");
+  const t = await createUser("Hoàng Yến Nhi");
+  const l = await createListing(t);
+  const slot = await createSlot(t, l, { hoursFromNow: 700 });
+  // No credits to begin with...
+  await expectError(book(biz, slot), "INSUFFICIENT_CREDITS");
+  // ...and even with credits, the role itself is refused.
+  await asUser(admin);
+  await db.query(`select public.admin_adjust_credits($1, 2, 'Kiểm thử chặn theo vai trò')`, [biz]);
+  await expectError(book(biz, slot), "STUDENTS_ONLY");
+  await asUser(admin);
+  await db.query(`select public.admin_adjust_credits($1, -2, 'Thu hồi sau kiểm thử')`, [biz]);
+});
+
+await test("an unverified business cannot publish; only an admin can verify", async () => {
+  await expectError(createProject(biz, bizId), "row-level security");
+  await asUser(biz);
+  await expectError(
+    db.query(`select public.submit_business_profile('Sao Mai', '123', null, null, 'ngắn', 'x', null)`),
+    "INVALID_BUSINESS_DATA",
+  );
+  assert.equal((await submitBusiness(biz, "Công ty TNHH Sao Mai", "0101234567")).status, "pending");
+  await expectError(createProject(biz, bizId), "row-level security");
+
+  await asUser(biz);
+  await expectError(db.query(`select public.admin_review_business($1, true)`, [bizId]), "FORBIDDEN");
+  await expectError(db.query(`update public.businesses set status = 'verified' where id = $1`, [bizId]), "permission denied");
+  await asUser(stu1);
+  await expectError(db.query(`select public.admin_review_business($1, true)`, [bizId]), "FORBIDDEN");
+
+  await asUser(admin);
+  await db.query(`select public.admin_review_business($1, true)`, [bizId]);
+  await asAdminConnection();
+  assert.equal((await one(`select status from public.businesses where id = $1`, [bizId])).status, "verified");
+});
+
+await test("a verified business publishes projects; nobody else can write them", async () => {
+  project = await createProject(biz, bizId);
+  // Another (verified) business cannot post under, or edit, someone else's company.
+  await submitBusiness(biz2, "Cửa hàng Hoa Nắng", "0109876543");
+  await asUser(admin);
+  await db.query(`select public.admin_review_business($1, true)`, [biz2Id]);
+  await expectError(createProject(biz2, bizId), "row-level security");
+  await asUser(biz2);
+  assert.equal((await db.query(`update public.projects set title = 'Dự án bị chiếm quyền' where id = $1`, [project])).affectedRows, 0);
+  await asUser(stu1);
+  assert.equal((await db.query(`update public.projects set status = 'closed' where id = $1`, [project])).affectedRows, 0);
+  await expectError(createProject(stu1, bizId), "row-level security");
+  // The owner cannot touch moderation fields or post a deadline in the past.
+  await asUser(biz);
+  await expectError(db.query(`update public.projects set moderation_note = 'ok' where id = $1`, [project]), "permission denied");
+  await expectError(
+    db.query(`update public.projects set application_deadline = now() - interval '1 day' where id = $1`, [project]),
+    "DEADLINE_IN_PAST",
+  );
+  await asAnon();
+  assert.equal((await one(`select count(*)::int as n from public.projects where id = $1`, [project])).n, 1);
+});
+
+await test("business private details are hidden; public columns are readable", async () => {
+  await asAnon();
+  const pub = await one(`select company_name, status from public.businesses where id = $1`, [bizId]);
+  assert.equal(pub.status, "verified");
+  await expectError(db.query(`select tax_code from public.businesses`), "permission denied");
+  await asUser(stu1);
+  await expectError(db.query(`select contact_email from public.businesses`), "permission denied");
+  assert.equal((await db.query(`select * from public.get_my_business()`)).rows.length, 0);
+  await expectError(db.query(`select * from public.admin_list_businesses()`), "FORBIDDEN");
+  await asUser(biz);
+  const mine = await one(`select tax_code, contact_email from public.get_my_business()`);
+  assert.deepEqual(mine, { tax_code: "0101234567", contact_email: "hr@example.test" });
+  await asUser(admin);
+  assert.ok((await db.query(`select * from public.admin_list_businesses()`)).rows.length >= 2);
+});
+
+let app1;
+let app2;
+await test("students apply once; businesses and outsiders cannot apply or read", async () => {
+  await asUser(stu1);
+  await expectError(db.query(`select public.apply_to_project($1, 'ngắn', 'x')`, [project]), "INVALID_INPUT");
+  app1 = (await one(
+    `select public.apply_to_project($1, 'Mình đã viết nội dung cho CLB truyền thông của trường 1 năm.', 'Zalo 0911111111') as id`,
+    [project],
+  )).id;
+  await expectError(
+    db.query(`select public.apply_to_project($1, 'Nộp đơn lần thứ hai cho cùng một dự án nhé.', 'Zalo 0911111111')`, [project]),
+    "ALREADY_APPLIED",
+  );
+  await asUser(biz2);
+  await expectError(
+    db.query(`select public.apply_to_project($1, 'Doanh nghiệp không thể tự ứng tuyển dự án.', 'hr@example.test')`, [project]),
+    "STUDENTS_ONLY",
+  );
+  await asUser(stu2);
+  app2 = (await one(
+    `select public.apply_to_project($1, 'Mình thiết kế Canva tốt và có thể bắt đầu ngay tuần này.', 'minh@example.test') as id`,
+    [project],
+  )).id;
+
+  // Each student sees only their own application; the business sees both; others none.
+  assert.equal((await one(`select count(*)::int as n from public.project_applications`)).n, 1);
+  await asUser(biz);
+  assert.equal((await one(`select count(*)::int as n from public.project_applications`)).n, 2);
+  await asUser(biz2);
+  assert.equal((await one(`select count(*)::int as n from public.project_applications`)).n, 0);
+  await asAnon();
+  await expectError(db.query(`select * from public.project_applications`), "permission denied");
+  await asUser(stu1);
+  await expectError(db.query(`update public.project_applications set status = 'accepted'`), "permission denied");
+});
+
+await test("only the project's business decides; seats are limited; contact is revealed on acceptance", async () => {
+  await asUser(stu1);
+  await expectError(db.query(`select public.respond_to_application($1, 'accept')`, [app1]), "APPLICATION_NOT_FOUND");
+  assert.equal((await db.query(`select * from public.application_business_contact($1)`, [app1])).rows.length, 0);
+  await asUser(biz2);
+  await expectError(db.query(`select public.respond_to_application($1, 'accept')`, [app1]), "APPLICATION_NOT_FOUND");
+
+  await asUser(biz);
+  assert.equal((await one(`select public.respond_to_application($1, 'shortlist') as s`, [app1])).s, "shortlisted");
+  await expectError(db.query(`select public.respond_to_application($1, 'promote')`, [app1]), "INVALID_DECISION");
+  assert.equal((await one(`select public.respond_to_application($1, 'accept', 'Hẹn bạn trao đổi chi tiết qua Zalo.') as s`, [app1])).s, "accepted");
+  await expectError(db.query(`select public.respond_to_application($1, 'accept')`, [app2]), "NO_POSITIONS_LEFT");
+  assert.equal((await one(`select public.respond_to_application($1, 'reject') as s`, [app2])).s, "rejected");
+  await expectError(db.query(`select public.respond_to_application($1, 'accept')`, [app2]), "INVALID_DECISION");
+
+  await asUser(stu1);
+  const contact = await one(`select * from public.application_business_contact($1)`, [app1]);
+  assert.equal(contact.contact_email, "hr@example.test");
+  await asUser(stu2);
+  assert.equal((await db.query(`select * from public.application_business_contact($1)`, [app1])).rows.length, 0);
+  assert.equal((await db.query(`select * from public.application_business_contact($1)`, [app2])).rows.length, 0);
+});
+
+await test("withdrawing frees a seat; a withdrawn student may apply again", async () => {
+  const p2 = await createProject(biz, bizId, { positions: 1 });
+  await asUser(stu2);
+  const a = (await one(
+    `select public.apply_to_project($1, 'Mình muốn thử sức với dự án nội dung này của công ty.', 'minh@example.test') as id`,
+    [p2],
+  )).id;
+  await asUser(stu1);
+  await expectError(db.query(`select public.withdraw_application($1)`, [a]), "APPLICATION_NOT_FOUND");
+  await asUser(stu2);
+  await db.query(`select public.withdraw_application($1)`, [a]);
+  await expectError(db.query(`select public.withdraw_application($1)`, [a]), "INVALID_STATUS");
+  const again = (await one(
+    `select public.apply_to_project($1, 'Mình đã sắp xếp được thời gian nên xin ứng tuyển lại.', 'minh@example.test') as id`,
+    [p2],
+  )).id;
+  assert.equal(again, a);
+  await asAdminConnection();
+  assert.equal((await one(`select status from public.project_applications where id = $1`, [a])).status, "pending");
+});
+
+await test("completion is confirmed by the business and becomes portfolio evidence", async () => {
+  await asUser(stu1);
+  await expectError(db.query(`select public.complete_application($1)`, [app1]), "APPLICATION_NOT_FOUND");
+  await asUser(biz);
+  await expectError(db.query(`select public.complete_application($1)`, [app2]), "INVALID_STATUS");
+  await db.query(`select public.complete_application($1)`, [app1]);
+  await expectError(db.query(`select public.complete_application($1)`, [app1]), "INVALID_STATUS");
+
+  await asAnon();
+  const projects = (await db.query(`select title, company_name from public.portfolio_projects($1)`, [stu1])).rows;
+  assert.deepEqual(projects, [{ title: "Viết 5 bài đăng Facebook cho quán cà phê", company_name: "Công ty TNHH Sao Mai" }]);
+  assert.equal((await one(`select completed_projects from public.portfolio_summary($1)`, [stu1])).completed_projects, 1);
+  assert.equal((await one(`select completed_projects from public.portfolio_summary($1)`, [stu2])).completed_projects, 0);
+});
+
+await test("portfolio reflects real teaching activity; verified skills follow the public rule", async () => {
+  await asAnon();
+  const summary = await one(`select teaching_hours, teaching_sessions, review_count from public.portfolio_summary($1)`, [teacher]);
+  assert.ok(summary.teaching_sessions >= 2 && summary.teaching_hours >= summary.teaching_sessions);
+  const skills = (await db.query(`select completed_sessions, review_count, is_verified from public.portfolio_skills($1)`, [teacher])).rows;
+  assert.equal(skills.length, 1);
+  // Fewer than 3 completed sessions / 2 reviews in the category -> not verified.
+  assert.equal(skills[0].is_verified, false);
+  assert.equal((await db.query(`select * from public.portfolio_skills($1)`, [stu2])).rows.length, 0);
+});
+
+await test("portfolio items: students manage their own; businesses have none", async () => {
+  await asUser(stu1);
+  const item = await one(
+    `insert into public.portfolio_items (user_id, kind, title, url, skills)
+     values ($1, 'work_sample', 'Bộ poster tuyển thành viên CLB', 'https://example.test/poster', array['Canva'])
+     returning id`,
+    [stu1],
+  );
+  await expectError(
+    db.query(`insert into public.portfolio_items (user_id, kind, title) values ($1, 'project', 'Viết hộ người khác')`, [stu2]),
+    "row-level security",
+  );
+  await expectError(
+    db.query(`insert into public.portfolio_items (user_id, kind, title, url) values ($1, 'project', 'Link không an toàn', 'javascript:alert(1)')`, [stu1]),
+    "portfolio_items_url_check",
+  );
+  await asUser(stu2);
+  assert.equal((await db.query(`update public.portfolio_items set title = 'Đã bị sửa' where id = $1`, [item.id])).affectedRows, 0);
+  assert.equal((await db.query(`delete from public.portfolio_items where id = $1`, [item.id])).affectedRows, 0);
+  await asUser(biz);
+  await expectError(
+    db.query(`insert into public.portfolio_items (user_id, kind, title) values ($1, 'project', 'Doanh nghiệp tự thêm')`, [biz]),
+    "row-level security",
+  );
+  await asAnon();
+  assert.equal((await one(`select count(*)::int as n from public.portfolio_items where user_id = $1`, [stu1])).n, 1);
+});
+
+await test("a fresh student can become a business once; active accounts cannot", async () => {
+  const fresh = await createUser("Lý Gia Bảo");
+  await asUser(fresh);
+  await db.query(`select public.register_business('Xưởng in Gia Bảo')`);
+  await expectError(db.query(`select public.register_business('Lần hai')`), "BUSINESS_EXISTS");
+  await asAdminConnection();
+  assert.equal((await one(`select role from public.profiles where id = $1`, [fresh])).role, "business");
+  assert.deepEqual(await wallet(fresh), { available: 0, reserved: 0, total_earned: 0, total_spent: 0 });
+  await asUser(stu1);
+  await expectError(db.query(`select public.register_business('Trốn vai trò')`), "ACCOUNT_HAS_ACTIVITY");
+  await asUser(teacher);
+  await expectError(db.query(`select public.register_business('Trốn vai trò')`), "ACCOUNT_HAS_ACTIVITY");
+});
+
+await test("students directory lists students only; anonymous visitors cannot read it", async () => {
+  await asUser(biz);
+  const rows = (await db.query(`select id from public.student_directory`)).rows.map((r) => r.id);
+  assert.ok(rows.includes(stu1) && !rows.includes(biz) && !rows.includes(biz2));
+  await asAnon();
+  await expectError(db.query(`select * from public.student_directory`), "permission denied");
+});
+
+await test("project reports and admin moderation: removed projects are hidden and locked", async () => {
+  await asUser(stu2);
+  await db.query(
+    `insert into public.reports (reporter_id, project_id, reason, details)
+     values ($1, $2, 'misleading', 'Mô tả thù lao không khớp với trao đổi thực tế.')`,
+    [stu2, project],
+  );
+  await asUser(biz);
+  await expectError(db.query(`select public.admin_moderate_project($1, false, 'tự gỡ')`, [project]), "FORBIDDEN");
+  await asUser(admin);
+  await db.query(`select public.admin_moderate_project($1, false, 'Thông tin thù lao gây hiểu lầm')`, [project]);
+  await asAnon();
+  assert.equal((await one(`select count(*)::int as n from public.projects where id = $1`, [project])).n, 0);
+  await asUser(biz);
+  assert.equal((await db.query(`update public.projects set status = 'open' where id = $1`, [project])).affectedRows, 0);
+  // Evidence from a removed project no longer shows on the portfolio.
+  await asAnon();
+  assert.equal((await one(`select completed_projects from public.portfolio_summary($1)`, [stu1])).completed_projects, 0);
+});
+
+await test("revoking verification closes the business's open projects", async () => {
+  await asUser(admin);
+  await db.query(`select public.admin_review_business($1, false, 'Mã số thuế không hợp lệ')`, [bizId]);
+  await asAdminConnection();
+  const open = await one(
+    `select count(*)::int as n from public.projects where business_id = $1 and status = 'open'`,
+    [bizId],
+  );
+  assert.equal(open.n, 0);
+  await expectError(createProject(biz, bizId), "row-level security");
+});
+
 await test("ledger invariant: every balance equals the sum of its transactions", async () => {
   const mismatches = await db.query(`
     select a.user_id

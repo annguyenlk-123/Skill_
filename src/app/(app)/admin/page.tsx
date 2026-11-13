@@ -4,8 +4,10 @@ import { Suspense } from "react";
 import { Search, ShieldCheck } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import {
+  getAdminBusinesses,
   getAdminListings,
   getAdminOverview,
+  getAdminProjects,
   getAdminTransactions,
   getAdminUsers,
   getBookingCases,
@@ -13,16 +15,24 @@ import {
 } from "@/lib/data/admin";
 import { adminSetSuspendedAction } from "@/lib/actions/admin";
 import { CANCEL_REASON_LABELS, REPORT_REASON_LABELS, TX_TYPE_LABELS } from "@/lib/constants";
-import { formatDate, formatDateTime, formatSessionRange, formatSigned } from "@/lib/format";
+import { formatDate, formatDateTime, formatSessionRange, formatSigned, formatVnd } from "@/lib/format";
 import { ActionButtonForm } from "@/components/forms/action-form";
 import {
   AdjustCreditsForm,
   CloseReportForm,
   ModerateListingForm,
+  ModerateProjectForm,
   ResolveBookingForm,
+  ReviewBusinessForm,
 } from "@/components/forms/admin-forms";
 import { PageHeader, StatCard } from "@/components/ui/display";
-import { Badge, BookingStatusBadge, ListingStatusBadge } from "@/components/ui/badge";
+import {
+  Badge,
+  BookingStatusBadge,
+  BusinessStatusBadge,
+  ListingStatusBadge,
+  ProjectStatusBadge,
+} from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/form";
@@ -33,7 +43,9 @@ export const metadata: Metadata = { title: "Quản trị" };
 
 const TABS = {
   cases: "Khiếu nại & tạm giữ",
-  reports: "Báo cáo bài đăng",
+  businesses: "Doanh nghiệp",
+  projects: "Dự án",
+  reports: "Báo cáo",
   listings: "Bài đăng",
   users: "Người dùng",
   transactions: "Giao dịch",
@@ -125,7 +137,7 @@ async function CasesTab() {
 async function ReportsTab() {
   const reports = await getOpenListingReports();
   if (reports.length === 0) {
-    return <EmptyState icon={<ShieldCheck />} title="Không có báo cáo bài đăng nào đang mở" />;
+    return <EmptyState icon={<ShieldCheck />} title="Không có báo cáo nào đang mở" />;
   }
   return (
     <ul className="space-y-5">
@@ -135,13 +147,21 @@ async function ReportsTab() {
             <div className="space-y-2 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="danger">{REPORT_REASON_LABELS[report.reason]}</Badge>
+                <Badge>{report.project_id ? "Dự án" : "Bài đăng kỹ năng"}</Badge>
                 {report.listing ? <ListingStatusBadge status={report.listing.status} /> : null}
+                {report.project ? <ProjectStatusBadge status={report.project.status} /> : null}
               </div>
-              <p className="text-lg font-extrabold">{report.listing?.title ?? "Bài đăng đã bị xóa"}</p>
+              <p className="text-lg font-extrabold">{report.listing?.title ?? report.project?.title ?? "Nội dung đã bị xóa"}</p>
               <p className="text-muted-foreground">
                 {report.reporter?.full_name ?? "Thành viên"} báo cáo lúc {formatDateTime(report.created_at)}
               </p>
               <p className="whitespace-pre-line">{report.details}</p>
+              {report.project ? (
+                <div className="space-y-2 border-t-2 border-dashed border-border/30 pt-3">
+                  <p className="font-bold">Xử lý dự án</p>
+                  <ModerateProjectForm projectId={report.project.id} isRemoved={report.project.status === "removed"} />
+                </div>
+              ) : null}
               {report.listing ? (
                 <div className="space-y-2 border-t-2 border-dashed border-border/30 pt-3">
                   <p className="font-bold">Xử lý bài đăng</p>
@@ -291,6 +311,114 @@ async function TransactionsTab() {
   );
 }
 
+async function BusinessesTab() {
+  const businesses = await getAdminBusinesses();
+  if (businesses.length === 0) {
+    return <EmptyState icon={<ShieldCheck />} title="Chưa có doanh nghiệp nào gửi hồ sơ" />;
+  }
+  return (
+    <ul className="space-y-5">
+      {businesses.map((business) => (
+        <li key={business.id}>
+          <Card className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="space-y-2 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <BusinessStatusBadge status={business.status} />
+                {business.submitted_at ? (
+                  <span className="text-xs text-muted-foreground">Gửi ngày {formatDate(business.submitted_at)}</span>
+                ) : null}
+              </div>
+              <p className="text-lg font-extrabold break-words">{business.company_name}</p>
+              <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                <div>
+                  <dt className="inline font-bold">Mã số thuế: </dt>
+                  <dd className="inline tabular-nums">{business.tax_code ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-bold">Lĩnh vực: </dt>
+                  <dd className="inline">{business.industry ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-bold">Người liên hệ: </dt>
+                  <dd className="inline">{business.owner?.full_name ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-bold">Email: </dt>
+                  <dd className="inline break-all">{business.contact_email ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-bold">Điện thoại: </dt>
+                  <dd className="inline">{business.contact_phone ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-bold">Website: </dt>
+                  <dd className="inline break-all">
+                    {business.website ? (
+                      <a href={business.website} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-4">
+                        {business.website}
+                      </a>
+                    ) : (
+                      "—"
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              {business.description ? <p className="whitespace-pre-line">{business.description}</p> : null}
+              {business.review_note ? (
+                <p>
+                  <strong>Ghi chú lần trước:</strong> {business.review_note}
+                </p>
+              ) : null}
+            </div>
+            <div className="rounded-base border-2 border-border bg-muted p-4">
+              <p className="mb-2 text-sm font-bold">Quyết định xác minh</p>
+              <ReviewBusinessForm businessId={business.id} isVerified={business.status === "verified"} />
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function ProjectsTab() {
+  const projects = await getAdminProjects();
+  if (projects.length === 0) return <EmptyState title="Chưa có dự án nào" />;
+  return (
+    <ul className="space-y-4">
+      {projects.map((project) => (
+        <li key={project.id}>
+          <Card className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <ProjectStatusBadge status={project.status} />
+                  <span className="text-xs text-muted-foreground">{formatDate(project.created_at)}</span>
+                </div>
+                <p className="font-extrabold break-words">{project.title}</p>
+                <p className="text-sm text-muted-foreground">
+                  {project.business?.company_name ?? "—"} · {formatVnd(project.compensation_vnd)} · {project.duration_days} ngày
+                </p>
+              </div>
+              {project.status !== "removed" ? (
+                <Link href={`/internships/${project.id}`} className="text-sm font-bold underline underline-offset-4">
+                  Xem trang công khai
+                </Link>
+              ) : null}
+            </div>
+            {project.moderation_note ? (
+              <p className="text-sm">
+                <strong>Ghi chú kiểm duyệt:</strong> {project.moderation_note}
+              </p>
+            ) : null}
+            <ModerateProjectForm projectId={project.id} isRemoved={project.status === "removed"} />
+          </Card>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchParams">) {
   // Redirects non-admins. Every admin RPC re-checks the role inside the database.
   const admin = await requireAdmin();
@@ -307,7 +435,7 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
         <StatCard label="Buổi đang mở" value={overview.activeBookings} tone="bg-blue-soft" />
         <StatCard label="Buổi hoàn thành" value={overview.completedBookings} tone="bg-lavender-soft" />
         <StatCard label="Khiếu nại chờ xử lý" value={overview.openCases} tone={overview.openCases > 0 ? "bg-danger-soft" : "bg-surface"} />
-        <StatCard label="Báo cáo bài đăng" value={overview.openReports} tone={overview.openReports > 0 ? "bg-main-soft" : "bg-surface"} />
+        <StatCard label="Báo cáo đang mở" value={overview.openReports} tone={overview.openReports > 0 ? "bg-main-soft" : "bg-surface"} />
       </div>
 
       <nav aria-label="Mục quản trị" className="flex flex-wrap gap-2">
@@ -327,6 +455,8 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
       </nav>
 
       {tab === "cases" ? <CasesTab /> : null}
+      {tab === "businesses" ? <BusinessesTab /> : null}
+      {tab === "projects" ? <ProjectsTab /> : null}
       {tab === "reports" ? <ReportsTab /> : null}
       {tab === "listings" ? <ListingsTab /> : null}
       {tab === "users" ? <UsersTab search={search} adminId={admin.id} /> : null}

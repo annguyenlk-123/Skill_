@@ -2,10 +2,13 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type {
   BookingWithRelations,
+  Business,
+  BusinessStatus,
   CreditTransaction,
   ListingStatus,
   PersonSummary,
   Profile,
+  ProjectStatus,
   Report,
 } from "@/types/domain";
 
@@ -85,6 +88,7 @@ export async function getBookingCases(): Promise<BookingCase[]> {
 
 export interface ListingReport extends Report {
   listing: { id: string; title: string; status: ListingStatus } | null;
+  project: { id: string; title: string; status: ProjectStatus } | null;
   reporter: PersonSummary | null;
 }
 
@@ -93,8 +97,9 @@ export async function getOpenListingReports(): Promise<ListingReport[]> {
   const { data, error } = await supabase
     .from("reports")
     .select(
-      `id, reporter_id, booking_id, listing_id, reported_user_id, reason, details, status, resolution_note, created_at,
+      `id, reporter_id, booking_id, listing_id, project_id, reported_user_id, reason, details, status, resolution_note, created_at,
        listing:skill_listings!reports_listing_id_fkey(id, title, status),
+       project:projects!reports_project_id_fkey(id, title, status),
        reporter:profiles!reports_reporter_id_fkey(id, full_name, avatar_url)`,
     )
     .eq("status", "open")
@@ -160,4 +165,59 @@ export async function getAdminTransactions(): Promise<AdminTransaction[]> {
     .limit(100);
   if (error) throw error;
   return data as unknown as AdminTransaction[];
+}
+
+// ---------------------------------------------------------------------------
+// Phase 2: business verification and project moderation
+// ---------------------------------------------------------------------------
+export interface AdminBusiness extends Business {
+  owner: PersonSummary | null;
+}
+
+/** Submitted businesses (pending first), including the private verification fields. */
+export async function getAdminBusinesses(): Promise<AdminBusiness[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_list_businesses");
+  if (error) throw error;
+  const rows = (data ?? []) as Business[];
+  if (rows.length === 0) return [];
+
+  const { data: owners, error: ownersError } = await supabase
+    .from("profiles")
+    .select("id, full_name, avatar_url")
+    .in("id", rows.map((row) => row.owner_id));
+  if (ownersError) throw ownersError;
+  const byId = new Map((owners as PersonSummary[]).map((owner) => [owner.id, owner]));
+  return rows.map((row) => ({ ...row, owner: byId.get(row.owner_id) ?? null }));
+}
+
+export async function countPendingBusinesses(): Promise<number> {
+  const supabase = await createClient();
+  const { count } = await supabase.from("businesses").select("id", { count: "exact", head: true }).eq("status", "pending");
+  return count ?? 0;
+}
+
+export interface AdminProject {
+  id: string;
+  title: string;
+  status: ProjectStatus;
+  moderation_note: string | null;
+  compensation_vnd: number;
+  duration_days: number;
+  created_at: string;
+  business: { id: string; company_name: string; status: BusinessStatus } | null;
+}
+
+export async function getAdminProjects(): Promise<AdminProject[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("projects")
+    .select(
+      "id, title, status, moderation_note, compensation_vnd, duration_days, created_at, business:businesses!projects_business_id_fkey(id, company_name, status)",
+    )
+    .neq("status", "draft")
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  return data as unknown as AdminProject[];
 }

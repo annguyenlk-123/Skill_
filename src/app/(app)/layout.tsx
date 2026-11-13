@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Logo } from "@/components/ui/display";
-import { MobileTabBar, SidebarNav } from "@/components/layout/nav-links";
+import { RoleMobileTabBar, RoleSidebarNav } from "@/components/layout/role-nav";
 import { SidebarUserArea, TopBarUserArea, UserAreaFallback } from "@/components/layout/user-area";
 
 /**
@@ -16,7 +16,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {/* Padding keeps the active item's hard shadow from being clipped by the scroll box. */}
         <div className="-mr-1 flex-1 overflow-y-auto pr-1 pb-1">
           <Suspense>
-            <SidebarNav />
+            <RoleSidebarNav />
           </Suspense>
         </div>
         <Suspense fallback={<UserAreaFallback />}>
@@ -36,7 +36,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       <Suspense>
-        <MobileTabBar />
+        <RoleMobileTabBar />
       </Suspense>
     </div>
   );

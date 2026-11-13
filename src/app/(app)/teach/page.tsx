@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { GraduationCap, Inbox, Pencil, Plus } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getMyListings } from "@/lib/data/listings";
 import { getMyBookings } from "@/lib/data/bookings";
 import { setListingStatusAction } from "@/lib/actions/listings";
@@ -18,7 +18,7 @@ import { Alert, EmptyState, PageSkeleton } from "@/components/ui/feedback";
 export const metadata: Metadata = { title: "Dạy kỹ năng" };
 
 async function TeachContent() {
-  const user = await requireUser("/teach");
+  const user = await requireStudent("/teach");
   const [listings, teaching] = await Promise.all([getMyListings(user.id), getMyBookings(user.id, "teacher")]);
   const pending = teaching.filter((booking) => booking.status === "pending");
 

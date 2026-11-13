@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarClock, ChevronRight, Trash2 } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireStudent } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { clearBookingHistoryAction, hideBookingAction } from "@/lib/actions/history";
 import { isBookingFinished } from "@/lib/booking-state";
@@ -46,7 +46,7 @@ function BookingRow({ booking, tab }: { booking: BookingWithRelations; tab: Tab 
 }
 
 async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "searchParams">) {
-  const user = await requireUser("/sessions");
+  const user = await requireStudent("/sessions");
   const params = await searchParams;
   const tab: Tab = params.tab === "teaching" ? "teaching" : "learning";
   const bookings = await getMyBookings(user.id, tab === "learning" ? "learner" : "teacher");

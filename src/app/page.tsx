@@ -293,17 +293,23 @@ export default function LandingPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
             <div className="space-y-5">
               <p className="inline-block rounded-full border-2 border-border bg-main px-3 py-1 text-xs font-extrabold tracking-widest text-foreground uppercase">
-                Sắp ra mắt
+                Mới
               </p>
               <h2 className="text-3xl sm:text-4xl">Từ buổi dạy đến hồ sơ năng lực và dự án thực chiến</h2>
               <p className="text-base font-medium opacity-90">
-                Số giờ dạy, đánh giá và buổi học hoàn thành của bạn sẽ trở thành hồ sơ năng lực có bằng chứng — và là
-                tấm vé đến các dự án ngắn hạn có trả phí từ doanh nghiệp.
+                Số giờ dạy, đánh giá và buổi học hoàn thành của bạn trở thành hồ sơ năng lực có bằng chứng — và là
+                tấm vé đến các dự án ngắn hạn có trả thù lao từ doanh nghiệp đã được xác minh.
               </p>
-              <p className="flex items-center gap-2 text-sm font-bold">
-                <BriefcaseBusiness className="size-5" aria-hidden="true" />
-                Tính năng đang được phát triển. Dưới đây là ví dụ minh họa.
-              </p>
+              <div className="flex flex-wrap gap-3">
+                <ButtonLink href="/internships" variant="primary">
+                  <BriefcaseBusiness aria-hidden="true" />
+                  Xem dự án đang tuyển
+                </ButtonLink>
+                <ButtonLink href="/register?type=business" variant="secondary">
+                  Tôi là doanh nghiệp
+                </ButtonLink>
+              </div>
+              <p className="text-sm font-bold opacity-90">Các thẻ bên cạnh là ví dụ minh họa, không phải dự án thật.</p>
             </div>
             <ul className="space-y-4">
               {SAMPLE_PROJECTS.map((project) => (
