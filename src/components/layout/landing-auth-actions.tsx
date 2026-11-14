@@ -10,7 +10,8 @@ export function GuestActions() {
       <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
         Đăng nhập
       </ButtonLink>
-      <ButtonLink href="/register" size="sm">
+      {/* Header buttons use the small shadow, matching the logo mark next to them. */}
+      <ButtonLink href="/register" size="sm" className="shadow-brutal-sm">
         Đăng ký
       </ButtonLink>
     </div>
@@ -31,7 +32,7 @@ export async function LandingAuthActions() {
   if (!signedIn) return <GuestActions />;
 
   return (
-    <ButtonLink href="/dashboard" size="sm">
+    <ButtonLink href="/dashboard" size="sm" className="shadow-brutal-sm">
       Vào tài khoản
       <ArrowRight aria-hidden="true" />
     </ButtonLink>

@@ -75,7 +75,7 @@ function ApplicationCard({ application, contact }: { application: MyApplication;
           action={withdrawApplicationAction}
           fields={{ id: application.id }}
           label="Rút đơn"
-          variant="ghost"
+          variant="secondary"
           confirm="Rút đơn ứng tuyển khỏi dự án này?"
         />
       ) : null}
