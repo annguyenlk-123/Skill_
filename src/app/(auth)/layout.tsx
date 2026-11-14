@@ -15,11 +15,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </span>
           </h2>
           <p className="max-w-sm text-base font-semibold">
-            Dạy 1 giờ, nhận 1 giờ kỹ năng. Dùng giờ kỹ năng để học bất cứ điều gì từ sinh viên khác.
+            Dạy 1 giờ, nhận 1 Bart. Dùng Bart để học bất cứ điều gì từ sinh viên khác.
           </p>
           <div className="brutal inline-flex items-center gap-2 bg-surface px-4 py-2 text-sm font-extrabold">
             <Sparkles className="size-4" aria-hidden="true" />
-            Tặng 2 giờ kỹ năng khi đăng ký
+            Tặng 2 Bart khi đăng ký
           </div>
         </div>
         <div aria-hidden="true">

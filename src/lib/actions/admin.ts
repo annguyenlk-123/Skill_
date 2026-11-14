@@ -49,7 +49,7 @@ export async function adminResolveBookingAction(_prev: ActionState, formData: Fo
   return run(
     "admin_resolve_booking",
     { p_booking_id: parsed.data.id, p_refund_learner: refund, p_note: parsed.data.note },
-    refund ? "Đã hoàn giờ kỹ năng cho người học." : "Đã chuyển giờ kỹ năng cho người dạy.",
+    refund ? "Đã hoàn Bart cho người học." : "Đã chuyển Bart cho người dạy.",
   );
 }
 

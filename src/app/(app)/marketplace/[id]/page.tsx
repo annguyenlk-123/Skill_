@@ -58,7 +58,7 @@ async function ListingContent({ params }: Pick<PageProps<"/marketplace/[id]">, "
                 <Users className="size-4" aria-hidden="true" />
                 {listing.completed_sessions} buổi đã hoàn thành
               </span>
-              <span>{listing.credits_per_hour} giờ kỹ năng / giờ học</span>
+              <span>{listing.credits_per_hour} Bart / giờ học</span>
             </div>
             {listing.format !== "online" && listing.location ? (
               <p className="inline-flex items-center gap-1.5 text-sm font-bold">
@@ -165,7 +165,7 @@ async function ListingContent({ params }: Pick<PageProps<"/marketplace/[id]">, "
             ) : !user ? (
               <>
                 <p className="text-sm font-medium">
-                  Có {slots.length} khung giờ đang trống. Đăng nhập để đặt lịch — tài khoản mới được tặng 2 giờ kỹ năng.
+                  Có {slots.length} khung giờ đang trống. Đăng nhập để đặt lịch — tài khoản mới được tặng 2 Bart.
                 </p>
                 <ButtonLink href={`/login?next=${encodeURIComponent(`/marketplace/${listing.id}`)}`} block>
                   Đăng nhập để đặt lịch
@@ -177,7 +177,7 @@ async function ListingContent({ params }: Pick<PageProps<"/marketplace/[id]">, "
             ) : (
               <>
                 <p className="text-sm font-bold">
-                  Số dư của bạn: <span className="bg-main px-1.5">{account?.available ?? 0} giờ kỹ năng</span>
+                  Số dư của bạn: <span className="bg-main px-1.5">{account?.available ?? 0} Bart</span>
                 </p>
                 <BookingForm
                   available={account?.available ?? 0}

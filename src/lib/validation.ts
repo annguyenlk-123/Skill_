@@ -187,7 +187,7 @@ export const adminAdjustSchema = z.object({
   id: z.uuid(),
   amount: z.coerce
     .number()
-    .int("Số giờ phải là số nguyên.")
+    .int("Số Bart phải là số nguyên.")
     .refine((value) => value !== 0 && Math.abs(value) <= 100, "Nhập số nguyên khác 0, tối đa ±100."),
   description: z.string().trim().min(5, "Lý do cần ít nhất 5 ký tự.").max(200),
 });

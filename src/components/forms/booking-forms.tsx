@@ -78,11 +78,11 @@ export function BookingForm({ slots, available }: { slots: SlotOption[]; availab
       {selected ? (
         notEnough ? (
           <Alert tone="warning">
-            Buổi học này cần {cost} giờ kỹ năng nhưng bạn chỉ còn {available}. Hãy dạy một buổi để nhận thêm.
+            Buổi học này cần {cost} Bart nhưng bạn chỉ còn {available}. Hãy dạy một buổi để nhận thêm.
           </Alert>
         ) : (
           <Alert tone="info">
-            {cost} giờ kỹ năng sẽ được <strong>tạm giữ</strong> và chỉ chuyển cho người dạy khi cả hai xác nhận
+            {cost} Bart sẽ được <strong>tạm giữ</strong> và chỉ chuyển cho người dạy khi cả hai xác nhận
             buổi học hoàn thành. Số dư sau khi đặt: {available - cost}.
           </Alert>
         )
@@ -242,7 +242,7 @@ export function DisputeForm({ bookingId, appeal = false }: { bookingId: string; 
         withReason={!appeal}
         detailsPlaceholder={
           appeal
-            ? "Giải thích vì sao bạn phải hủy sát giờ và vì sao nên được hoàn giờ kỹ năng…"
+            ? "Giải thích vì sao bạn phải hủy sát giờ và vì sao nên được hoàn Bart…"
             : "Mô tả điều đã xảy ra trong buổi học…"
         }
       />

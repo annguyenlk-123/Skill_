@@ -65,7 +65,7 @@ async function TeachContent() {
           <EmptyState
             icon={<GraduationCap />}
             title="Bạn chưa đăng kỹ năng nào"
-            description="Ai cũng có điều để dạy: Canva, Excel, tiếng Anh, một môn đại cương… Đăng kỹ năng đầu tiên để bắt đầu nhận giờ kỹ năng."
+            description="Ai cũng có điều để dạy: Canva, Excel, tiếng Anh, một môn đại cương… Đăng kỹ năng đầu tiên để bắt đầu nhận Bart."
             action={
               <ButtonLink href="/teach/new">
                 <Plus aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function TeachPage() {
       <PageHeader
         eyebrow="Dạy kỹ năng"
         title="Chia sẻ điều bạn giỏi"
-        description="Mỗi giờ dạy hoàn thành mang về 1 giờ kỹ năng. Đăng kỹ năng, mở khung giờ và nhận yêu cầu đặt lịch."
+        description="Mỗi giờ dạy hoàn thành mang về 1 Bart. Đăng kỹ năng, mở khung giờ và nhận yêu cầu đặt lịch."
         action={
           <ButtonLink href="/teach/new">
             <Plus aria-hidden="true" />

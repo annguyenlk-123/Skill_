@@ -883,6 +883,18 @@ await test("revoking verification closes the business's open projects", async ()
   await expectError(createProject(biz, bizId), "row-level security");
 });
 
+await test("currency is named Bart in ledger descriptions and notifications", async () => {
+  await asAdminConnection();
+  const bonus = await one(`select description from public.credit_transactions where user_id = $1 and type = 'signup_bonus'`, [learner]);
+  assert.equal(bonus.description, "Tặng 2 Bart chào mừng thành viên mới");
+  const leftovers = await one(
+    `select count(*)::int as n from public.credit_transactions where normalize(description, NFC) ilike '%giờ kỹ năng%'`,
+  );
+  assert.equal(leftovers.n, 0);
+  const notes = await one(`select count(*)::int as n from public.notifications where normalize(coalesce(title,'') || coalesce(body,''), NFC) ilike '%giờ kỹ năng%'`);
+  assert.equal(notes.n, 0);
+});
+
 await test("ledger invariant: every balance equals the sum of its transactions", async () => {
   const mismatches = await db.query(`
     select a.user_id

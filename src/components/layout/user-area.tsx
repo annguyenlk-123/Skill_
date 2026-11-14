@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Coins, LogOut, ShieldCheck } from "lucide-react";
+import { Building2, CircleDollarSign, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getCreditAccount } from "@/lib/data/wallet";
 import { logoutAction } from "@/lib/actions/auth";
@@ -20,11 +20,11 @@ function CreditChip({ available }: { available: number }) {
     <Link
       href="/wallet"
       className="brutal brutal-press inline-flex items-center gap-1.5 bg-main px-3 py-1.5 text-sm font-black shadow-brutal-sm"
-      aria-label={`Số dư: ${available} giờ kỹ năng`}
+      aria-label={`Số dư: ${available} Bart`}
     >
-      <Coins className="size-4" aria-hidden="true" />
+      <CircleDollarSign className="size-4" aria-hidden="true" />
       <span className="tabular-nums">{available}</span>
-      <span className="font-bold">giờ</span>
+      <span className="font-bold">Bart</span>
     </Link>
   );
 }

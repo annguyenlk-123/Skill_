@@ -40,7 +40,7 @@ export function formatSessionRange(startIso: string, endIso: string) {
 }
 
 export function formatCredits(amount: number) {
-  return `${amount} giờ kỹ năng`;
+  return `${amount} Bart`;
 }
 
 export function formatSigned(amount: number) {

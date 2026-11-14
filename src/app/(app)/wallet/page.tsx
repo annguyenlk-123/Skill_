@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowDownLeft, ArrowUpRight, Coins, Lock, ReceiptText } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CircleDollarSign, Lock, ReceiptText } from "lucide-react";
 import { requireStudent } from "@/lib/auth";
 import { getCreditAccount, getCreditTransactions } from "@/lib/data/wallet";
 import { TX_TYPE_LABELS } from "@/lib/constants";
@@ -14,7 +14,7 @@ import { EmptyState, PageSkeleton } from "@/components/ui/feedback";
 import { cn } from "@/lib/utils";
 import type { CreditTxType } from "@/types/domain";
 
-export const metadata: Metadata = { title: "Ví giờ kỹ năng" };
+export const metadata: Metadata = { title: "Ví Bart" };
 
 const TX_TONES: Record<CreditTxType, BadgeTone> = {
   signup_bonus: "main",
@@ -42,9 +42,9 @@ async function WalletContent() {
           <p className="relative text-xs font-extrabold tracking-widest uppercase">Số dư khả dụng</p>
           <p className="relative mt-3 flex items-baseline gap-3">
             <span className="text-7xl font-black tabular-nums">{available}</span>
-            <span className="text-xl font-extrabold">giờ kỹ năng</span>
+            <span className="text-xl font-extrabold">Bart</span>
           </p>
-          <p className="relative mt-4 max-w-xs text-sm font-bold">1 giờ dạy hoàn thành = 1 giờ kỹ năng. 1 giờ học = 1 giờ kỹ năng.</p>
+          <p className="relative mt-4 max-w-xs text-sm font-bold">1 giờ dạy hoàn thành = 1 Bart. 1 giờ học = 1 Bart.</p>
           <div className="relative mt-6 flex flex-wrap gap-2">
             <ButtonLink href="/marketplace" variant="secondary" size="sm">
               Dùng để học
@@ -92,7 +92,7 @@ async function WalletContent() {
         </div>
 
         {transactions.length === 0 ? (
-          <EmptyState icon={<Coins />} title="Chưa có giao dịch nào" />
+          <EmptyState icon={<CircleDollarSign />} title="Chưa có giao dịch nào" />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
@@ -156,8 +156,8 @@ export default function WalletPage() {
     <div className="space-y-8">
       <PageHeader
         eyebrow="Ví"
-        title="Ví giờ kỹ năng"
-        description="Giờ kỹ năng là đơn vị trao đổi nội bộ của Skill-Barter, không quy đổi thành tiền."
+        title="Ví Bart"
+        description="Bart là đơn vị trao đổi nội bộ của Skill-Barter, không quy đổi thành tiền."
       />
       <Suspense fallback={<PageSkeleton />}>
         <WalletContent />

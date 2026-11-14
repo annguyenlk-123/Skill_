@@ -55,7 +55,7 @@ export function ListingCard({
       <div className={cn("flex items-center justify-between gap-2 border-b-2 border-border px-4 py-2.5", HEADER_TONES[tone])}>
         <span className="truncate text-xs font-extrabold tracking-wide uppercase">{listing.category_name}</span>
         <span className="shrink-0 rounded-full border-2 border-border bg-surface px-2 py-0.5 text-xs font-black">
-          {listing.credits_per_hour} giờ kỹ năng / giờ
+          {listing.credits_per_hour} Bart / giờ
         </span>
       </div>
 

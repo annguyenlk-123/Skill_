@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Bell, BookOpen, CalendarClock, CircleCheck, Coins, GraduationCap, Star, Trash2, X } from "lucide-react";
+import { Bell, BookOpen, CalendarClock, CircleCheck, CircleDollarSign, GraduationCap, Star, Trash2, X } from "lucide-react";
 import { requireStudent } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { getMarketplaceListings, getMyListings } from "@/lib/data/listings";
@@ -74,8 +74,8 @@ async function DashboardContent() {
           <div aria-hidden="true" className="absolute -right-5 -bottom-5 size-24 rounded-full border-2 border-border bg-lavender" />
           <div className="relative">
             <p className="flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase">
-              <Coins className="size-4" aria-hidden="true" />
-              Giờ kỹ năng khả dụng
+              <CircleDollarSign className="size-4" aria-hidden="true" />
+              Bart khả dụng
             </p>
             <p className="mt-2 text-6xl font-black tabular-nums">{account?.available ?? 0}</p>
             {account && account.reserved > 0 ? (

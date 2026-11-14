@@ -132,7 +132,7 @@ export function ListingForm({ categories, listing }: { categories: SkillCategory
       </div>
 
       <p className="rounded-base border-2 border-border bg-main-soft px-3.5 py-2.5 text-sm font-bold">
-        Giá cố định: 1 giờ dạy = 1 giờ kỹ năng. Buổi học dài 1, 2 hoặc 3 giờ tùy khung giờ bạn mở.
+        Giá cố định: 1 giờ dạy = 1 Bart. Buổi học dài 1, 2 hoặc 3 giờ tùy khung giờ bạn mở.
       </p>
 
       <FormMessage state={state} />

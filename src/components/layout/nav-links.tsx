@@ -40,7 +40,7 @@ const STUDENT_ITEMS: NavItem[] = [
   { href: "/internships", label: "Dự án thực chiến", short: "Dự án", icon: BriefcaseBusiness },
   // On phones the wallet is reached through the balance chip in the top bar,
   // which frees a tab for the portfolio.
-  { href: "/wallet", label: "Ví giờ kỹ năng", short: "Ví", icon: Wallet, desktopOnly: true },
+  { href: "/wallet", label: "Ví Bart", short: "Ví", icon: Wallet, desktopOnly: true },
   { href: "/portfolio", label: "Hồ sơ năng lực", short: "Năng lực", icon: IdCard },
   { href: "/profile", label: "Hồ sơ của tôi", short: "Hồ sơ", icon: UserRound, desktopOnly: true },
 ];

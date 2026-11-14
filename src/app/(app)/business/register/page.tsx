@@ -17,7 +17,7 @@ async function ConvertContent() {
     <div className="space-y-6">
       <Alert tone="warning" title="Chỉ dành cho tài khoản mới">
         Bạn chỉ chuyển được khi tài khoản chưa đăng kỹ năng, chưa đặt buổi học và chưa ứng tuyển dự án nào. Sau khi
-        chuyển, tài khoản không còn giờ kỹ năng và không thể chuyển ngược lại.
+        chuyển, tài khoản không còn Bart và không thể chuyển ngược lại.
       </Alert>
       <Card>
         <ConvertBusinessForm />
