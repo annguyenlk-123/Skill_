@@ -26,7 +26,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b-2 border-border bg-background px-4 py-3 lg:hidden">
-          <Logo />
+          {/* Phones: mark only, so the balance, avatar and actions always fit. */}
+          <Logo className="max-sm:[&>span:last-child]:sr-only" />
           <Suspense fallback={<UserAreaFallback />}>
             <TopBarUserArea />
           </Suspense>

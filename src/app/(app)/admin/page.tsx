@@ -429,7 +429,7 @@ async function AdminContent({ searchParams }: Pick<PageProps<"/admin">, "searchP
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <StatCard label="Người dùng" value={overview.users} />
         <StatCard label="Bài đang hiển thị" value={overview.publishedListings} tone="bg-mint-soft" />
         <StatCard label="Buổi đang mở" value={overview.activeBookings} tone="bg-blue-soft" />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Coins, LogOut } from "lucide-react";
+import { Building2, Coins, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getCreditAccount } from "@/lib/data/wallet";
 import { logoutAction } from "@/lib/actions/auth";
@@ -92,8 +92,8 @@ export async function TopBarUserArea() {
   return (
     <div className="flex items-center gap-2">
       {user.profile.role === "admin" ? (
-        <ButtonLink href="/admin" variant="lavender" size="sm">
-          Quản trị
+        <ButtonLink href="/admin" variant="lavender" size="icon" className="size-9 shadow-brutal-sm" aria-label="Quản trị">
+          <ShieldCheck aria-hidden="true" />
         </ButtonLink>
       ) : null}
       {user.profile.role === "business" ? null : <CreditChip available={available} />}

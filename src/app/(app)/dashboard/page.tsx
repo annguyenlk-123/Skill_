@@ -291,14 +291,6 @@ async function DashboardContent() {
           </ul>
         )}
       </section>
-
-      <Card tone="lavender-soft" className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-extrabold">Dự án thực chiến & hồ sơ năng lực</p>
-          <p className="text-sm">Sắp ra mắt ở giai đoạn tiếp theo — mỗi buổi dạy hôm nay sẽ là bằng chứng năng lực của bạn.</p>
-        </div>
-        <span className="rounded-full border-2 border-border bg-surface px-3 py-1 text-xs font-black">Sắp ra mắt</span>
-      </Card>
     </div>
   );
 }

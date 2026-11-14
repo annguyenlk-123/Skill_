@@ -10,7 +10,8 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
       <span className="brutal flex size-9 items-center justify-center bg-main shadow-brutal-sm">
         <ArrowLeftRight className="size-5" aria-hidden="true" />
       </span>
-      <span className="text-lg">Skill-Barter</span>
+      {/* On very narrow phones only the mark shows, so header actions never overflow. */}
+      <span className="text-lg whitespace-nowrap max-[359px]:sr-only">Skill-Barter</span>
     </Link>
   );
 }

@@ -38,8 +38,10 @@ const STUDENT_ITEMS: NavItem[] = [
   { href: "/teach", label: "Dạy kỹ năng", short: "Dạy", icon: GraduationCap },
   { href: "/sessions", label: "Buổi học", short: "Buổi học", icon: CalendarClock },
   { href: "/internships", label: "Dự án thực chiến", short: "Dự án", icon: BriefcaseBusiness },
-  { href: "/wallet", label: "Ví giờ kỹ năng", short: "Ví", icon: Wallet },
-  { href: "/portfolio", label: "Hồ sơ năng lực", short: "Năng lực", icon: IdCard, desktopOnly: true },
+  // On phones the wallet is reached through the balance chip in the top bar,
+  // which frees a tab for the portfolio.
+  { href: "/wallet", label: "Ví giờ kỹ năng", short: "Ví", icon: Wallet, desktopOnly: true },
+  { href: "/portfolio", label: "Hồ sơ năng lực", short: "Năng lực", icon: IdCard },
   { href: "/profile", label: "Hồ sơ của tôi", short: "Hồ sơ", icon: UserRound, desktopOnly: true },
 ];
 

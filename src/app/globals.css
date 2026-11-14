@@ -2,18 +2,20 @@
 
 /*
  * Skill-Barter design system — Neo-Brutalism
- * Warm off-white surfaces, yellow primary accent, cobalt / pink / lavender support
+ * White surfaces with neutral greys, yellow primary accent, cobalt / pink / lavender support
  * colours, solid black outlines and hard offset shadows (no blur).
  * Every page must use these tokens — do not hardcode colours in components.
  */
 @theme {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: #fffaf0;
+  /* Pure white page with neutral greys: maximum contrast for the black outlines
+     and saturated accents (Duolingo-style). No cream / beige tints. */
+  --color-background: #ffffff;
   --color-surface: #ffffff;
   --color-foreground: #111111;
-  --color-muted: #f3ecdc;
-  --color-muted-foreground: #55524b;
+  --color-muted: #f2f2f2;
+  --color-muted-foreground: #4b4b4b;
   --color-border: #111111;
 
   --color-main: #ffd23f;
