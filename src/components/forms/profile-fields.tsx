@@ -3,6 +3,25 @@ import type { Profile, University } from "@/types/domain";
 
 type Errors = Record<string, string[] | undefined>;
 
+const CITY_ORDER = ["Hà Nội", "TP. Hồ Chí Minh"];
+
+/**
+ * Groups universities by city for <optgroup>s: Hà Nội and TP. Hồ Chí Minh first,
+ * other cities alphabetically, entries without a city ("Trường khác") last.
+ */
+function groupByCity(universities: University[]): [string | null, University[]][] {
+  const groups = new Map<string | null, University[]>();
+  for (const university of universities) {
+    const list = groups.get(university.city) ?? [];
+    list.push(university);
+    groups.set(university.city, list);
+  }
+  const rank = (city: string | null) => (city === null ? 1e6 : CITY_ORDER.includes(city) ? CITY_ORDER.indexOf(city) : 100);
+  return [...groups.entries()]
+    .map(([city, list]) => [city, list.sort((a, b) => a.name.localeCompare(b.name, "vi"))] as [string | null, University[]])
+    .sort(([a], [b]) => rank(a) - rank(b) || (a ?? "").localeCompare(b ?? "", "vi"));
+}
+
 /**
  * Profile inputs shared by the registration form and the profile editor.
  * Tags (interests / skills) are entered as comma-separated text.
@@ -30,11 +49,23 @@ export function ProfileFields({
         {(props) => (
           <Select {...props} defaultValue={profile?.university_id ?? ""}>
             <option value="">— Chọn trường —</option>
-            {universities.map((university) => (
-              <option key={university.id} value={university.id}>
-                {university.name}
-              </option>
-            ))}
+            {groupByCity(universities).map(([city, items]) =>
+              city ? (
+                <optgroup key={city} label={city}>
+                  {items.map((university) => (
+                    <option key={university.id} value={university.id}>
+                      {university.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : (
+                items.map((university) => (
+                  <option key={university.id} value={university.id}>
+                    {university.name}
+                  </option>
+                ))
+              ),
+            )}
           </Select>
         )}
       </Field>
