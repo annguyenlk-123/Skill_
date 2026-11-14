@@ -18,6 +18,7 @@ import { getOrigin } from "@/lib/origin";
 import { PORTFOLIO_KIND_LABELS, VERIFIED_SKILL_RULE } from "@/lib/constants";
 import { formatDate, formatRating } from "@/lib/format";
 import { Avatar, Rating, Stars, StatCard } from "@/components/ui/display";
+import { ShareLink } from "@/components/ui/share-link";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
@@ -49,13 +50,14 @@ async function PortfolioContent({ params }: Pick<PageProps<"/portfolio/[userId]"
     <div className="space-y-8">
       <Card tone="main-soft" className="dot-grid space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex min-w-0 items-center gap-4">
-            <Avatar name={owner.full_name} size="lg" />
-            <div className="min-w-0 space-y-1">
-              <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Hồ sơ năng lực</p>
-              <h1 className="text-3xl break-words sm:text-4xl">{owner.full_name}</h1>
-              <p className="text-sm font-medium">{school || "Sinh viên"}</p>
+          <div className="min-w-0 space-y-2">
+            <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Hồ sơ năng lực</p>
+            {/* The avatar is centred on the name only, not on the whole text block. */}
+            <div className="flex min-w-0 items-center gap-4">
+              <Avatar name={owner.full_name} size="lg" />
+              <h1 className="min-w-0 text-3xl break-words sm:text-4xl">{owner.full_name}</h1>
             </div>
+            <p className="text-sm font-medium">{school || "Sinh viên"}</p>
           </div>
           {isOwner ? (
             <div className="flex shrink-0 flex-wrap gap-2">
@@ -88,10 +90,7 @@ async function PortfolioContent({ params }: Pick<PageProps<"/portfolio/[userId]"
         </div>
 
         {isOwner ? (
-          <p className="text-sm">
-            <strong>Liên kết chia sẻ:</strong>{" "}
-            <span className="break-all select-all">{`${origin}/portfolio/${owner.id}`}</span>
-          </p>
+          <ShareLink url={`${origin}/portfolio/${owner.id}`} />
         ) : null}
       </Card>
 
