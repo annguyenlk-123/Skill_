@@ -232,7 +232,7 @@ async function PortfolioContent({ params }: Pick<PageProps<"/portfolio/[userId]"
           <div className="space-y-1">
             <CardTitle>Kinh nghiệm và sản phẩm tự khai</CardTitle>
             <CardDescription>
-              Phần này do sinh viên tự cung cấp và chưa được Skill-Barter kiểm chứng. Hãy xem sản phẩm qua đường dẫn kèm theo.
+              Phần này do sinh viên tự cung cấp và chưa được Miceskill kiểm chứng. Hãy xem sản phẩm qua đường dẫn kèm theo.
             </CardDescription>
           </div>
           {isOwner ? (

@@ -12,7 +12,7 @@ import type {
   TeachingFormat,
 } from "@/types/domain";
 
-export const APP_NAME = "Skill-Barter";
+export const APP_NAME = "Miceskill";
 export const TIME_ZONE = "Asia/Ho_Chi_Minh";
 /** Vietnam has no DST, so a fixed offset is safe when parsing local form input. */
 export const TIME_ZONE_OFFSET = "+07:00";

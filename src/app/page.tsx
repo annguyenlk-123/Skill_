@@ -65,7 +65,7 @@ const TRUST = [
 
 const FAQ = [
   {
-    q: "Skill-Barter có mất phí không?",
+    q: "Miceskill có mất phí không?",
     a: "Trao đổi kỹ năng giữa sinh viên không dùng tiền. Bạn dạy để nhận Bart và dùng Bart để học.",
   },
   {
@@ -159,7 +159,7 @@ export default function LandingPage() {
                 </span>
               </h1>
               <p className="text-base font-medium text-muted-foreground">
-                Skill-Barter là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
+                Miceskill là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
                 <strong className="text-foreground">1 giờ dạy = 1 Bart</strong> để học bất cứ điều gì từ bạn khác.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -381,7 +381,7 @@ export default function LandingPage() {
             <h2 className="text-4xl sm:text-5xl">Bạn giỏi điều gì? Dạy thử một giờ nhé.</h2>
             <p className="max-w-xl font-semibold">Tạo tài khoản, nhận 2 Bart và đặt buổi học đầu tiên ngay hôm nay.</p>
             <ButtonLink href="/register" size="lg" variant="secondary">
-              Tham gia Skill-Barter
+              Tham gia Miceskill
               <ArrowRight aria-hidden="true" />
             </ButtonLink>
           </div>
@@ -391,7 +391,7 @@ export default function LandingPage() {
       <footer className="border-t-2 border-border bg-foreground px-4 py-10 text-background sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:justify-between">
           <div className="max-w-sm space-y-3">
-            <p className="text-xl font-black">Skill-Barter</p>
+            <p className="text-xl font-black">Miceskill</p>
             <p className="text-sm opacity-80">
               Kỹ năng của bạn là tiền tệ. Thời gian của bạn tạo ra giá trị. Đóng góp của bạn xây dựng tương lai.
             </p>
@@ -406,7 +406,7 @@ export default function LandingPage() {
           </nav>
         </div>
         <p className="mx-auto mt-8 max-w-6xl border-t border-background/20 pt-6 text-xs opacity-70">
-          Skill-Barter đang ở giai đoạn thử nghiệm (MVP). Nội dung gắn nhãn “Dữ liệu mẫu” chỉ nhằm minh họa.
+          Miceskill đang ở giai đoạn thử nghiệm (MVP). Nội dung gắn nhãn “Dữ liệu mẫu” chỉ nhằm minh họa.
         </p>
       </footer>
     </>

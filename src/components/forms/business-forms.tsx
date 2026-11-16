@@ -302,7 +302,7 @@ export function ProjectForm({
       </div>
 
       <p className="rounded-base border-2 border-border bg-main-soft px-3.5 py-2.5 text-sm font-bold">
-        Thù lao do doanh nghiệp và sinh viên tự thanh toán trực tiếp với nhau. Skill-Barter không giữ hay chuyển tiền.
+        Thù lao do doanh nghiệp và sinh viên tự thanh toán trực tiếp với nhau. Miceskill không giữ hay chuyển tiền.
       </p>
 
       <FormMessage state={state} />

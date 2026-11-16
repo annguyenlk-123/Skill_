@@ -11,8 +11,8 @@ const beVietnam = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: {
-    default: "Skill-Barter — Đổi kỹ năng, không mất phí",
-    template: "%s | Skill-Barter",
+    default: "Miceskill — Đổi kỹ năng, không mất phí",
+    template: "%s | Miceskill",
   },
   description:
     "Nền tảng trao đổi kỹ năng dành cho sinh viên Việt Nam. Dạy điều bạn giỏi để nhận Bart, dùng Bart để học điều bạn muốn.",

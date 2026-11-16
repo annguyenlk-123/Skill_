@@ -243,7 +243,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/internships/[id]">, "
           </Card>
 
           <Alert tone="info" title="Thanh toán ngoài nền tảng">
-            Thù lao do doanh nghiệp và sinh viên tự thỏa thuận và thanh toán trực tiếp. Skill-Barter không giữ hay chuyển
+            Thù lao do doanh nghiệp và sinh viên tự thỏa thuận và thanh toán trực tiếp. Miceskill không giữ hay chuyển
             tiền, và không thu phí.
           </Alert>
         </div>

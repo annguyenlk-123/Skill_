@@ -98,7 +98,7 @@ export function PageSkeleton({ cards = 3 }: { cards?: number }) {
 }
 
 /**
- * True when Supabase answered but the Skill-Barter tables do not exist yet
+ * True when Supabase answered but the Miceskill tables do not exist yet
  * (PostgREST PGRST205 / Postgres 42P01), i.e. the migrations were not run.
  */
 export function isMissingSchemaError(error: unknown) {
@@ -117,7 +117,7 @@ export function MigrationNotice() {
         <div className="space-y-3">
           <h2 className="text-xl">Đã kết nối Supabase, nhưng database còn trống</h2>
           <p className="text-sm font-medium">
-            Các bảng của Skill-Barter chưa được tạo. Mở <strong>SQL Editor</strong> trong Supabase Dashboard và chạy
+            Các bảng của Miceskill chưa được tạo. Mở <strong>SQL Editor</strong> trong Supabase Dashboard và chạy
             lần lượt 3 file trong thư mục <code className="font-bold">supabase/migrations</code>, đúng thứ tự:
           </p>
           <ol className="list-decimal space-y-1 pl-5 text-sm font-bold">

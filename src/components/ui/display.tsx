@@ -1,17 +1,19 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeftRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { cn, initials } from "@/lib/utils";
 import { formatRating } from "@/lib/format";
 
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2 font-black tracking-tight", className)}>
-      <span className="brutal flex size-9 items-center justify-center bg-main shadow-brutal-sm">
-        <ArrowLeftRight className="size-5" aria-hidden="true" />
+      {/* Mascot logo (square image in /public) inside the original square brutal box. */}
+      <span className="brutal flex size-9 shrink-0 items-center justify-center overflow-hidden bg-surface shadow-brutal-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-128.png" alt="" width={36} height={36} className="size-full object-cover" />
       </span>
       {/* On very narrow phones only the mark shows, so header actions never overflow. */}
-      <span className="text-lg whitespace-nowrap max-[359px]:sr-only">Skill-Barter</span>
+      <span className="text-lg whitespace-nowrap max-[359px]:sr-only">Miceskill</span>
     </Link>
   );
 }

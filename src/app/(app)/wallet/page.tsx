@@ -157,7 +157,7 @@ export default function WalletPage() {
       <PageHeader
         eyebrow="Ví"
         title="Ví Bart"
-        description="Bart là đơn vị trao đổi nội bộ của Skill-Barter, không quy đổi thành tiền."
+        description="Bart là đơn vị trao đổi nội bộ của Miceskill, không quy đổi thành tiền."
       />
       <Suspense fallback={<PageSkeleton />}>
         <WalletContent />
