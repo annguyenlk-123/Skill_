@@ -2,8 +2,10 @@
 
 /*
  * Skill-Barter design system — Neo-Brutalism
- * White surfaces with neutral greys, yellow primary accent, cobalt / pink / lavender support
- * colours, solid black outlines and hard offset shadows (no blur).
+ * White surfaces with neutral greys, a pink + green accent palette, solid black
+ * outlines and hard offset shadows (no blur).
+ * Palette: #FFE6F0 · #FFB3D0 · #F98093 (pinks) · #F4FDCE · #699407 · #384704 (greens).
+ * Token names (main, blue, mint…) are kept for compatibility; their values follow the palette.
  * Every page must use these tokens — do not hardcode colours in components.
  */
 @theme {
@@ -18,16 +20,19 @@
   --color-muted-foreground: #4b4b4b;
   --color-border: #111111;
 
-  --color-main: #ffd23f;
-  --color-main-soft: #fff1b8;
-  --color-blue: #2f5bff;
-  --color-blue-soft: #c9d6ff;
-  --color-pink: #ff7ab6;
-  --color-pink-soft: #ffd3e6;
-  --color-lavender: #b9a7ff;
-  --color-lavender-soft: #e6dfff;
-  --color-mint: #7be0ad;
-  --color-mint-soft: #d2f5e3;
+  /* Primary accent (buttons, active nav, balance chip): pink, black text. */
+  --color-main: #ffb3d0;
+  --color-main-soft: #ffe6f0;
+  /* Strong accent used with WHITE text (blue buttons, highlight cards): dark olive. */
+  --color-blue: #384704;
+  --color-blue-soft: #f4fdce;
+  --color-pink: #f98093;
+  --color-pink-soft: #ffe6f0;
+  --color-lavender: #699407;
+  --color-lavender-soft: #f4fdce;
+  /* Success / positive (+Bart, completed): green, black text. */
+  --color-mint: #699407;
+  --color-mint-soft: #f4fdce;
   --color-danger: #ff5c5c;
   --color-danger-soft: #ffd9d9;
 
