@@ -58,7 +58,7 @@ export function BusinessRegisterForm() {
 export function ConvertBusinessForm() {
   const { state, pending, formProps } = useActionForm(convertToBusinessAction, {
     confirm:
-      "Chuyển tài khoản này thành tài khoản doanh nghiệp? Bạn sẽ không dùng được các tính năng dạy/học bằng Bart, và không thể chuyển ngược lại.",
+      "Chuyển tài khoản này thành tài khoản doanh nghiệp? Bạn sẽ không dùng được các tính năng dạy/học bằng Cheese, và không thể chuyển ngược lại.",
   });
   return (
     <form {...formProps} className="flex flex-col gap-4">

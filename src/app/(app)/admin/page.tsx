@@ -69,7 +69,7 @@ async function CasesTab() {
                 <div className="flex flex-wrap items-center gap-2">
                   <BookingStatusBadge status={booking.status} />
                   {isHold ? <Badge tone="main">Tạm giữ do hủy sát giờ</Badge> : null}
-                  <Badge>{booking.credits} Bart</Badge>
+                  <Badge>{booking.credits} Cheese</Badge>
                 </div>
                 <p className="text-lg font-extrabold">{booking.listing?.title ?? "Buổi học"}</p>
                 <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
@@ -104,7 +104,7 @@ async function CasesTab() {
                 </dl>
                 {openReports.length === 0 ? (
                   <p className="rounded-base border-2 border-dashed border-border p-3 text-sm text-muted-foreground">
-                    Chưa có khiếu nại nào được gửi cho buổi học này. Người dạy có thể tự nhận Bart sau 72 giờ kể từ
+                    Chưa có khiếu nại nào được gửi cho buổi học này. Người dạy có thể tự nhận Cheese sau 72 giờ kể từ
                     lúc hủy.
                   </p>
                 ) : (
@@ -258,7 +258,7 @@ async function UsersTab({ search, adminId }: { search?: string; adminId: string 
                   ) : null}
                 </div>
                 <details>
-                  <summary className="cursor-pointer text-sm font-bold">Điều chỉnh Bart</summary>
+                  <summary className="cursor-pointer text-sm font-bold">Điều chỉnh Cheese</summary>
                   <div className="pt-3">
                     <AdjustCreditsForm userId={user.id} />
                   </div>
@@ -471,7 +471,7 @@ export default function AdminPage({ searchParams }: PageProps<"/admin">) {
       <PageHeader
         eyebrow="Quản trị"
         title="Kiểm duyệt và giám sát"
-        description="Giải quyết khiếu nại, kiểm duyệt bài đăng, quản lý người dùng và theo dõi sổ giao dịch Bart."
+        description="Giải quyết khiếu nại, kiểm duyệt bài đăng, quản lý người dùng và theo dõi sổ giao dịch Cheese."
       />
       <Suspense fallback={<PageSkeleton cards={6} />}>
         <AdminContent searchParams={searchParams} />

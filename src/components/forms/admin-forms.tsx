@@ -15,7 +15,7 @@ import { FormMessage } from "@/components/ui/feedback";
 /** Decide where the credits of a disputed / held booking go. */
 export function ResolveBookingForm({ bookingId }: { bookingId: string }) {
   const { state, pending, formProps } = useActionForm(adminResolveBookingAction, {
-    confirm: "Quyết định này sẽ chuyển Bart và không thể hoàn tác. Tiếp tục?",
+    confirm: "Quyết định này sẽ chuyển Cheese và không thể hoàn tác. Tiếp tục?",
   });
   if (state.ok) return <FormMessage state={state} />;
   return (
@@ -89,7 +89,7 @@ export function AdjustCreditsForm({ userId }: { userId: string }) {
     <form {...formProps} className="flex flex-col gap-3">
       <input type="hidden" name="id" value={userId} />
       <div className="grid gap-3 sm:grid-cols-[120px_minmax(0,1fr)]">
-        <Field label="Số Bart (±)" name="amount" errors={errors.amount} required>
+        <Field label="Số Cheese (±)" name="amount" errors={errors.amount} required>
           {(props) => <Input {...props} type="number" step={1} min={-100} max={100} placeholder="+1" />}
         </Field>
         <Field label="Lý do" name="description" errors={errors.description} required>

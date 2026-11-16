@@ -65,7 +65,7 @@ export function RegisterForm({ universities }: { universities: University[] }) {
       <ProfileFields universities={universities} errors={errors} />
       <FormMessage state={state} />
       <PendingButton pending={pending} size="lg" block pendingLabel="Đang tạo tài khoản…">
-        Tạo tài khoản và nhận 2 Bart
+        Tạo tài khoản và nhận 2 Cheese
       </PendingButton>
     </form>
   );

@@ -235,7 +235,7 @@ export default function MarketplacePage({ searchParams }: PageProps<"/marketplac
       <PageHeader
         eyebrow="Chợ kỹ năng"
         title="Khám phá kỹ năng"
-        description="Tìm một bạn sinh viên có thể dạy điều bạn muốn học. Mỗi giờ học tốn 1 Bart."
+        description="Tìm một bạn sinh viên có thể dạy điều bạn muốn học. Mỗi giờ học tốn 1 Cheese."
         action={<ButtonLink href="/teach/new">Đăng kỹ năng</ButtonLink>}
       />
       <Suspense fallback={<PageSkeleton cards={6} />}>

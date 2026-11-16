@@ -883,12 +883,12 @@ await test("revoking verification closes the business's open projects", async ()
   await expectError(createProject(biz, bizId), "row-level security");
 });
 
-await test("currency is named Bart in ledger descriptions and notifications", async () => {
+await test("currency is named Cheese in ledger descriptions and notifications", async () => {
   await asAdminConnection();
   const bonus = await one(`select description from public.credit_transactions where user_id = $1 and type = 'signup_bonus'`, [learner]);
-  assert.equal(bonus.description, "Tặng 2 Bart chào mừng thành viên mới");
+  assert.equal(bonus.description, "Tặng 2 Cheese chào mừng thành viên mới");
   const leftovers = await one(
-    `select count(*)::int as n from public.credit_transactions where normalize(description, NFC) ilike '%giờ kỹ năng%'`,
+    `select count(*)::int as n from public.credit_transactions where normalize(description, NFC) ilike '%giờ kỹ năng%' or description ~ '\\mBart\\M'`,
   );
   assert.equal(leftovers.n, 0);
   const notes = await one(`select count(*)::int as n from public.notifications where normalize(coalesce(title,'') || coalesce(body,''), NFC) ilike '%giờ kỹ năng%'`);

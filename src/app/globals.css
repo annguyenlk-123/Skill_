@@ -30,8 +30,10 @@
   --color-pink-soft: #ffe6f0;
   --color-lavender: #699407;
   --color-lavender-soft: #f4fdce;
-  /* Success / positive (+Bart, completed): green, black text. */
+  /* Success / positive (+Cheese, completed): green, black text. */
   --color-mint: #699407;
+  /* Light green taken from the mouse logo background (black text). */
+  --color-leaf: #a8bf5b;
   --color-mint-soft: #f4fdce;
   --color-danger: #ff5c5c;
   --color-danger-soft: #ffd9d9;

@@ -38,7 +38,7 @@ function BookingRow({ booking, tab }: { booking: BookingWithRelations; tab: Tab 
       </div>
       <div className="flex shrink-0 flex-col items-end gap-2">
         <BookingStatusBadge status={booking.status} />
-        <span className="text-xs font-bold text-muted-foreground">{booking.credits} Bart</span>
+        <span className="text-xs font-bold text-muted-foreground">{booking.credits} Cheese</span>
       </div>
       <ChevronRight className="hidden size-5 shrink-0 sm:block" aria-hidden="true" />
     </Link>
@@ -78,7 +78,7 @@ async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "s
           title={tab === "learning" ? "Bạn chưa đặt buổi học nào" : "Chưa có ai đặt lịch học với bạn"}
           description={
             tab === "learning"
-              ? "Khám phá chợ kỹ năng và đặt buổi học đầu tiên bằng 2 Bart được tặng."
+              ? "Khám phá chợ kỹ năng và đặt buổi học đầu tiên bằng 2 Cheese được tặng."
               : "Đăng kỹ năng và mở khung giờ để người học có thể đặt lịch."
           }
           action={
@@ -120,7 +120,7 @@ async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "s
                     <ConfirmSubmitButton
                       variant="secondary"
                       size="sm"
-                      confirmText="Xóa toàn bộ lịch sử buổi học khỏi danh sách của bạn? Bart và đánh giá không bị ảnh hưởng."
+                      confirmText="Xóa toàn bộ lịch sử buổi học khỏi danh sách của bạn? Cheese và đánh giá không bị ảnh hưởng."
                     >
                       <Trash2 aria-hidden="true" />
                       Xóa lịch sử

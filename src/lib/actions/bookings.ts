@@ -78,7 +78,7 @@ export async function respondToBookingAction(_prev: ActionState, formData: FormD
     ok: true,
     message: accept
       ? "Đã xác nhận buổi học."
-      : "Đã từ chối yêu cầu. Bart được hoàn lại đầy đủ cho người học.",
+      : "Đã từ chối yêu cầu. Cheese được hoàn lại đầy đủ cho người học.",
   };
 }
 
@@ -113,8 +113,8 @@ export async function cancelBookingAction(_prev: ActionState, formData: FormData
     ok: true,
     message:
       result.data === "refunded"
-        ? "Đã hủy buổi học. Bart được hoàn lại 100% cho người học."
-        : "Đã hủy buổi học. Vì hủy khi còn dưới 12 tiếng, Bart không được hoàn tự động — bạn có thể gửi khiếu nại trong 72 giờ.",
+        ? "Đã hủy buổi học. Cheese được hoàn lại 100% cho người học."
+        : "Đã hủy buổi học. Vì hủy khi còn dưới 12 tiếng, Cheese không được hoàn tự động — bạn có thể gửi khiếu nại trong 72 giờ.",
   };
 }
 
@@ -134,7 +134,7 @@ export async function requestMutualCancelAction(_prev: ActionState, formData: Fo
     ok: true,
     message:
       result.data === "cancelled"
-        ? "Hai bên đã đồng ý hủy. Bart được hoàn 100% cho người học."
+        ? "Hai bên đã đồng ý hủy. Cheese được hoàn 100% cho người học."
         : "Đã gửi đề nghị hủy. Buổi học sẽ được hủy và hoàn 100% khi đối phương đồng ý.",
   };
 }
@@ -168,7 +168,7 @@ export async function confirmCompletionAction(_prev: ActionState, formData: Form
     ok: true,
     message:
       result.data === "completed"
-        ? "Buổi học đã hoàn thành. Bart đã được chuyển cho người dạy."
+        ? "Buổi học đã hoàn thành. Cheese đã được chuyển cho người dạy."
         : "Đã ghi nhận xác nhận của bạn. Đang chờ đối phương xác nhận.",
   };
 }
@@ -201,7 +201,7 @@ export async function settleLateCancellationAction(_prev: ActionState, formData:
   if (result.failure) return result.failure;
 
   revalidatePath("/", "layout");
-  return { ok: true, message: "Đã nhận Bart bù cho buổi học bị hủy sát giờ." };
+  return { ok: true, message: "Đã nhận Cheese bù cho buổi học bị hủy sát giờ." };
 }
 
 export async function submitReviewAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

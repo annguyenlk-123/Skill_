@@ -5,7 +5,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   Code,
-  CircleDollarSign,
+  Cheese,
   GraduationCap,
   IdCard,
   Languages,
@@ -30,8 +30,8 @@ import { cn } from "@/lib/utils";
 
 const STEPS = [
   { icon: GraduationCap, title: "Chia sẻ kỹ năng", text: "Đăng điều bạn giỏi và mở khung giờ rảnh.", tone: "bg-main" },
-  { icon: CircleDollarSign, title: "Nhận Bart", text: "Dạy xong 1 giờ, bạn nhận 1 Bart.", tone: "bg-mint" },
-  { icon: BookOpen, title: "Học điều mới", text: "Dùng Bart để học từ sinh viên khác.", tone: "bg-pink" },
+  { icon: Cheese, title: "Nhận Cheese", text: "Dạy xong 1 giờ, bạn nhận 1 Cheese.", tone: "bg-mint" },
+  { icon: BookOpen, title: "Học điều mới", text: "Dùng Cheese để học từ sinh viên khác.", tone: "bg-pink" },
   { icon: IdCard, title: "Xây hồ sơ năng lực", text: "Mỗi buổi dạy là một bằng chứng năng lực thật.", tone: "bg-lavender" },
 ];
 
@@ -48,8 +48,8 @@ const CATEGORIES = [
 const TRUST = [
   {
     icon: Scale,
-    title: "Bart được giữ an toàn",
-    text: "Khi đặt lịch, Bart chỉ được tạm giữ. Người dạy chỉ nhận khi cả hai xác nhận buổi học hoàn thành.",
+    title: "Cheese được giữ an toàn",
+    text: "Khi đặt lịch, Cheese chỉ được tạm giữ. Người dạy chỉ nhận khi cả hai xác nhận buổi học hoàn thành.",
   },
   {
     icon: UserCheck,
@@ -59,22 +59,22 @@ const TRUST = [
   {
     icon: ShieldCheck,
     title: "Khiếu nại có người xử lý",
-    text: "Buổi học có vấn đề? Gửi khiếu nại để quản trị viên xem xét và hoàn Bart khi hợp lý.",
+    text: "Buổi học có vấn đề? Gửi khiếu nại để quản trị viên xem xét và hoàn Cheese khi hợp lý.",
   },
 ];
 
 const FAQ = [
   {
     q: "Miceskill có mất phí không?",
-    a: "Trao đổi kỹ năng giữa sinh viên không dùng tiền. Bạn dạy để nhận Bart và dùng Bart để học.",
+    a: "Trao đổi kỹ năng giữa sinh viên không dùng tiền. Bạn dạy để nhận Cheese và dùng Cheese để học.",
   },
   {
-    q: "Bart là gì?",
-    a: "Là đơn vị trao đổi nội bộ: 1 giờ dạy hoàn thành = 1 Bart. Bart không quy đổi thành tiền mặt.",
+    q: "Cheese là gì?",
+    a: "Là đơn vị trao đổi nội bộ: 1 giờ dạy hoàn thành = 1 Cheese. Cheese không quy đổi thành tiền mặt.",
   },
   {
     q: "Tôi chưa dạy ai bao giờ thì bắt đầu thế nào?",
-    a: "Tài khoản mới được tặng 2 Bart để học thử. Sau đó hãy đăng một kỹ năng bạn tự tin — một môn đại cương, Canva hay Excel đều được.",
+    a: "Tài khoản mới được tặng 2 Cheese để học thử. Sau đó hãy đăng một kỹ năng bạn tự tin — một môn đại cương, Canva hay Excel đều được.",
   },
   {
     q: "Nếu tôi phải hủy buổi học thì sao?",
@@ -160,7 +160,7 @@ export default function LandingPage() {
               </h1>
               <p className="text-base font-medium text-muted-foreground">
                 Miceskill là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
-                <strong className="text-foreground">1 giờ dạy = 1 Bart</strong> để học bất cứ điều gì từ bạn khác.
+                <strong className="text-foreground">1 giờ dạy = 1 Cheese</strong> để học bất cứ điều gì từ bạn khác.
               </p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="/register" size="lg">
@@ -173,22 +173,22 @@ export default function LandingPage() {
               </div>
               <p className="flex items-start gap-2 text-sm font-bold">
                 <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                <span>Tặng 2 Bart khi đăng ký · Không cần thẻ thanh toán</span>
+                <span>Tặng 2 Cheese khi đăng ký · Không cần thẻ thanh toán</span>
               </p>
             </div>
 
             {/* Exchange illustration */}
             <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
               <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
-              <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-lavender" />
+              <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-main" />
               <Star className="absolute -top-8 right-10 size-12 fill-main" />
 
               <div className="relative space-y-5">
                 <div className="brutal -rotate-2 bg-surface p-5 shadow-brutal-lg">
                   <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Minh Anh dạy</p>
                   <p className="mt-1 text-2xl font-black">Canva · 1 giờ</p>
-                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-mint px-3 py-1 text-sm font-black">
-                    +1 Bart
+                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-leaf px-3 py-1 text-sm font-black">
+                    +1 Cheese
                   </p>
                 </div>
                 <div className="flex justify-center">
@@ -196,11 +196,11 @@ export default function LandingPage() {
                     ⇅
                   </span>
                 </div>
-                <div className="brutal rotate-2 bg-blue p-5 text-white shadow-brutal-lg">
+                <div className="brutal rotate-2 bg-leaf p-5 text-foreground shadow-brutal-lg">
                   <p className="text-xs font-extrabold tracking-widest uppercase opacity-80">Minh Anh học</p>
                   <p className="mt-1 text-2xl font-black">Excel · 1 giờ</p>
                   <p className="mt-3 inline-block rounded-full border-2 border-border bg-surface px-3 py-1 text-sm font-black text-foreground">
-                    −1 Bart
+                    −1 Cheese
                   </p>
                 </div>
               </div>
@@ -379,7 +379,7 @@ export default function LandingPage() {
         <section className="border-t-2 border-border bg-main px-4 py-16 sm:px-6">
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
             <h2 className="text-4xl sm:text-5xl">Bạn giỏi điều gì? Dạy thử một giờ nhé.</h2>
-            <p className="max-w-xl font-semibold">Tạo tài khoản, nhận 2 Bart và đặt buổi học đầu tiên ngay hôm nay.</p>
+            <p className="max-w-xl font-semibold">Tạo tài khoản, nhận 2 Cheese và đặt buổi học đầu tiên ngay hôm nay.</p>
             <ButtonLink href="/register" size="lg" variant="secondary">
               Tham gia Miceskill
               <ArrowRight aria-hidden="true" />

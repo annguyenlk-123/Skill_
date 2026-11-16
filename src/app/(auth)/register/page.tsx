@@ -61,7 +61,7 @@ async function RegisterContent({ searchParams }: Pick<PageProps<"/register">, "s
         <p className="text-muted-foreground">
           {type === "business"
             ? "Đăng dự án ngắn hạn có trả thù lao và tìm sinh viên có năng lực đã được kiểm chứng. Hồ sơ cần được xác minh trước khi đăng dự án."
-            : "Mỗi tài khoản vừa có thể dạy, vừa có thể học. Bạn nhận ngay 2 Bart dùng thử."}
+            : "Mỗi tài khoản vừa có thể dạy, vừa có thể học. Bạn nhận ngay 2 Cheese dùng thử."}
         </p>
       </div>
 

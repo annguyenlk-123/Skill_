@@ -62,7 +62,7 @@ export const CANCEL_REASON_LABELS: Record<CancelReason, string> = {
 export const TX_TYPE_LABELS: Record<CreditTxType, string> = {
   signup_bonus: "Quà chào mừng",
   booking_reserve: "Giữ chỗ buổi học",
-  booking_refund: "Hoàn Bart",
+  booking_refund: "Hoàn Cheese",
   learning_expense: "Chi cho buổi học",
   teaching_reward: "Thưởng dạy học",
   cancellation_fee: "Phí hủy sát giờ",
@@ -75,7 +75,7 @@ export const REPORT_REASON_LABELS: Record<ReportReason, string> = {
   poor_quality: "Chất lượng dạy kém",
   misleading: "Mô tả sai sự thật",
   inappropriate: "Nội dung không phù hợp",
-  credit_abuse: "Nghi ngờ gian lận Bart",
+  credit_abuse: "Nghi ngờ gian lận Cheese",
   late_cancel_appeal: "Khiếu nại hủy sát giờ",
   other: "Lý do khác",
 };

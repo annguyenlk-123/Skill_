@@ -94,7 +94,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
 
       {query.booked === "1" && booking.status === "pending" ? (
         <Alert tone="success" title="Đã gửi yêu cầu đặt lịch">
-          {booking.credits} Bart đang được tạm giữ. Bạn sẽ nhận thông báo khi người dạy phản hồi.
+          {booking.credits} Cheese đang được tạm giữ. Bạn sẽ nhận thông báo khi người dạy phản hồi.
         </Alert>
       ) : null}
 
@@ -108,7 +108,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                 <h1 className="text-2xl sm:text-3xl">{booking.listing?.title ?? "Buổi học"}</h1>
               </div>
               <span className="brutal bg-main px-3 py-1.5 text-sm font-black shadow-brutal-sm">
-                {booking.credits} Bart
+                {booking.credits} Cheese
               </span>
             </div>
 
@@ -138,7 +138,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                 </div>
               </div>
               <div>
-                <dt className="font-bold text-muted-foreground">Bart của buổi học</dt>
+                <dt className="font-bold text-muted-foreground">Cheese của buổi học</dt>
                 <dd className="font-extrabold">{CREDIT_STATE_TEXT[booking.credit_state]}</dd>
               </div>
             </dl>
@@ -240,7 +240,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
             <Card tone="main-soft" className="space-y-4">
               <CardTitle>Phản hồi yêu cầu</CardTitle>
               {hasStarted ? (
-                <Alert tone="warning">Khung giờ đã qua nên chỉ có thể từ chối. Bart sẽ hoàn lại cho người học.</Alert>
+                <Alert tone="warning">Khung giờ đã qua nên chỉ có thể từ chối. Cheese sẽ hoàn lại cho người học.</Alert>
               ) : null}
               <RespondForm bookingId={booking.id} needsLink={isOnline} />
             </Card>
@@ -249,12 +249,12 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
           {booking.status === "pending" && isLearner ? (
             <Card className="space-y-4">
               <CardTitle>Đang chờ người dạy xác nhận</CardTitle>
-              <p className="text-sm">Bạn có thể hủy yêu cầu bất cứ lúc nào trước khi được xác nhận và nhận lại 100% Bart.</p>
+              <p className="text-sm">Bạn có thể hủy yêu cầu bất cứ lúc nào trước khi được xác nhận và nhận lại 100% Cheese.</p>
               <ActionButtonForm
                 action={cancelBookingAction}
                 fields={{ id: booking.id }}
                 label="Hủy yêu cầu"
-                confirm="Hủy yêu cầu đặt lịch này? Bart sẽ được hoàn lại đầy đủ."
+                confirm="Hủy yêu cầu đặt lịch này? Cheese sẽ được hoàn lại đầy đủ."
               />
             </Card>
           ) : null}
@@ -296,7 +296,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                 ) : (
                   <div className="space-y-2">
                     <Alert tone="warning" title={`${otherName} đề nghị cùng hủy buổi học`}>
-                      Nếu bạn đồng ý, Bart được hoàn 100% cho người học.
+                      Nếu bạn đồng ý, Cheese được hoàn 100% cho người học.
                     </Alert>
                     <div className="flex flex-wrap gap-2">
                       <ActionButtonForm
@@ -317,11 +317,11 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                 <div className="space-y-2 border-t-2 border-dashed border-border/30 pt-4">
                   {isTeacher ? (
                     <p className="text-sm">
-                      <strong>Tự hủy:</strong> Bart được hoàn 100% cho người học.
+                      <strong>Tự hủy:</strong> Cheese được hoàn 100% cho người học.
                     </p>
                   ) : isLateForLearner ? (
                     <Alert tone="warning" title={`Còn dưới ${FREE_CANCEL_HOURS} tiếng trước giờ học`}>
-                      Nếu tự hủy lúc này, Bart <strong>không được hoàn tự động</strong>. Bạn có thể gửi khiếu nại
+                      Nếu tự hủy lúc này, Cheese <strong>không được hoàn tự động</strong>. Bạn có thể gửi khiếu nại
                       trong {APPEAL_WINDOW_HOURS} giờ, hoặc đề nghị cùng hủy ở trên.
                     </Alert>
                   ) : (
@@ -336,7 +336,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                     variant="danger"
                     confirm={
                       isLearner && isLateForLearner
-                        ? "Hủy sát giờ: Bart sẽ KHÔNG được hoàn tự động. Bạn chắc chắn muốn hủy?"
+                        ? "Hủy sát giờ: Cheese sẽ KHÔNG được hoàn tự động. Bạn chắc chắn muốn hủy?"
                         : "Bạn chắc chắn muốn hủy buổi học này?"
                     }
                   />
@@ -361,11 +361,11 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                   </li>
                 </ul>
                 {myConfirmation ? (
-                  <p className="text-sm">Đang chờ {otherName} xác nhận để chuyển Bart cho người dạy.</p>
+                  <p className="text-sm">Đang chờ {otherName} xác nhận để chuyển Cheese cho người dạy.</p>
                 ) : (
                   <>
                     <p className="text-sm">
-                      Khi cả hai xác nhận, {booking.credits} Bart sẽ được chuyển cho người dạy và không thể hoàn tác.
+                      Khi cả hai xác nhận, {booking.credits} Cheese sẽ được chuyển cho người dạy và không thể hoàn tác.
                     </p>
                     <ActionButtonForm
                       action={confirmCompletionAction}
@@ -383,7 +383,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
                 <summary className="cursor-pointer text-sm font-bold">Buổi học có vấn đề? Gửi khiếu nại</summary>
                 <div className="space-y-3 pt-4">
                   <p className="text-sm text-muted-foreground">
-                    Bart sẽ được tạm giữ cho đến khi quản trị viên giải quyết.
+                    Cheese sẽ được tạm giữ cho đến khi quản trị viên giải quyết.
                   </p>
                   <DisputeForm bookingId={booking.id} />
                 </div>
@@ -406,7 +406,7 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
           {/* Disputed */}
           {booking.status === "disputed" ? (
             <Alert tone="warning" title="Buổi học đang có khiếu nại">
-              Bart đang được tạm giữ. Quản trị viên sẽ xem xét và quyết định hoàn cho người học hoặc chuyển cho
+              Cheese đang được tạm giữ. Quản trị viên sẽ xem xét và quyết định hoàn cho người học hoặc chuyển cho
               người dạy.
             </Alert>
           ) : null}
@@ -420,10 +420,10 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
               ) : (
                 <>
                   <p className="text-sm">
-                    Vì hủy khi còn dưới {FREE_CANCEL_HOURS} tiếng, {booking.credits} Bart chưa được hoàn. Nếu có lý
+                    Vì hủy khi còn dưới {FREE_CANCEL_HOURS} tiếng, {booking.credits} Cheese chưa được hoàn. Nếu có lý
                     do chính đáng, hãy gửi khiếu nại
                     {appealDeadline ? ` trước ${formatDateTime(appealDeadline)}` : ""}. Sau thời
-                    hạn này người dạy có thể nhận số Bart đó.
+                    hạn này người dạy có thể nhận số Cheese đó.
                   </p>
                   <DisputeForm bookingId={booking.id} appeal />
                 </>
@@ -433,16 +433,16 @@ async function SessionContent({ params, searchParams }: PageProps<"/sessions/[id
 
           {booking.status === "cancelled" && booking.credit_state === "held" && isTeacher ? (
             <Card className="space-y-4">
-              <CardTitle>Bart đang tạm giữ</CardTitle>
+              <CardTitle>Cheese đang tạm giữ</CardTitle>
               <p className="text-sm">
-                Người học hủy sát giờ nên {booking.credits} Bart đang được tạm giữ. Nếu sau {APPEAL_WINDOW_HOURS}{" "}
-                giờ không có khiếu nại, bạn có thể nhận số Bart này.
+                Người học hủy sát giờ nên {booking.credits} Cheese đang được tạm giữ. Nếu sau {APPEAL_WINDOW_HOURS}{" "}
+                giờ không có khiếu nại, bạn có thể nhận số Cheese này.
               </p>
               {appealWindowOver ? (
                 <ActionButtonForm
                   action={settleLateCancellationAction}
                   fields={{ id: booking.id }}
-                  label="Nhận Bart bù"
+                  label="Nhận Cheese bù"
                   variant="mint"
                 />
               ) : appealDeadline ? (

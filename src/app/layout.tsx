@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Miceskill",
   },
   description:
-    "Nền tảng trao đổi kỹ năng dành cho sinh viên Việt Nam. Dạy điều bạn giỏi để nhận Bart, dùng Bart để học điều bạn muốn.",
+    "Nền tảng trao đổi kỹ năng dành cho sinh viên Việt Nam. Dạy điều bạn giỏi để nhận Cheese, dùng Cheese để học điều bạn muốn.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
