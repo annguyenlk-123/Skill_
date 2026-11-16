@@ -16,7 +16,7 @@ export const SAMPLE_LISTINGS: ListingCardData[] = [
     format: "online",
     teacher_name: "Nguyễn Minh Anh",
     university_short_name: "FTU2",
-    university_name: "Đại học Ngoại thương – Cơ sở II (TP. Hồ Chí Minh)",
+    university_name: "Phân hiệu Trường Đại học Ngoại thương tại TP. Hồ Chí Minh",
     avg_rating: 4.9,
     review_count: 15,
     completed_sessions: 8,

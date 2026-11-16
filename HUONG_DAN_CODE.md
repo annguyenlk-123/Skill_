@@ -64,7 +64,7 @@ Lưu kết quả  ──►  Next.js vẽ lại trang  ──►  người dùng
 | Tên | Là gì | Dùng để làm gì trong dự án |
 |---|---|---|
 | **Supabase** | Dịch vụ cung cấp database PostgreSQL + hệ thống đăng nhập | Lưu người dùng, kỹ năng, buổi học, ví Cheese, dự án…; đăng nhập email/Google; phân quyền dữ liệu |
-| **Vercel** | Dịch vụ "thuê máy chủ" cho web Next.js | Chạy web tại `skillbarter-drab.vercel.app`; tự build lại mỗi khi nhánh `main` trên GitHub có code mới |
+| **Vercel** | Dịch vụ "thuê máy chủ" cho web Next.js | Chạy web tại `miceskill.vercel.app` (tên cũ `skillbarter-drab.vercel.app` vẫn chạy); tự build lại mỗi khi nhánh `main` trên GitHub có code mới |
 | **GitHub** | Nơi lưu code có lịch sử | Lưu code; nhánh `testing` để làm việc, nhánh `main` để đưa lên mạng |
 | **Google Cloud (OAuth)** | Dịch vụ đăng nhập bằng Google | Nút "Tiếp tục với Google" (cấu hình trong Supabase) |
 
