@@ -24,7 +24,8 @@ function CreditChip({ available }: { available: number }) {
     >
       <Cheese className="size-4" aria-hidden="true" />
       <span className="tabular-nums">{available}</span>
-      <span className="font-bold">Cheese</span>
+      {/* Phones under 390px: icon + number only, so the top bar (with the VIP star) still fits. */}
+      <span className="font-bold max-[389px]:sr-only">Cheese</span>
     </Link>
   );
 }

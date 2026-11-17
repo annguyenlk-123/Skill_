@@ -26,6 +26,9 @@ import { Logo } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { VipPreviewButton } from "@/components/vip/vip-preview";
+import { ComingSoonBadge } from "@/components/vip/plan-card";
+import { BUSINESS_PLANS, STUDENT_PLANS, formatVnd } from "@/lib/vip-plans";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -123,9 +126,12 @@ export default function LandingPage() {
               </a>
             ))}
           </nav>
-          <Suspense fallback={<GuestActions />}>
-            <LandingAuthActions />
-          </Suspense>
+          <div className="flex items-center gap-2">
+            <VipPreviewButton />
+            <Suspense fallback={<GuestActions />}>
+              <LandingAuthActions />
+            </Suspense>
+          </div>
         </div>
       </header>
 
@@ -205,6 +211,72 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* VIP membership (coming soon) — right under the hero */}
+        <section id="vip" className="scroll-mt-20 border-b-2 border-border px-4 py-12 sm:px-6 sm:py-16">
+          <div className="brutal mx-auto grid max-w-6xl gap-8 bg-surface p-6 shadow-brutal-lg sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-stretch">
+            {/* Text column spans the full height of the cards: badges at the top, button at the bottom. */}
+            <div className="flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="inline-block rounded-full border-2 border-border bg-surface px-3 py-1 text-xs font-extrabold tracking-widest uppercase">
+                    Miceskill VIP
+                  </p>
+                  <ComingSoonBadge />
+                </div>
+                <h2 className="text-2xl sm:text-3xl">Gói thành viên cho sinh viên và doanh nghiệp</h2>
+                <p className="text-sm text-muted-foreground sm:text-base">
+                  Sinh viên được ưu tiên ghép cặp, quản lý lịch học và theo dõi tiến độ kỹ năng. Doanh nghiệp đăng nhiều
+                  dự án hơn và lọc ứng viên theo kỹ năng. Các gói chưa mở đăng ký, mọi tính năng hiện tại vẫn miễn phí.
+                </p>
+              </div>
+              <ButtonLink href="/vip" variant="primary" className="self-start">
+                <Star aria-hidden="true" />
+                Khám phá gói VIP
+              </ButtonLink>
+            </div>
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {[
+                {
+                  label: "Sinh viên",
+                  icon: GraduationCap,
+                  from: Math.min(...STUDENT_PLANS.filter((p) => p.period === "/tháng").map((p) => p.price)),
+                  points: STUDENT_PLANS[0].benefits.slice(0, 3),
+                  tone: "bg-main-soft",
+                },
+                {
+                  label: "Doanh nghiệp",
+                  icon: BriefcaseBusiness,
+                  from: Math.min(...BUSINESS_PLANS.filter((p) => p.price > 0).map((p) => p.price)),
+                  points: ["Có gói Basic miễn phí", ...BUSINESS_PLANS[1].benefits.slice(0, 2)],
+                  tone: "bg-mint-soft",
+                },
+              ].map((group) => (
+                <li key={group.label} className={cn("brutal flex h-full flex-col gap-4 p-5 shadow-brutal-sm", group.tone)}>
+                  <div className="flex items-center gap-3">
+                    <span className="brutal flex size-10 shrink-0 items-center justify-center bg-surface shadow-brutal-sm">
+                      <group.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg">{group.label}</h3>
+                      <p className="text-sm font-bold text-muted-foreground">
+                        Từ <span className="text-foreground">{formatVnd(group.from)}</span>/tháng
+                      </p>
+                    </div>
+                  </div>
+                  <ul className="space-y-2 text-sm font-medium">
+                    {group.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
