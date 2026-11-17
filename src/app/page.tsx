@@ -138,8 +138,8 @@ export default function LandingPage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="dot-grid border-b-2 border-border bg-main-soft">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)]">
-            <div className="max-w-[34rem] space-y-7">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)]">
+            <div className="max-w-[34rem] space-y-9 lg:space-y-7">
               <Badge tone="neutral" className="px-3 py-1 text-sm">
                 <Sparkles aria-hidden="true" />
                 Dành cho sinh viên Việt Nam
@@ -184,7 +184,8 @@ export default function LandingPage() {
             </div>
 
             {/* Exchange illustration */}
-            <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+            {/* Phones/tablets: extra room above, since the circle and star poke out of the top. */}
+            <div className="relative mx-auto w-full max-w-md max-lg:mt-20" aria-hidden="true">
               <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
               <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-main" />
               <Star className="absolute -top-8 right-10 size-12 fill-main" />
@@ -227,10 +228,6 @@ export default function LandingPage() {
                   <ComingSoonBadge />
                 </div>
                 <h2 className="text-2xl sm:text-3xl">Gói thành viên cho sinh viên và doanh nghiệp</h2>
-                <p className="text-sm text-muted-foreground sm:text-base">
-                  Sinh viên được ưu tiên ghép cặp, quản lý lịch học và theo dõi tiến độ kỹ năng. Doanh nghiệp đăng nhiều
-                  dự án hơn và lọc ứng viên theo kỹ năng. Các gói chưa mở đăng ký, mọi tính năng hiện tại vẫn miễn phí.
-                </p>
               </div>
               <ButtonLink href="/vip" variant="primary" className="self-start">
                 <Star aria-hidden="true" />

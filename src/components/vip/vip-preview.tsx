@@ -50,17 +50,12 @@ export function VipPreviewButton({ className }: { className?: string }) {
         className="brutal m-auto max-h-[min(88dvh,46rem)] w-[min(44rem,calc(100%-2rem))] overflow-hidden rounded-lg bg-background p-0 text-foreground shadow-brutal-lg backdrop:bg-foreground/40"
       >
         <div className="flex max-h-[inherit] flex-col">
-          <header className="flex items-start justify-between gap-3 border-b-2 border-border bg-main-soft p-4 sm:p-5">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 id={titleId} className="text-xl sm:text-2xl">
-                  Miceskill VIP
-                </h2>
-                <ComingSoonBadge />
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Xem trước các gói trả phí. Chưa mở đăng ký và chưa nhận thanh toán.
-              </p>
+          <header className="flex items-center justify-between gap-3 border-b-2 border-border bg-main-soft p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 id={titleId} className="text-xl sm:text-2xl">
+                Miceskill VIP
+              </h2>
+              <ComingSoonBadge />
             </div>
             <button
               type="button"
@@ -110,8 +105,7 @@ export function VipPreviewButton({ className }: { className?: string }) {
             </ul>
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-border bg-surface p-4 sm:px-5">
-            <p className="text-xs font-medium text-muted-foreground">Hãy theo dõi để không bỏ lỡ ngày ra mắt chính thức.</p>
+          <footer className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-border bg-surface p-4 sm:px-5">
             <Link
               href="/vip"
               onClick={close}

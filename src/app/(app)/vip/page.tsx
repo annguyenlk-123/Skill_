@@ -14,12 +14,10 @@ const AUDIENCE_META = {
   student: {
     icon: GraduationCap,
     anchor: "sinh-vien",
-    intro: "Học nhanh hơn với hỗ trợ ghép cặp ưu tiên, quản lý lịch học và theo dõi tiến độ kỹ năng.",
   },
   business: {
     icon: Building2,
     anchor: "doanh-nghiep",
-    intro: "Đăng nhiều dự án hơn và tìm đúng sinh viên nhờ bộ lọc kỹ năng và hồ sơ đã xác thực.",
   },
 } as const;
 
@@ -30,7 +28,6 @@ export default function VipPage() {
       <PageHeader
         eyebrow="Miceskill VIP"
         title="Gói thành viên VIP"
-        description="Xem trước các gói trả phí sắp ra mắt cho sinh viên và doanh nghiệp. Mọi tính năng hiện tại của Miceskill vẫn miễn phí như bình thường."
       />
 
       <Alert tone="info" title="Sắp ra mắt">
@@ -59,16 +56,13 @@ export default function VipPage() {
         const Icon = meta.icon;
         return (
           <section key={audience.id} id={meta.anchor} aria-labelledby={`${meta.anchor}-title`} className="scroll-mt-24 space-y-5">
-            <div className="flex items-start gap-3">
+            <div className="flex items-center gap-3">
               <span className="brutal flex size-11 shrink-0 items-center justify-center bg-leaf shadow-brutal-sm">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <div className="space-y-1">
-                <h2 id={`${meta.anchor}-title`} className="text-2xl sm:text-3xl">
-                  Dành cho {audience.label.toLowerCase()}
-                </h2>
-                <p className="text-sm text-muted-foreground sm:text-base">{meta.intro}</p>
-              </div>
+              <h2 id={`${meta.anchor}-title`} className="text-2xl sm:text-3xl">
+                Dành cho {audience.label.toLowerCase()}
+              </h2>
             </div>
             <ul className="grid gap-5 md:grid-cols-3">
               {audience.plans.map((plan) => (

@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Bell, BookOpen, CalendarClock, CircleCheck, Cheese, GraduationCap, Star, Trash2, X } from "lucide-react";
+import {
+  Bell,
+  BookOpen,
+  CalendarClock,
+  CircleCheck,
+  Cheese,
+  GraduationCap,
+  PartyPopper,
+  Star,
+  Trash2,
+  X,
+} from "lucide-react";
 import { requireStudent } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { getMarketplaceListings, getMyListings } from "@/lib/data/listings";
@@ -59,7 +70,12 @@ async function DashboardContent() {
     <div className="space-y-8">
       <header className="space-y-1.5">
         <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Bảng điều khiển</p>
-        <h1 className="text-3xl sm:text-4xl">Chào {firstName} 👋</h1>
+        <h1 className="text-3xl sm:text-4xl">
+          Chào {firstName}
+          {/* Sized in em so the drawing spans exactly from the baseline to the top of "Ch"
+              (lucide icons keep 2/24 of padding on each side, hence 0.92em and the small drop). */}
+          <PartyPopper className="ml-2 inline-block size-[0.92em] align-[-0.077em]" aria-hidden="true" />
+        </h1>
         <p className="text-muted-foreground">Hôm nay bạn muốn dạy hay học điều gì?</p>
       </header>
 
