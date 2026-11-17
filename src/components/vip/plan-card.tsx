@@ -1,4 +1,4 @@
-import { Check, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatVnd, type VipPlan } from "@/lib/vip-plans";
 import { Badge } from "@/components/ui/badge";
@@ -44,13 +44,9 @@ export function PlanCard({ plan, compact = false }: { plan: VipPlan; compact?: b
 
       <ul className="flex-1 space-y-2 text-sm">
         {plan.benefits.map((benefit) => (
-          <li key={benefit} className="flex gap-2">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-border bg-leaf"
-            >
-              <Check className="size-3" strokeWidth={3} />
-            </span>
+          <li key={benefit} className="flex gap-2.5">
+            {/* Small borderless bullet in the logo green, centred on the first 20px text line. */}
+            <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-leaf" />
             <span className="font-medium">{benefit}</span>
           </li>
         ))}
