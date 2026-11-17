@@ -71,7 +71,7 @@ async function DashboardContent() {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div className="brutal dot-grid relative flex flex-col justify-between gap-6 overflow-hidden bg-main p-6 shadow-brutal-lg">
-          <div aria-hidden="true" className="absolute -right-5 -bottom-5 size-24 rounded-full border-2 border-border bg-lavender" />
+          <div aria-hidden="true" className="absolute -right-5 -bottom-5 size-24 rounded-full border-2 border-border bg-leaf" />
           <div className="relative">
             <p className="flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase">
               <Cheese className="size-4" aria-hidden="true" />
@@ -86,7 +86,7 @@ async function DashboardContent() {
             <ButtonLink href="/wallet" variant="secondary" size="sm">
               Xem ví
             </ButtonLink>
-            <ButtonLink href="/marketplace" variant="blue" size="sm">
+            <ButtonLink href="/marketplace" variant="secondary" size="sm">
               Tìm kỹ năng để học
             </ButtonLink>
           </div>

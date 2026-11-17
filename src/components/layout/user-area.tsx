@@ -69,10 +69,18 @@ export async function SidebarUserArea() {
             <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="mt-3 flex items-center justify-between gap-1">
           {user.profile.role === "business" ? <BusinessChip /> : <CreditChip available={available} />}
           <form action={logoutAction}>
-            <Button type="submit" variant="ghost" size="sm" aria-label="Đăng xuất">
+            {/* No side padding so "Thoát" lines up with the name/email above; hover underlines instead of
+                drawing an outline that would touch the card border. */}
+            <Button
+              type="submit"
+              variant="ghost"
+              size="sm"
+              aria-label="Đăng xuất"
+              className="-mr-0.5 gap-1.5 px-0 hover:border-transparent hover:bg-transparent hover:underline"
+            >
               <LogOut aria-hidden="true" />
               Thoát
             </Button>
