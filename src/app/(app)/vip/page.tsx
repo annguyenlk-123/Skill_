@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, GraduationCap, Sparkles } from "lucide-react";
+import { Building2, GraduationCap } from "lucide-react";
 import { VIP_AUDIENCES } from "@/lib/vip-plans";
 import { PageHeader } from "@/components/ui/display";
 import { Alert } from "@/components/ui/feedback";
@@ -75,13 +75,10 @@ export default function VipPage() {
         );
       })}
 
-      <div className="brutal dot-grid flex flex-col items-start gap-3 bg-main-soft p-6 sm:flex-row sm:items-center">
-        <Sparkles className="size-6 shrink-0" aria-hidden="true" />
-        <p className="text-sm font-semibold sm:text-base">
-          Giá và quyền lợi có thể được điều chỉnh trước khi ra mắt. Chưa có khoản phí nào được thu, và số dư Cheese của
-          bạn không thay đổi.
-        </p>
-      </div>
+      <p className="text-xs text-muted-foreground sm:text-sm">
+        Giá và quyền lợi có thể được điều chỉnh trước khi ra mắt. Chưa có khoản phí nào được thu, và số dư Cheese của
+        bạn không thay đổi.
+      </p>
     </div>
   );
 }

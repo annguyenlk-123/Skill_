@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Miceskill design system — Neo-Brutalism
- * White surfaces with neutral greys, a pink + green accent palette, solid black
- * outlines and hard offset shadows (no blur).
+ * Miceskill design system — soft, tactile and colourful.
+ * White surfaces, a pink + green accent palette, charcoal text, light tonal
+ * borders and solid *coloured* bottom shadows: every raised element casts a
+ * darker shade of its own background (see "Shades" below), never black.
  * Palette: #FFE6F0 · #FFB3D0 · #F98093 (pinks) · #F4FDCE · #699407 · #384704 (greens).
  * Token names (main, blue, mint…) are kept for compatibility; their values follow the palette.
  * Every page must use these tokens — do not hardcode colours in components.
@@ -11,14 +12,17 @@
 @theme {
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 
-  /* Pure white page with neutral greys: maximum contrast for the black outlines
-     and saturated accents (Duolingo-style). No cream / beige tints. */
+  /* White page, charcoal text (not pure black) and soft tonal borders. */
   --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-foreground: #111111;
-  --color-muted: #f2f2f2;
-  --color-muted-foreground: #4b4b4b;
-  --color-border: #111111;
+  --color-foreground: #3c3c3c;
+  --color-muted: #f4f4f5;
+  /* 5.2:1 on white: readable for supporting text. */
+  --color-muted-foreground: #6b6b70;
+  /* Translucent, so on any coloured background it reads as a slightly darker tone. */
+  --color-border: rgb(60 60 60 / 0.14);
+  /* Form fields need a clearly visible boundary. */
+  --color-input: #d4d4d8;
 
   /* Primary accent (buttons, active nav, balance chip): pink, black text. */
   --color-main: #ffb3d0;
@@ -49,14 +53,109 @@
   --text-6xl--line-height: 1.2;
   --text-7xl--line-height: 1.2;
 
-  --radius-base: 10px;
-  --radius-lg: 16px;
+  /* Softer type: the heaviest weights step down one notch site-wide. */
+  --font-weight-extrabold: 700;
+  --font-weight-black: 800;
 
-  /* One shadow size everywhere (cards, buttons, frames): the three names are kept so
-     existing classes keep working, but they all resolve to the same small offset. */
-  --shadow-brutal-sm: 2px 2px 0 0 #111111;
-  --shadow-brutal: 2px 2px 0 0 #111111;
-  --shadow-brutal-lg: 2px 2px 0 0 #111111;
+  --radius-base: 12px;
+  --radius-lg: 16px;
+}
+
+/*
+ * Shades: each background colour sets --shade, a darker, more saturated tone of
+ * itself. Raised elements (.brutal, .brutal-press, shadow-brutal*) use it for their
+ * solid bottom shadow, so a pink button casts a deeper pink, a green one a deeper
+ * green… Solid colours also set --edge: transparent (no outline on filled buttons
+ * and cards); light surfaces keep the soft tonal border.
+ */
+.bg-surface,
+.bg-background {
+  --shade: #e2e2e6;
+  --edge: initial;
+}
+.bg-muted {
+  --shade: #d7d7dc;
+  --edge: initial;
+}
+.bg-main {
+  --shade: #ec8fb4;
+  --edge: transparent;
+}
+.bg-main-soft,
+.bg-pink-soft {
+  --shade: #f7c6d9;
+  --edge: initial;
+}
+.bg-pink {
+  --shade: #d9586d;
+  --edge: transparent;
+}
+.bg-blue {
+  --shade: #1f2900;
+  --edge: transparent;
+}
+.bg-lavender,
+.bg-mint {
+  --shade: #4a6b02;
+  --edge: transparent;
+}
+.bg-leaf {
+  --shade: #84993c;
+  --edge: transparent;
+}
+.bg-blue-soft,
+.bg-lavender-soft,
+.bg-mint-soft {
+  --shade: #dbe7a8;
+  --edge: initial;
+}
+.bg-danger {
+  --shade: #d63a3a;
+  --edge: transparent;
+}
+.bg-danger-soft {
+  --shade: #f3b5b5;
+  --edge: initial;
+}
+
+/* The three historical shadow names now all mean "one solid 3px bottom shade". */
+@utility shadow-brutal-sm {
+  box-shadow: 0 3px 0 0 var(--shade, rgb(60 60 60 / 0.14));
+}
+@utility shadow-brutal {
+  box-shadow: 0 3px 0 0 var(--shade, rgb(60 60 60 / 0.14));
+}
+@utility shadow-brutal-lg {
+  box-shadow: 0 3px 0 0 var(--shade, rgb(60 60 60 / 0.14));
+}
+
+/*
+ * Tactile press (buttons, chips, links styled as blocks): hover lifts by 1px with a
+ * slightly deeper shade, press sinks into the shade. In the utilities layer with a
+ * pseudo-class, so it wins over the static shadow-brutal* utilities above.
+ */
+@layer utilities {
+  .brutal-press {
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease,
+      filter 120ms ease;
+  }
+  .brutal-press:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 0 var(--shade, rgb(60 60 60 / 0.14));
+    filter: brightness(1.03);
+  }
+  .brutal-press:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 0 var(--shade, rgb(60 60 60 / 0.14));
+  }
+  .brutal-press:disabled,
+  .brutal-press[aria-disabled="true"] {
+    transform: none;
+    box-shadow: none;
+    filter: saturate(0.6);
+  }
 }
 
 @layer base {
@@ -74,7 +173,7 @@
   h2,
   h3,
   h4 {
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     /* Vietnamese stacked diacritics (ề, ỗ, ặ…) need room or lines collide. */
     line-height: 1.25;
@@ -115,25 +214,11 @@
 @layer components {
   /* Outlined block with a hard shadow: the base of cards, inputs and buttons. */
   .brutal {
-    border: 2px solid var(--color-border);
+    border: 2px solid var(--edge, var(--color-border));
     border-radius: var(--radius-base);
-    box-shadow: var(--shadow-brutal);
+    box-shadow: 0 3px 0 0 var(--shade, rgb(60 60 60 / 0.14));
   }
 
-  /* Interactive block: lifts on hover, presses down into its shadow when active. */
-  .brutal-press {
-    transition:
-      transform 120ms ease,
-      box-shadow 120ms ease;
-  }
-  .brutal-press:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 0 var(--color-border);
-  }
-  .brutal-press:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 0 var(--color-border);
-  }
 
   /* Progressive enhancement: only animates where scroll-driven animations exist. */
   @supports (animation-timeline: view()) {
@@ -162,14 +247,14 @@
    * distance as the text from the left edge (px-3.5), so the content looks centred.
    */
   .select-chevron {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b70' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
     background-size: 1rem;
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgb(17 17 17 / 0.14) 1.2px, transparent 1.2px);
+    background-image: radial-gradient(rgb(60 60 60 / 0.1) 1.2px, transparent 1.2px);
     background-size: 22px 22px;
   }
 }

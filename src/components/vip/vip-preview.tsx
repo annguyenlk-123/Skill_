@@ -37,7 +37,7 @@ export function VipPreviewButton({ className }: { className?: string }) {
           className,
         )}
       >
-        <Star className="size-4.5 fill-main" aria-hidden="true" />
+        <Star className="size-4.5 fill-main text-main" aria-hidden="true" />
       </button>
 
       <dialog

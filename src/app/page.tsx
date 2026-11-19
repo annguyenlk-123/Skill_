@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import {
   ArrowRight,
+  BadgeCheck,
   BookOpen,
   BriefcaseBusiness,
   Code,
@@ -188,14 +189,16 @@ export default function LandingPage() {
             <div className="relative mx-auto w-full max-w-md max-lg:mt-20" aria-hidden="true">
               <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
               <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-main" />
-              <Star className="absolute -top-8 right-10 size-12 fill-main" />
+              {/* Outline in the same pink as the fill: no dark stroke. */}
+              <Star className="absolute -top-8 right-10 size-12 fill-main text-main" />
 
               <div className="relative space-y-5">
                 <div className="brutal -rotate-2 bg-surface p-5 shadow-brutal-lg">
                   <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">Minh Anh dạy</p>
                   <p className="mt-1 text-2xl font-black">Canva · 1 giờ</p>
-                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-leaf px-3 py-1 text-sm font-black">
-                    +1 Cheese
+                  <p className="mt-3 inline-flex items-center gap-1 rounded-full border-2 border-border bg-leaf px-3 py-1 text-sm font-black">
+                    +1
+                    <Cheese className="size-4" aria-label="Cheese" />
                   </p>
                 </div>
                 <div className="flex justify-center">
@@ -206,8 +209,9 @@ export default function LandingPage() {
                 <div className="brutal rotate-2 bg-leaf p-5 text-foreground shadow-brutal-lg">
                   <p className="text-xs font-extrabold tracking-widest uppercase opacity-80">Minh Anh học</p>
                   <p className="mt-1 text-2xl font-black">Excel · 1 giờ</p>
-                  <p className="mt-3 inline-block rounded-full border-2 border-border bg-surface px-3 py-1 text-sm font-black text-foreground">
-                    −1 Cheese
+                  <p className="mt-3 inline-flex items-center gap-1 rounded-full border-2 border-border bg-surface px-3 py-1 text-sm font-black text-foreground">
+                    −1
+                    <Cheese className="size-4" aria-label="Cheese" />
                   </p>
                 </div>
               </div>
@@ -247,7 +251,7 @@ export default function LandingPage() {
                   label: "Doanh nghiệp",
                   icon: BriefcaseBusiness,
                   from: Math.min(...BUSINESS_PLANS.filter((p) => p.price > 0).map((p) => p.price)),
-                  points: ["Có gói Basic miễn phí", ...BUSINESS_PLANS[1].benefits.slice(0, 2)],
+                  points: [{ icon: BadgeCheck, text: "Có gói Basic miễn phí" }, ...BUSINESS_PLANS[1].benefits.slice(0, 2)],
                   tone: "bg-mint-soft",
                 },
               ].map((group) => (
@@ -264,10 +268,10 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <ul className="space-y-2 text-sm font-medium">
-                    {group.points.map((point) => (
-                      <li key={point} className="flex gap-2">
-                        <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                        {point}
+                    {group.points.map(({ icon: PointIcon, text }) => (
+                      <li key={text} className="flex gap-2">
+                        <PointIcon className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        {text}
                       </li>
                     ))}
                   </ul>

@@ -1,8 +1,9 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+/** Fields keep a clearly visible (grey, not black) boundary and a coloured focus ring. */
 const controlBase =
-  "w-full rounded-base border-2 border-border bg-surface px-3.5 text-sm font-medium text-foreground shadow-brutal-sm transition-shadow placeholder:font-normal placeholder:text-muted-foreground focus-visible:shadow-brutal focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-danger aria-invalid:bg-danger-soft";
+  "w-full rounded-base border-2 border-input bg-surface px-3.5 text-sm font-medium text-foreground transition-[border-color,box-shadow] placeholder:font-normal placeholder:text-muted-foreground focus-visible:border-lavender focus-visible:shadow-[0_0_0_3px_var(--color-lavender-soft)] focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-70 aria-invalid:border-danger aria-invalid:bg-danger-soft";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(controlBase, "h-11", className)} {...props} />;

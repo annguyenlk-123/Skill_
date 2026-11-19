@@ -100,7 +100,7 @@ export function PageHeader({
           <p className="text-xs font-extrabold tracking-widest text-muted-foreground uppercase">{eyebrow}</p>
         ) : null}
         <h1 className="text-3xl sm:text-4xl">{title}</h1>
-        {description ? <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">{description}</p> : null}
+        {description ? <p className="max-w-2xl text-xs text-muted-foreground sm:text-sm">{description}</p> : null}
       </div>
       {action ? <div className="flex shrink-0 flex-wrap gap-2">{action}</div> : null}
     </header>

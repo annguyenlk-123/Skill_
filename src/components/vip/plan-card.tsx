@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { formatVnd, type VipPlan } from "@/lib/vip-plans";
 import { Badge } from "@/components/ui/badge";
 
-/** Small "Sắp ra mắt" pill used on every paid plan. */
+/** Small "Sắp ra mắt" pill, shown once per set of plans (dialog header, landing section). */
 export function ComingSoonBadge({ className }: { className?: string }) {
   return (
     <Badge tone="main" className={className}>
@@ -14,45 +14,29 @@ export function ComingSoonBadge({ className }: { className?: string }) {
 }
 
 /**
- * Pricing card for one VIP plan. Display only: paid plans show a disabled
- * "Sắp ra mắt" button and never link to a checkout.
+ * Pricing card for one VIP plan, laid out like a classic pricing page:
+ * name (+ tag) → price → action → feature list with line icons.
+ * Display only: paid plans show a disabled "Sắp ra mắt" button and never link to a checkout.
  */
 export function PlanCard({ plan, compact = false }: { plan: VipPlan; compact?: boolean }) {
   return (
     <article
       aria-label={`Gói ${plan.name}`}
-      className={cn(
-        "brutal flex h-full flex-col",
-        compact ? "gap-3 p-4 shadow-brutal-sm" : "gap-5 p-6",
-        "bg-surface",
-        plan.featured && !compact && "shadow-brutal-lg",
-      )}
+      className={cn("brutal flex h-full flex-col bg-surface", compact ? "gap-4 p-4" : "gap-5 p-6")}
     >
-      <header className="space-y-2">
-        <h3 className={compact ? "text-base" : "text-xl"}>{plan.name}</h3>
-        {/* Badges always sit on their own row under the name, so they line up across cards. */}
-        <div className="flex flex-wrap gap-1.5">
+      <header className="space-y-3">
+        {/* Fixed-height row so prices line up across cards with and without a tag. */}
+        <div className="flex min-h-6 flex-wrap items-center justify-between gap-2">
+          <h3 className={compact ? "text-base" : "text-lg"}>{plan.name}</h3>
           {plan.tag ? <Badge tone={plan.price === 0 ? "mint" : "lavender"}>{plan.tag}</Badge> : null}
-          {plan.comingSoon ? <ComingSoonBadge /> : null}
         </div>
-        <p className="flex flex-wrap items-baseline gap-x-1">
-          <span className={cn("font-black tabular-nums", compact ? "text-2xl" : "text-4xl")}>{formatVnd(plan.price)}</span>
-          {plan.period ? <span className="text-sm font-bold text-muted-foreground">{plan.period}</span> : null}
+        <p className={cn("flex items-baseline gap-x-1", compact ? "flex-nowrap whitespace-nowrap" : "flex-wrap")}>
+          <span className={cn("font-black tabular-nums", compact ? "text-xl" : "text-3xl")}>{formatVnd(plan.price)}</span>
+          {plan.period ? (
+            <span className={cn("font-bold text-muted-foreground", compact ? "text-xs" : "text-sm")}>{plan.period}</span>
+          ) : null}
         </p>
-        {plan.priceNote ? <p className="text-xs font-bold text-muted-foreground">{plan.priceNote}</p> : null}
       </header>
-
-      <ul className="flex-1 space-y-2 text-sm">
-        {plan.benefits.map((benefit) => (
-          <li key={benefit} className="flex gap-2.5">
-            {/* Small borderless bullet in the logo green, centred on the first 20px text line. */}
-            <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-leaf" />
-            <span className="font-medium">{benefit}</span>
-          </li>
-        ))}
-      </ul>
-
-      {plan.note ? <p className="text-xs font-medium text-muted-foreground">{plan.note}</p> : null}
 
       {compact ? null : plan.comingSoon ? (
         <button
@@ -65,10 +49,22 @@ export function PlanCard({ plan, compact = false }: { plan: VipPlan; compact?: b
           Sắp ra mắt
         </button>
       ) : (
-        <p className="rounded-base border-2 border-dashed border-border px-3 py-2.5 text-center text-sm font-bold">
-          Miễn phí, không cần đăng ký gói
+        <p className="flex h-11 items-center justify-center rounded-base border-2 border-dashed border-border text-sm font-bold">
+          Không cần đăng ký gói
         </p>
       )}
+
+      {/* Feature list: a line icon per benefit, text one step smaller than the price. */}
+      <ul className="flex-1 space-y-2.5 text-xs font-medium sm:text-[13px]/[18px]">
+        {plan.benefits.map(({ icon: Icon, text }) => (
+          <li key={text} className="flex gap-2.5">
+            <Icon className="size-4 shrink-0 sm:mt-px" strokeWidth={1.75} aria-hidden="true" />
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+
+      {plan.note ? <p className="text-xs font-medium text-muted-foreground">{plan.note}</p> : null}
     </article>
   );
 }
