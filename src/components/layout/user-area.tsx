@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Building2, Cheese, LogOut, ShieldCheck } from "lucide-react";
+import { Cheese, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getCreditAccount } from "@/lib/data/wallet";
 import { logoutAction } from "@/lib/actions/auth";
 import { Avatar } from "@/components/ui/display";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/feedback";
 import { AdminNavLink } from "@/components/layout/nav-links";
 
@@ -33,8 +33,8 @@ function CreditChip({ available }: { available: number }) {
 /** Business accounts have no skill credits: show the account type instead. */
 function BusinessChip() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-base border-2 border-border bg-blue-soft px-3 py-1.5 text-sm font-black">
-      <Building2 className="size-4" aria-hidden="true" />
+    // Text only (no icon) so it fits next to "Thoát" at the same 14px size.
+    <span className="inline-flex shrink-0 items-center rounded-base border-2 border-border bg-blue-soft px-2.5 py-1 text-sm font-bold whitespace-nowrap">
       Doanh nghiệp
     </span>
   );
@@ -70,21 +70,20 @@ export async function SidebarUserArea() {
             <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-1">
+        <div className="mt-3 flex items-center justify-between gap-2">
           {user.profile.role === "business" ? <BusinessChip /> : <CreditChip available={available} />}
           <form action={logoutAction}>
             {/* No side padding so "Thoát" lines up with the name/email above; hover underlines instead of
                 drawing an outline that would touch the card border. */}
-            <Button
+            {/* Plain text button: no lift/press effect, just an underline on hover. */}
+            <button
               type="submit"
-              variant="ghost"
-              size="sm"
               aria-label="Đăng xuất"
-              className="-mr-0.5 gap-1.5 px-0 hover:border-transparent hover:bg-transparent hover:underline"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 text-sm font-bold whitespace-nowrap hover:underline [&_svg]:size-4"
             >
               <LogOut aria-hidden="true" />
               Thoát
-            </Button>
+            </button>
           </form>
         </div>
       </div>
@@ -113,9 +112,13 @@ export async function TopBarUserArea() {
         <Avatar name={user.profile.full_name} size="sm" />
       </Link>
       <form action={logoutAction}>
-        <Button type="submit" variant="ghost" size="icon" aria-label="Đăng xuất">
+        <button
+          type="submit"
+          aria-label="Đăng xuất"
+          className="flex size-10 cursor-pointer items-center justify-center rounded-base hover:bg-muted [&_svg]:size-4"
+        >
           <LogOut aria-hidden="true" />
-        </Button>
+        </button>
       </form>
     </div>
   );

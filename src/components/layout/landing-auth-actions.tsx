@@ -7,11 +7,10 @@ import { ButtonLink } from "@/components/ui/button";
 export function GuestActions() {
   return (
     <div className="flex items-center gap-2">
-      <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
+      <ButtonLink href="/login" variant="secondary" className="hidden min-w-32 sm:inline-flex">
         Đăng nhập
       </ButtonLink>
-      {/* Header buttons use the small shadow, matching the logo mark next to them. */}
-      <ButtonLink href="/register" size="sm" className="shadow-brutal-sm">
+      <ButtonLink href="/register" className="min-w-32">
         Đăng ký
       </ButtonLink>
     </div>
@@ -32,7 +31,7 @@ export async function LandingAuthActions() {
   if (!signedIn) return <GuestActions />;
 
   return (
-    <ButtonLink href="/dashboard" size="sm" className="shadow-brutal-sm">
+    <ButtonLink href="/dashboard">
       Vào tài khoản
       <ArrowRight aria-hidden="true" />
     </ButtonLink>

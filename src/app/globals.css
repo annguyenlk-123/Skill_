@@ -65,57 +65,46 @@
  * Shades: each background colour sets --shade, a darker, more saturated tone of
  * itself. Raised elements (.brutal, .brutal-press, shadow-brutal*) use it for their
  * solid bottom shadow, so a pink button casts a deeper pink, a green one a deeper
- * green… Solid colours also set --edge: transparent (no outline on filled buttons
- * and cards); light surfaces keep the soft tonal border.
+ * green… The 2px border uses the same shade, so every button and card has the
+ * same outline treatment: a tone of its own colour, never black.
  */
 .bg-surface,
 .bg-background {
   --shade: #e2e2e6;
-  --edge: initial;
 }
 .bg-muted {
   --shade: #d7d7dc;
-  --edge: initial;
 }
 .bg-main {
   --shade: #ec8fb4;
-  --edge: transparent;
 }
 .bg-main-soft,
 .bg-pink-soft {
   --shade: #f7c6d9;
-  --edge: initial;
 }
 .bg-pink {
   --shade: #d9586d;
-  --edge: transparent;
 }
 .bg-blue {
   --shade: #1f2900;
-  --edge: transparent;
 }
 .bg-lavender,
 .bg-mint {
   --shade: #4a6b02;
-  --edge: transparent;
 }
 .bg-leaf {
   --shade: #84993c;
-  --edge: transparent;
 }
 .bg-blue-soft,
 .bg-lavender-soft,
 .bg-mint-soft {
   --shade: #dbe7a8;
-  --edge: initial;
 }
 .bg-danger {
   --shade: #d63a3a;
-  --edge: transparent;
 }
 .bg-danger-soft {
   --shade: #f3b5b5;
-  --edge: initial;
 }
 
 /* The three historical shadow names now all mean "one solid 3px bottom shade". */
@@ -214,7 +203,7 @@
 @layer components {
   /* Outlined block with a hard shadow: the base of cards, inputs and buttons. */
   .brutal {
-    border: 2px solid var(--edge, var(--color-border));
+    border: 2px solid var(--shade, var(--color-border));
     border-radius: var(--radius-base);
     box-shadow: 0 3px 0 0 var(--shade, rgb(60 60 60 / 0.14));
   }

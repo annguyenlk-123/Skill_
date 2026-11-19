@@ -111,7 +111,8 @@ export default function LandingPage() {
     <>
       <header className="sticky top-0 z-40 border-b-2 border-border bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Logo />
+          {/* Mark matches the 44px star button and header buttons. */}
+          <Logo markClassName="size-11" />
           <nav
             aria-label="Điều hướng trang chủ"
             className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 text-sm font-bold shadow-brutal-sm lg:flex"
@@ -128,7 +129,8 @@ export default function LandingPage() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <VipPreviewButton />
+            {/* Same 44px height as the header buttons next to it. */}
+            <VipPreviewButton className="size-11" />
             <Suspense fallback={<GuestActions />}>
               <LandingAuthActions />
             </Suspense>
@@ -169,16 +171,17 @@ export default function LandingPage() {
                 Miceskill là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
                 <strong className="text-foreground">1 giờ dạy = 1 Cheese</strong> để học bất cứ điều gì từ bạn khác.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <ButtonLink href="/register" size="lg">
+              {/* Two equal-width buttons side by side (stacked full width on phones). */}
+              <div className="grid gap-3 sm:max-w-lg sm:grid-cols-2">
+                <ButtonLink href="/register">
                   Bắt đầu trao đổi kỹ năng
                   <ArrowRight aria-hidden="true" />
                 </ButtonLink>
-                <ButtonLink href="/marketplace" size="lg" variant="secondary">
+                <ButtonLink href="/marketplace" variant="secondary">
                   Khám phá kỹ năng
                 </ButtonLink>
               </div>
-              <p className="flex items-start gap-2 text-sm font-bold">
+              <p className="flex items-start gap-2 text-sm font-medium text-muted-foreground">
                 <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>Tặng 2 Cheese khi đăng ký · Không cần thẻ thanh toán</span>
               </p>

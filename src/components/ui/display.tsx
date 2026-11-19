@@ -4,11 +4,25 @@ import { Star } from "lucide-react";
 import { cn, initials } from "@/lib/utils";
 import { formatRating } from "@/lib/format";
 
-export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
+export function Logo({
+  className,
+  markClassName,
+  href = "/",
+}: {
+  className?: string;
+  /** Size of the square mark, so it can match neighbouring buttons (default 36px). */
+  markClassName?: string;
+  href?: string;
+}) {
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2 font-black tracking-tight", className)}>
       {/* Mascot logo (square image in /public) inside the original square brutal box. */}
-      <span className="brutal flex size-9 shrink-0 items-center justify-center overflow-hidden bg-surface shadow-brutal-sm">
+      <span
+        className={cn(
+          "brutal flex size-9 shrink-0 items-center justify-center overflow-hidden bg-surface shadow-brutal-sm",
+          markClassName,
+        )}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo-128.png" alt="" width={36} height={36} className="size-full object-cover" />
       </span>
