@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { Search, SearchX } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/env";
 import { getMarketplaceListings, type MarketplaceFilters } from "@/lib/data/listings";
 import { getCategories, getUniversities } from "@/lib/data/reference";
 import { EXPERIENCE_LABELS, FORMAT_LABELS } from "@/lib/constants";
+import { InFeedAdCard } from "@/components/ads/in-feed-ad-card";
 import { ListingCard } from "@/components/listings/listing-card";
 import { PageHeader } from "@/components/ui/display";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -17,6 +18,8 @@ import {
   SetupNotice,
   isMissingSchemaError,
 } from "@/components/ui/feedback";
+import { inFeedAdPositions } from "@/lib/ad-placement";
+import { getInFeedAd } from "@/lib/ads";
 import { cn } from "@/lib/utils";
 import type { ExperienceLevel, TeachingFormat } from "@/types/domain";
 
@@ -58,6 +61,9 @@ async function MarketplaceContent({ searchParams }: Pick<PageProps<"/marketplace
     throw error;
   }
   const [listings, categories, universities] = data;
+  // Ads are only slotted in while rendering; the listings and their order are untouched.
+  const ad = getInFeedAd();
+  const adPositions = ad ? inFeedAdPositions(listings.length, JSON.stringify(filters)) : [];
   const hasFilters = Boolean(
     filters.q || filters.category || filters.university || filters.format || filters.level || filters.minRating || filters.availableOnly,
   );
@@ -217,10 +223,13 @@ async function MarketplaceContent({ searchParams }: Pick<PageProps<"/marketplace
         <div className="space-y-4">
           <p className="text-sm font-bold text-muted-foreground">{listings.length} kỹ năng</p>
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {listings.map((listing) => (
-              <li key={listing.id}>
-                <ListingCard listing={listing} href={`/marketplace/${listing.id}`} />
-              </li>
+            {listings.map((listing, index) => (
+              <Fragment key={listing.id}>
+                <li>
+                  <ListingCard listing={listing} href={`/marketplace/${listing.id}`} />
+                </li>
+                {ad && adPositions.includes(index + 1) ? <InFeedAdCard ad={ad} /> : null}
+              </Fragment>
             ))}
           </ul>
         </div>

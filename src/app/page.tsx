@@ -22,6 +22,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { SAMPLE_LISTINGS, SAMPLE_PROJECTS } from "@/lib/sample-data";
+import { DisplayAdCard } from "@/components/ads/display-ad-card";
 import { ListingCard } from "@/components/listings/listing-card";
 import { GuestActions, LandingAuthActions } from "@/components/layout/landing-auth-actions";
 import { LandingMenu, LandingNav } from "@/components/layout/landing-nav";
@@ -314,6 +315,9 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Ad break between two sections; renders nothing until AdSense is configured. */}
+        <DisplayAdCard />
+
         {/* Categories */}
         <section id="danh-muc" className="scroll-mt-20 border-y-2 border-border bg-lavender-soft px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl space-y-10">
@@ -487,6 +491,7 @@ export default function LandingPage() {
             <Link href="/login" className="hover:underline">Đăng nhập</Link>
             <a href="#cach-hoat-dong" className="hover:underline">Cách hoạt động</a>
             <a href="#hoi-dap" className="hover:underline">Hỏi đáp</a>
+            <Link href="/privacy" className="hover:underline">Quyền riêng tư</Link>
           </nav>
         </div>
         <p className="mx-auto mt-8 max-w-6xl border-t border-background/20 pt-6 text-xs opacity-70">
