@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { GraduationCap, Inbox, Pencil, Plus } from "lucide-react";
-import { requireStudent } from "@/lib/auth";
+import { getStudentViewer } from "@/lib/auth";
 import { getMyListings } from "@/lib/data/listings";
 import { getMyBookings } from "@/lib/data/bookings";
 import { setListingStatusAction } from "@/lib/actions/listings";
 import { EXPERIENCE_LABELS, FORMAT_LABELS } from "@/lib/constants";
 import { formatSessionRange } from "@/lib/format";
 import { ActionButtonForm } from "@/components/forms/action-form";
+import { GuestNotice } from "@/components/layout/guest";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { Badge, ListingStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -18,12 +19,15 @@ import { Alert, EmptyState, PageSkeleton } from "@/components/ui/feedback";
 export const metadata: Metadata = { title: "Dạy kỹ năng" };
 
 async function TeachContent() {
-  const user = await requireStudent("/teach");
-  const [listings, teaching] = await Promise.all([getMyListings(user.id), getMyBookings(user.id, "teacher")]);
+  const user = await getStudentViewer();
+  const [listings, teaching] = user
+    ? await Promise.all([getMyListings(user.id), getMyBookings(user.id, "teacher")])
+    : [[], []];
   const pending = teaching.filter((booking) => booking.status === "pending");
 
   return (
     <div className="space-y-8">
+      {user ? null : <GuestNotice next="/teach" />}
       <section className="space-y-4" aria-labelledby="requests-heading">
         <h2 id="requests-heading" className="text-xl">
           Yêu cầu đang chờ bạn ({pending.length})

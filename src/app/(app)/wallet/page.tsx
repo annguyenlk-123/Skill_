@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowDownLeft, ArrowUpRight, Cheese, Lock, ReceiptText } from "lucide-react";
-import { requireStudent } from "@/lib/auth";
+import { getStudentViewer } from "@/lib/auth";
 import { getCreditAccount, getCreditTransactions } from "@/lib/data/wallet";
 import { TX_TYPE_LABELS } from "@/lib/constants";
 import { formatDateTime, formatSigned } from "@/lib/format";
+import { GuestNotice } from "@/components/layout/guest";
 import { PageHeader, StatCard } from "@/components/ui/display";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -28,13 +29,16 @@ const TX_TONES: Record<CreditTxType, BadgeTone> = {
 };
 
 async function WalletContent() {
-  const user = await requireStudent("/wallet");
-  const [account, transactions] = await Promise.all([getCreditAccount(user.id), getCreditTransactions(user.id)]);
+  const user = await getStudentViewer();
+  const [account, transactions] = user
+    ? await Promise.all([getCreditAccount(user.id), getCreditTransactions(user.id)])
+    : [null, []];
   const available = account?.available ?? 0;
   const reserved = account?.reserved ?? 0;
 
   return (
     <div className="space-y-8">
+      {user ? null : <GuestNotice next="/wallet" />}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="brutal dot-grid relative overflow-hidden bg-main p-6 shadow-brutal-lg sm:p-8">
           <div aria-hidden="true" className="absolute -top-6 -right-6 size-28 rounded-full border-2 border-border bg-pink" />

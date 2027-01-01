@@ -1,19 +1,32 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { requireStudent } from "@/lib/auth";
+import { UserRound } from "lucide-react";
+import { getStudentViewer } from "@/lib/auth";
 import { getUniversities } from "@/lib/data/reference";
 import { getActivityStats } from "@/lib/data/wallet";
 import { formatDate, formatRating } from "@/lib/format";
 import { ProfileForm } from "@/components/forms/profile-form";
+import { loginHref } from "@/components/layout/guest";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
-import { PageSkeleton } from "@/components/ui/feedback";
+import { EmptyState, PageSkeleton } from "@/components/ui/feedback";
 
 export const metadata: Metadata = { title: "Hồ sơ của tôi" };
 
 async function ProfileContent() {
-  const user = await requireStudent("/profile");
+  const user = await getStudentViewer();
+  if (!user) {
+    return (
+      <EmptyState
+        icon={<UserRound />}
+        title="Bạn chưa có hồ sơ"
+        description="Đăng nhập để thêm trường, ngành học và những kỹ năng bạn muốn dạy hoặc học."
+        action={<ButtonLink href={loginHref("/profile")}>Đăng nhập</ButtonLink>}
+      />
+    );
+  }
   const [universities, stats] = await Promise.all([getUniversities(), getActivityStats(user.id)]);
   const university = universities.find((item) => item.id === user.profile.university_id);
 

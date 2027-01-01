@@ -13,14 +13,15 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { requireStudent } from "@/lib/auth";
+import { getStudentViewer } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { getMarketplaceListings, getMyListings } from "@/lib/data/listings";
-import { getActivityStats, getCreditAccount, getNotifications } from "@/lib/data/wallet";
+import { EMPTY_ACTIVITY_STATS, getActivityStats, getCreditAccount, getNotifications } from "@/lib/data/wallet";
 import { markNotificationsReadAction } from "@/lib/actions/profile";
 import { clearNotificationsAction, deleteNotificationAction } from "@/lib/actions/history";
 import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatDateTime, formatRating, formatSessionRange } from "@/lib/format";
+import { GuestNotice, loginHref } from "@/components/layout/guest";
 import { ListingCard } from "@/components/listings/listing-card";
 import { StatCard } from "@/components/ui/display";
 import { BookingStatusBadge } from "@/components/ui/badge";
@@ -33,26 +34,26 @@ import type { Profile } from "@/types/domain";
 export const metadata: Metadata = { title: "Bảng điều khiển" };
 
 /** Transparent profile-completion checklist (each item is worth the same). */
-function profileChecklist(profile: Profile, hasListing: boolean) {
+function profileChecklist(profile: Profile | null, hasListing: boolean) {
   return [
-    { label: "Chọn trường đại học", done: Boolean(profile.university_id) },
-    { label: "Thêm ngành và năm học", done: Boolean(profile.major && profile.year_of_study) },
-    { label: "Viết giới thiệu ngắn", done: Boolean(profile.bio) },
-    { label: "Thêm kỹ năng có thể dạy", done: profile.skills_to_teach.length > 0 },
-    { label: "Thêm kỹ năng muốn học", done: profile.skills_to_learn.length > 0 },
+    { label: "Chọn trường đại học", done: Boolean(profile?.university_id) },
+    { label: "Thêm ngành và năm học", done: Boolean(profile?.major && profile.year_of_study) },
+    { label: "Viết giới thiệu ngắn", done: Boolean(profile?.bio) },
+    { label: "Thêm kỹ năng có thể dạy", done: Boolean(profile?.skills_to_teach.length) },
+    { label: "Thêm kỹ năng muốn học", done: Boolean(profile?.skills_to_learn.length) },
     { label: "Đăng kỹ năng đầu tiên", done: hasListing },
   ];
 }
 
 async function DashboardContent() {
-  const user = await requireStudent("/dashboard");
+  const user = await getStudentViewer();
   const [account, stats, learning, teaching, notifications, myListings, popular] = await Promise.all([
-    getCreditAccount(user.id),
-    getActivityStats(user.id),
-    getMyBookings(user.id, "learner"),
-    getMyBookings(user.id, "teacher"),
-    getNotifications(user.id),
-    getMyListings(user.id),
+    user ? getCreditAccount(user.id) : null,
+    user ? getActivityStats(user.id) : EMPTY_ACTIVITY_STATS,
+    user ? getMyBookings(user.id, "learner") : [],
+    user ? getMyBookings(user.id, "teacher") : [],
+    user ? getNotifications(user.id) : [],
+    user ? getMyListings(user.id) : [],
     getMarketplaceListings({ sort: "popular", availableOnly: true }),
   ]);
 
@@ -60,11 +61,11 @@ async function DashboardContent() {
     .filter((booking) => booking.status === "pending" || booking.status === "confirmed")
     .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
     .slice(0, 5);
-  const recommended = popular.filter((listing) => listing.teacher_id !== user.id).slice(0, 3);
-  const checklist = profileChecklist(user.profile, myListings.length > 0);
+  const recommended = popular.filter((listing) => listing.teacher_id !== user?.id).slice(0, 3);
+  const checklist = profileChecklist(user?.profile ?? null, myListings.length > 0);
   const completion = Math.round((checklist.filter((item) => item.done).length / checklist.length) * 100);
   const unread = notifications.filter((notification) => !notification.read_at).length;
-  const firstName = user.profile.full_name.trim().split(/\s+/).at(-1);
+  const firstName = user ? user.profile.full_name.trim().split(/\s+/).at(-1) : "bạn";
 
   return (
     <div className="space-y-8">
@@ -79,7 +80,9 @@ async function DashboardContent() {
         <p className="text-muted-foreground">Hôm nay bạn muốn dạy hay học điều gì?</p>
       </header>
 
-      {user.profile.is_suspended ? (
+      {user ? null : <GuestNotice next="/dashboard" />}
+
+      {user?.profile.is_suspended ? (
         <Alert tone="error" title="Tài khoản đang bị tạm khóa">
           Bạn không thể đặt lịch hoặc đăng kỹ năng. Vui lòng liên hệ quản trị viên.
         </Alert>
@@ -152,7 +155,7 @@ async function DashboardContent() {
           ) : (
             <ul className="space-y-3">
               {upcoming.map((booking) => {
-                const teaches = booking.teacher_id === user.id;
+                const teaches = booking.teacher_id === user?.id;
                 return (
                   <li key={booking.id}>
                     <Link
@@ -178,7 +181,7 @@ async function DashboardContent() {
           <Card tone={completion === 100 ? "mint-soft" : "surface"} className="space-y-4">
             <div className="flex items-center justify-between gap-3">
               <CardTitle>Hồ sơ hoàn thiện {completion}%</CardTitle>
-              <Link href="/profile" className="text-sm font-bold underline underline-offset-4">
+              <Link href={user ? "/profile" : loginHref("/profile")} className="text-sm font-bold underline underline-offset-4">
                 Cập nhật
               </Link>
             </div>

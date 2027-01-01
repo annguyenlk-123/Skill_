@@ -10,6 +10,7 @@ import { getCreditAccount } from "@/lib/data/wallet";
 import { EXPERIENCE_LABELS, FORMAT_LABELS, FREE_CANCEL_HOURS } from "@/lib/constants";
 import { formatDate, formatSessionRange } from "@/lib/format";
 import { BookingForm, ReportListingForm } from "@/components/forms/booking-forms";
+import { loginHref } from "@/components/layout/guest";
 import { Avatar, Rating, Stars } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -167,7 +168,7 @@ async function ListingContent({ params }: Pick<PageProps<"/marketplace/[id]">, "
                 <p className="text-sm font-medium">
                   Có {slots.length} khung giờ đang trống. Đăng nhập để đặt lịch — tài khoản mới được tặng 2 Cheese.
                 </p>
-                <ButtonLink href={`/login?next=${encodeURIComponent(`/marketplace/${listing.id}`)}`} block>
+                <ButtonLink href={loginHref(`/marketplace/${listing.id}`)} block>
                   Đăng nhập để đặt lịch
                 </ButtonLink>
                 <ButtonLink href="/register" variant="secondary" block>

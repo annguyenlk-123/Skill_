@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Inbox } from "lucide-react";
-import { requireStudent } from "@/lib/auth";
+import { getStudentViewer } from "@/lib/auth";
 import { getBusinessContact, getMyApplications, type BusinessContact, type MyApplication } from "@/lib/data/projects";
 import { withdrawApplicationAction } from "@/lib/actions/projects";
 import { formatDate, formatVnd } from "@/lib/format";
 import { ActionButtonForm } from "@/components/forms/action-form";
+import { GuestNotice } from "@/components/layout/guest";
 import { PageHeader } from "@/components/ui/display";
 import { ApplicationStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -84,7 +85,8 @@ function ApplicationCard({ application, contact }: { application: MyApplication;
 }
 
 async function ApplicationsContent() {
-  const user = await requireStudent("/internships/applications");
+  const user = await getStudentViewer();
+  if (!user) return <GuestNotice next="/internships/applications" />;
   const applications = await getMyApplications(user.id);
 
   if (applications.length === 0) {

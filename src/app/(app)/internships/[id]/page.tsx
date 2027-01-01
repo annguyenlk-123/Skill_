@@ -14,6 +14,7 @@ import { ActionButtonForm } from "@/components/forms/action-form";
 import { ApplyForm, ReportProjectForm } from "@/components/forms/project-forms";
 import { Avatar } from "@/components/ui/display";
 import { ApplicationStatusBadge, Badge, ProjectStatusBadge } from "@/components/ui/badge";
+import { loginHref } from "@/components/layout/guest";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Alert, PageSkeleton } from "@/components/ui/feedback";
@@ -38,7 +39,7 @@ async function ApplicationPanel({
     return (
       <div className="space-y-3">
         <CardDescription>Đăng nhập bằng tài khoản sinh viên để ứng tuyển dự án này.</CardDescription>
-        <ButtonLink href={`/login?next=${encodeURIComponent(`/internships/${project.id}`)}`} block>
+        <ButtonLink href={loginHref(`/internships/${project.id}`)} block>
           Đăng nhập để ứng tuyển
         </ButtonLink>
       </div>
@@ -205,7 +206,9 @@ async function ProjectContent({ params }: Pick<PageProps<"/internships/[id]">, "
               {user ? (
                 <ReportProjectForm projectId={project.id} />
               ) : (
-                <p className="text-sm text-muted-foreground">Đăng nhập để gửi báo cáo.</p>
+                <Link href={loginHref(`/internships/${project.id}`)} className="text-sm font-bold underline underline-offset-4">
+                  Đăng nhập để gửi báo cáo
+                </Link>
               )}
             </div>
           </details>

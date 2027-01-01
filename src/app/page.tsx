@@ -14,6 +14,7 @@ import {
   Mic,
   Palette,
   Scale,
+  Search,
   ShieldCheck,
   Sparkles,
   Star,
@@ -23,9 +24,11 @@ import {
 import { SAMPLE_LISTINGS, SAMPLE_PROJECTS } from "@/lib/sample-data";
 import { ListingCard } from "@/components/listings/listing-card";
 import { GuestActions, LandingAuthActions } from "@/components/layout/landing-auth-actions";
+import { LandingMenu, LandingNav } from "@/components/layout/landing-nav";
 import { Logo } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Input } from "@/components/ui/form";
 import { Reveal } from "@/components/ui/reveal";
 import { VipPreviewButton } from "@/components/vip/vip-preview";
 import { ComingSoonBadge } from "@/components/vip/plan-card";
@@ -112,28 +115,15 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 border-b-2 border-border bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           {/* Mark matches the 44px star button and header buttons. */}
-          <Logo markClassName="size-11" />
-          <nav
-            aria-label="Điều hướng trang chủ"
-            className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 text-sm font-bold shadow-brutal-sm lg:flex"
-          >
-            {[
-              ["#cach-hoat-dong", "Cách hoạt động"],
-              ["#danh-muc", "Danh mục"],
-              ["#an-toan", "An toàn"],
-              ["#hoi-dap", "Hỏi đáp"],
-            ].map(([href, label]) => (
-              <a key={href} href={href} className="rounded-full px-4 py-1.5 whitespace-nowrap transition-colors hover:bg-main">
-                {label}
-              </a>
-            ))}
-          </nav>
+          <Logo markClassName="size-11" className="max-sm:[&>span:last-child]:sr-only" />
+          <LandingNav />
           <div className="flex items-center gap-2">
             {/* Same 44px height as the header buttons next to it. */}
             <VipPreviewButton className="size-11" />
             <Suspense fallback={<GuestActions />}>
               <LandingAuthActions />
             </Suspense>
+            <LandingMenu />
           </div>
         </div>
       </header>
@@ -171,10 +161,25 @@ export default function LandingPage() {
                 Miceskill là nơi sinh viên trao đổi kỹ năng bằng thời gian thay vì tiền.{" "}
                 <strong className="text-foreground">1 giờ dạy = 1 Cheese</strong> để học bất cứ điều gì từ bạn khác.
               </p>
+              {/* Plain GET form: opens the marketplace with the results, no account needed. */}
+              <form action="/marketplace" method="get" role="search" className="flex gap-2 sm:max-w-lg">
+                <div className="relative min-w-0 flex-1">
+                  <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2" aria-hidden="true" />
+                  <Input
+                    type="search"
+                    name="q"
+                    maxLength={80}
+                    placeholder="Bạn muốn học gì?"
+                    aria-label="Tìm kỹ năng muốn học"
+                    className="pl-10"
+                  />
+                </div>
+                <Button type="submit">Tìm kiếm</Button>
+              </form>
               {/* Two equal-width buttons side by side (stacked full width on phones). */}
               <div className="grid gap-3 sm:max-w-lg sm:grid-cols-2">
                 <ButtonLink href="/register">
-                  Bắt đầu trao đổi kỹ năng
+                  Bắt đầu
                   <ArrowRight aria-hidden="true" />
                 </ButtonLink>
                 <ButtonLink href="/marketplace" variant="secondary">
@@ -191,7 +196,7 @@ export default function LandingPage() {
             {/* Phones/tablets: extra room above, since the circle and star poke out of the top. */}
             <div className="relative mx-auto w-full max-w-md max-lg:mt-20" aria-hidden="true">
               <div className="absolute -top-6 -left-4 size-24 rounded-full border-2 border-border bg-pink" />
-              <div className="brutal absolute -right-3 -bottom-5 size-20 rotate-12 bg-main" />
+              <div className="brutal absolute -right-1 -bottom-5 size-20 sm:-right-3 rotate-12 bg-main" />
               {/* Outline in the same pink as the fill: no dark stroke. */}
               <Star className="absolute -top-8 right-10 size-12 fill-main text-main" />
 
@@ -475,6 +480,9 @@ export default function LandingPage() {
           <nav aria-label="Liên kết chân trang" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm font-bold whitespace-nowrap">
             <Link href="/marketplace" className="hover:underline">Khám phá kỹ năng</Link>
             <Link href="/teach" className="hover:underline">Dạy kỹ năng</Link>
+            <Link href="/internships" className="hover:underline">Dự án thực chiến</Link>
+            <a href="#danh-muc" className="hover:underline">Danh mục</a>
+            <a href="#an-toan" className="hover:underline">An toàn</a>
             <Link href="/register" className="hover:underline">Đăng ký</Link>
             <Link href="/login" className="hover:underline">Đăng nhập</Link>
             <a href="#cach-hoat-dong" className="hover:underline">Cách hoạt động</a>

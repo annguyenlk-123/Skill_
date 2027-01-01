@@ -2,7 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "@/lib/env";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/teach", "/sessions", "/wallet", "/profile", "/admin", "/business"];
+const PROTECTED_PREFIXES = ["/teach", "/sessions", "/portfolio/edit", "/admin", "/business"];
+/** Section roots guests may browse; the pages below them still need an account. */
+const GUEST_PAGES = ["/teach", "/sessions"];
 const AUTH_PAGES = ["/login", "/register", "/forgot-password"];
 
 /**
@@ -59,7 +61,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (!isSignedIn && PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  if (
+    !isSignedIn &&
+    !GUEST_PAGES.includes(pathname) &&
+    PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  ) {
     return redirectTo("/login", pathname);
   }
   if (isSignedIn && AUTH_PAGES.includes(pathname)) {

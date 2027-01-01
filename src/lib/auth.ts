@@ -58,6 +58,18 @@ export async function requireStudent(next?: string): Promise<CurrentUser> {
   return user;
 }
 
+/**
+ * Student pages that signed-out visitors may browse. Returns null for guests, so
+ * the page must render an empty view and send every real action to /login.
+ */
+export async function getStudentViewer(): Promise<CurrentUser | null> {
+  // The sign-in page explains how to finish the setup.
+  if (!isSupabaseConfigured()) redirect("/login");
+  const user = await getCurrentUser();
+  if (user?.profile.role === "business") redirect("/business");
+  return user;
+}
+
 /** Business-only areas. The database re-checks ownership in RLS and every RPC. */
 export async function requireBusiness(next?: string): Promise<CurrentUser> {
   const user = await requireUser(next);

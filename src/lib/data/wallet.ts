@@ -45,6 +45,15 @@ export interface ActivityStats {
   reviewCount: number;
 }
 
+/** What a signed-out visitor sees. */
+export const EMPTY_ACTIVITY_STATS: ActivityStats = {
+  teachingHours: 0,
+  learningHours: 0,
+  completedSessions: 0,
+  avgRating: 0,
+  reviewCount: 0,
+};
+
 /** Real activity numbers derived from completed bookings and received reviews. */
 export async function getActivityStats(userId: string): Promise<ActivityStats> {
   const supabase = await createClient();

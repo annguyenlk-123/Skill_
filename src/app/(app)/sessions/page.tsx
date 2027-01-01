@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarClock, ChevronRight, Trash2 } from "lucide-react";
-import { requireStudent } from "@/lib/auth";
+import { getStudentViewer } from "@/lib/auth";
 import { getMyBookings } from "@/lib/data/bookings";
 import { clearBookingHistoryAction, hideBookingAction } from "@/lib/actions/history";
 import { isBookingFinished } from "@/lib/booking-state";
 import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatSessionRange } from "@/lib/format";
+import { GuestNotice } from "@/components/layout/guest";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { BookingStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -46,10 +47,10 @@ function BookingRow({ booking, tab }: { booking: BookingWithRelations; tab: Tab 
 }
 
 async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "searchParams">) {
-  const user = await requireStudent("/sessions");
+  const user = await getStudentViewer();
   const params = await searchParams;
   const tab: Tab = params.tab === "teaching" ? "teaching" : "learning";
-  const bookings = await getMyBookings(user.id, tab === "learning" ? "learner" : "teacher");
+  const bookings = user ? await getMyBookings(user.id, tab === "learning" ? "learner" : "teacher") : [];
 
   const active = bookings
     .filter((booking) => ["pending", "confirmed", "disputed"].includes(booking.status))
@@ -58,6 +59,7 @@ async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "s
 
   return (
     <div className="space-y-6">
+      {user ? null : <GuestNotice next="/sessions" />}
       <div role="tablist" aria-label="Vai trò" className="inline-flex rounded-base border-2 border-border bg-surface p-1 shadow-brutal-sm">
         {(Object.keys(TABS) as Tab[]).map((key) => (
           <Link
