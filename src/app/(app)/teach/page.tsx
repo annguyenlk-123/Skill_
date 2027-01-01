@@ -9,7 +9,6 @@ import { setListingStatusAction } from "@/lib/actions/listings";
 import { EXPERIENCE_LABELS, FORMAT_LABELS } from "@/lib/constants";
 import { formatSessionRange } from "@/lib/format";
 import { ActionButtonForm } from "@/components/forms/action-form";
-import { GuestNotice } from "@/components/layout/guest";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { Badge, ListingStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -27,7 +26,6 @@ async function TeachContent() {
 
   return (
     <div className="space-y-8">
-      {user ? null : <GuestNotice next="/teach" />}
       <section className="space-y-4" aria-labelledby="requests-heading">
         <h2 id="requests-heading" className="text-xl">
           Yêu cầu đang chờ bạn ({pending.length})

@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { getMarketplaceListings, type MarketplaceFilters } from "@/lib/data/listings";
 import { getCategories, getUniversities } from "@/lib/data/reference";
 import { EXPERIENCE_LABELS, FORMAT_LABELS } from "@/lib/constants";
+import { DisplayAdCard } from "@/components/ads/display-ad-card";
 import { InFeedAdCard } from "@/components/ads/in-feed-ad-card";
 import { ListingCard } from "@/components/listings/listing-card";
 import { PageHeader } from "@/components/ui/display";
@@ -18,7 +19,7 @@ import {
   SetupNotice,
   isMissingSchemaError,
 } from "@/components/ui/feedback";
-import { inFeedAdPositions } from "@/lib/ad-placement";
+import { canShowAdAfterList, inFeedAdPositions } from "@/lib/ad-placement";
 import { getInFeedAd } from "@/lib/ads";
 import { cn } from "@/lib/utils";
 import type { ExperienceLevel, TeachingFormat } from "@/types/domain";
@@ -234,6 +235,7 @@ async function MarketplaceContent({ searchParams }: Pick<PageProps<"/marketplace
           </ul>
         </div>
       )}
+      {canShowAdAfterList(listings.length, adPositions) ? <DisplayAdCard /> : null}
     </div>
   );
 }

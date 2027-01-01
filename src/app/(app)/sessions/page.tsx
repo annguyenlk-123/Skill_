@@ -8,7 +8,6 @@ import { clearBookingHistoryAction, hideBookingAction } from "@/lib/actions/hist
 import { isBookingFinished } from "@/lib/booking-state";
 import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatSessionRange } from "@/lib/format";
-import { GuestNotice } from "@/components/layout/guest";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { BookingStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -59,7 +58,6 @@ async function SessionsContent({ searchParams }: Pick<PageProps<"/sessions">, "s
 
   return (
     <div className="space-y-6">
-      {user ? null : <GuestNotice next="/sessions" />}
       <div role="tablist" aria-label="Vai trò" className="inline-flex rounded-base border-2 border-border bg-surface p-1 shadow-brutal-sm">
         {(Object.keys(TABS) as Tab[]).map((key) => (
           <Link

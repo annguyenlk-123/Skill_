@@ -315,8 +315,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Ad break between two sections; renders nothing until AdSense is configured. */}
-        <DisplayAdCard />
+        {/* Ad break between two sections; an empty frame until AdSense is switched on. */}
+        <DisplayAdCard className="px-4 pb-16 sm:px-6 sm:pb-20" />
 
         {/* Categories */}
         <section id="danh-muc" className="scroll-mt-20 border-y-2 border-border bg-lavender-soft px-4 py-16 sm:px-6 sm:py-20">
@@ -436,6 +436,8 @@ export default function LandingPage() {
             </ul>
           </div>
         </section>
+
+        <DisplayAdCard className="px-4 pb-16 sm:px-6 sm:pb-20" />
 
         {/* FAQ */}
         <section id="hoi-dap" className="scroll-mt-20 border-t-2 border-border bg-muted px-4 py-16 sm:px-6 sm:py-20">

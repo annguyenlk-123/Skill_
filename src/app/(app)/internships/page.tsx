@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { BriefcaseBusiness, Search, SearchX, Sparkles } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getOpenProjects, type ProjectFilters } from "@/lib/data/projects";
 import { getCategories } from "@/lib/data/reference";
 import { WORK_FORMAT_LABELS } from "@/lib/constants";
 import { matchedSkills } from "@/lib/matching";
+import { canShowAdAfterList, inFeedAdPositions } from "@/lib/ad-placement";
+import { getInFeedAd } from "@/lib/ads";
+import { DisplayAdCard } from "@/components/ads/display-ad-card";
+import { InFeedAdCard } from "@/components/ads/in-feed-ad-card";
 import { ProjectCard } from "@/components/projects/project-card";
 import { PageHeader } from "@/components/ui/display";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -44,6 +48,10 @@ async function InternshipsContent({ searchParams }: Pick<PageProps<"/internships
     getCurrentUser().catch(() => null),
   ]);
   const hasFilters = Boolean(filters.q || filters.category || filters.format || filters.minPay || filters.maxDays);
+
+  // Ads are only slotted in while rendering; the projects and their order are untouched.
+  const ad = getInFeedAd();
+  const adPositions = ad ? inFeedAdPositions(projects.length, JSON.stringify(filters)) : [];
 
   // Rule-based suggestions: projects whose required skills overlap the skills
   // the student listed in their profile. Shown only on the unfiltered list.
@@ -186,14 +194,18 @@ async function InternshipsContent({ searchParams }: Pick<PageProps<"/internships
             {hasFilters ? "Kết quả" : "Tất cả dự án đang tuyển"} ({projects.length})
           </h2>
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
-              <li key={project.id}>
-                <ProjectCard project={project} matched={matches.get(project.id)} />
-              </li>
+            {projects.map((project, index) => (
+              <Fragment key={project.id}>
+                <li>
+                  <ProjectCard project={project} matched={matches.get(project.id)} />
+                </li>
+                {ad && adPositions.includes(index + 1) ? <InFeedAdCard ad={ad} /> : null}
+              </Fragment>
             ))}
           </ul>
         </section>
       )}
+      {canShowAdAfterList(projects.length, adPositions) ? <DisplayAdCard /> : null}
     </div>
   );
 }

@@ -21,7 +21,7 @@ import { markNotificationsReadAction } from "@/lib/actions/profile";
 import { clearNotificationsAction, deleteNotificationAction } from "@/lib/actions/history";
 import { ConfirmSubmitButton } from "@/components/forms/confirm-button";
 import { formatDateTime, formatRating, formatSessionRange } from "@/lib/format";
-import { GuestNotice, loginHref } from "@/components/layout/guest";
+import { loginHref } from "@/lib/login-href";
 import { ListingCard } from "@/components/listings/listing-card";
 import { StatCard } from "@/components/ui/display";
 import { BookingStatusBadge } from "@/components/ui/badge";
@@ -79,8 +79,6 @@ async function DashboardContent() {
         </h1>
         <p className="text-muted-foreground">Hôm nay bạn muốn dạy hay học điều gì?</p>
       </header>
-
-      {user ? null : <GuestNotice next="/dashboard" />}
 
       {user?.profile.is_suspended ? (
         <Alert tone="error" title="Tài khoản đang bị tạm khóa">

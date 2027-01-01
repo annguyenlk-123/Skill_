@@ -3,7 +3,7 @@
  * hand the public IDs to the browser, so the variables need no NEXT_PUBLIC_ prefix.
  *
  * Everything is off until ADS_ENABLED=true AND the IDs are valid, so a missing or
- * mistyped value means "no ad", never a broken one. See .env.example.
+ * mistyped value means an empty frame, never a broken ad. See .env.example.
  */
 const isOn = (value: string | undefined) => value?.trim().toLowerCase() === "true";
 
@@ -36,12 +36,17 @@ export interface AdViewer {
   isVip?: boolean;
 }
 
-/** The display unit to render for this viewer, or null for none. */
-export function getDisplayAd(viewer: AdViewer = {}) {
-  return viewer.isVip ? null : DISPLAY_AD;
+/**
+ * What an ad position shows: a real unit, or "placeholder" (an empty, labelled frame)
+ * while ads are switched off and the site waits for AdSense approval.
+ */
+export type AdSlot = AdUnitConfig | "placeholder";
+
+/** Null means "render nothing": a VIP viewer, or a position that is not configured. */
+function resolve(unitConfig: AdUnitConfig | null, viewer: AdViewer): AdSlot | null {
+  if (viewer.isVip) return null;
+  return ADS_ENABLED ? unitConfig : "placeholder";
 }
 
-/** The in-feed unit to render for this viewer, or null for none. */
-export function getInFeedAd(viewer: AdViewer = {}) {
-  return viewer.isVip ? null : IN_FEED_AD;
-}
+export const getDisplayAd = (viewer: AdViewer = {}) => resolve(DISPLAY_AD, viewer);
+export const getInFeedAd = (viewer: AdViewer = {}) => resolve(IN_FEED_AD, viewer);

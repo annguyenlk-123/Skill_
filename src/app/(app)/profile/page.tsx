@@ -6,7 +6,7 @@ import { getUniversities } from "@/lib/data/reference";
 import { getActivityStats } from "@/lib/data/wallet";
 import { formatDate, formatRating } from "@/lib/format";
 import { ProfileForm } from "@/components/forms/profile-form";
-import { loginHref } from "@/components/layout/guest";
+import { loginHref } from "@/lib/login-href";
 import { Avatar, PageHeader } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";

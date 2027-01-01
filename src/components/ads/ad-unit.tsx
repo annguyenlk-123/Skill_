@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { AdFrame, type AdFormat } from "@/components/ads/ad-frame";
 import type { AdUnitConfig } from "@/lib/ads";
-import { cn } from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -33,23 +33,19 @@ function loadAdSense(clientId: string) {
 /**
  * One AdSense unit inside a Miceskill card. The ad is requested once, shortly before
  * it scrolls into view. When Google has no ad, or the script is blocked, the whole
- * card (including its wrapper) disappears instead of leaving an empty box.
+ * card (including its wrapper) disappears instead of leaving an empty box. The frame
+ * reserves the height, so the page barely moves when the ad arrives.
  */
 export function AdUnit({
   ad,
   format,
   as: Wrapper = "div",
   className,
-  cardClassName,
-  slotClassName,
 }: {
   ad: AdUnitConfig;
-  format: "display" | "in-feed";
+  format: AdFormat;
   as?: "div" | "li";
   className?: string;
-  cardClassName?: string;
-  /** Put the reserved height here, so the page barely moves when the ad arrives. */
-  slotClassName?: string;
 }) {
   const insRef = React.useRef<HTMLModElement>(null);
   const requested = React.useRef(false);
@@ -92,15 +88,8 @@ export function AdUnit({
 
   return (
     <Wrapper className={className}>
-      <aside aria-label="Quảng cáo" className={cn("brutal overflow-hidden bg-surface", cardClassName)}>
-        {/* AdSense only allows the labels "Advertisements" and "Sponsored Links": do not reword. */}
-        <p
-          lang="en"
-          className="border-b-2 border-border bg-muted px-4 py-2.5 text-xs font-extrabold tracking-wide text-muted-foreground uppercase"
-        >
-          Advertisements
-        </p>
-        <div className={slotClassName}>
+      <AdFrame format={format}>
+        <div className="w-full">
           <ins
             ref={insRef}
             className="adsbygoogle"
@@ -113,7 +102,7 @@ export function AdUnit({
             data-ad-layout-key={ad.layoutKey}
           />
         </div>
-      </aside>
+      </AdFrame>
     </Wrapper>
   );
 }

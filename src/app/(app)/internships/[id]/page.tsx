@@ -14,7 +14,7 @@ import { ActionButtonForm } from "@/components/forms/action-form";
 import { ApplyForm, ReportProjectForm } from "@/components/forms/project-forms";
 import { Avatar } from "@/components/ui/display";
 import { ApplicationStatusBadge, Badge, ProjectStatusBadge } from "@/components/ui/badge";
-import { loginHref } from "@/components/layout/guest";
+import { loginHref } from "@/lib/login-href";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Alert, PageSkeleton } from "@/components/ui/feedback";

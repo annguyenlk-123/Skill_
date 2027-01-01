@@ -10,7 +10,7 @@ import { getCreditAccount } from "@/lib/data/wallet";
 import { EXPERIENCE_LABELS, FORMAT_LABELS, FREE_CANCEL_HOURS } from "@/lib/constants";
 import { formatDate, formatSessionRange } from "@/lib/format";
 import { BookingForm, ReportListingForm } from "@/components/forms/booking-forms";
-import { loginHref } from "@/components/layout/guest";
+import { loginHref } from "@/lib/login-href";
 import { Avatar, Rating, Stars } from "@/components/ui/display";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";

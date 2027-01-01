@@ -20,7 +20,7 @@ export interface MarketplaceFilters {
   sort?: "popular" | "rating" | "newest";
 }
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 100;
 
 export async function getMarketplaceListings(filters: MarketplaceFilters): Promise<MarketplaceListing[]> {
   const supabase = await createClient();

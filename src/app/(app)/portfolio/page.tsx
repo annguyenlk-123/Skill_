@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { IdCard } from "lucide-react";
 import { getStudentViewer } from "@/lib/auth";
-import { loginHref } from "@/components/layout/guest";
+import { loginHref } from "@/lib/login-href";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/display";
 import { EmptyState, PageSkeleton } from "@/components/ui/feedback";

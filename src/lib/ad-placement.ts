@@ -23,3 +23,11 @@ export function inFeedAdPositions(cardCount: number, seed: string): number[] {
     return Math.min((i + 1) * CARDS_PER_AD + shift, cardCount);
   });
 }
+
+/**
+ * Whether a wide ad may follow a list. Not under a nearly empty list (ads need real
+ * content around them), and not within a row of the last in-feed ad.
+ */
+export function canShowAdAfterList(cardCount: number, adPositions: number[]): boolean {
+  return cardCount >= 3 && cardCount - (adPositions.at(-1) ?? 0) >= 3;
+}
